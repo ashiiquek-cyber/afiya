@@ -1,0 +1,1 @@
+- The kerala map is vauge in the section partner hospital in Home page//*[@id="hospitals"]

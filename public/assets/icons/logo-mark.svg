@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Afiya logo mark">
+<circle id="Ring" cx="20" cy="20" r="18.8571" stroke-width="2.28571" stroke="#312726"/>
+<mask id="stroke0_0_4" fill="white">
+<path d="M28.5714 20C28.5714 31.0457 24.7339 40 20 40C15.2661 40 11.4286 31.0457 11.4286 20C11.4286 8.9543 15.2661 0 20 0C24.7339 0 28.5714 8.9543 28.5714 20Z"/>
+</mask>
+<ellipse id="Ellipse" cx="20" cy="20" rx="8.57143" ry="20" stroke-width="3.14286" stroke="#312726" mask="url(#stroke0_0_4)"/>
+<rect id="Equator" y="19.2857" width="40" height="1.57143" fill="#312726"/>
+</g>
+</svg>

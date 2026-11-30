@@ -1,0 +1,175 @@
+// "Plan your trip" journey pages (Figma frames 564:186, 564:503, 564:822, 665:186, 665:586, 666:186).
+// Layout classes come from trip.gen.scss (generated); this file holds base rules and interaction states.
+
+.tp {
+  // These pages are designed only at 1440, so the canvas scales at every width (unlike the
+  // homepage, which switches to a stacked layout below 1024px).
+  --u: calc(100vw / 1440);
+  --tp-ink: #3d2d20;
+  --tp-cream: #fbf8f3;
+  background: var(--tp-cream);
+  color: var(--tp-ink);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+
+  p { margin: 0; }
+  img { display: block; }
+  a { color: inherit; text-decoration: none; }
+
+  .tp-sec { overflow: visible; }
+  footer.tp-sec { overflow: clip; } // the frame crops the giant AFIYA wordmark at its bottom edge
+  section[id], footer[id] { scroll-margin-top: calc(var(--u) * 48); }
+
+  // Outline heading on the dark-paper "places" section.
+  .tp-outline { -webkit-text-stroke: calc(var(--u) * 1) rgba(251, 248, 243, 0.6); }
+
+  // Interaction states the static frames imply.
+  a { transition: opacity 0.25s ease, background-color 0.25s ease, color 0.25s ease; }
+  a:hover { opacity: 0.7; }
+  a[data-f^="Pill"]:hover, a[data-f^="View journey"]:hover { opacity: 1; filter: brightness(0.94); }
+  a:focus-visible, button:focus-visible { outline: 2px solid #c9a96a; outline-offset: 3px; }
+
+  // Experiences carousel controls (see TripFX).
+  [data-tp-prev], [data-tp-next] { cursor: pointer; }
+  [data-tp-slide] { transition: opacity 0.35s ease; }
+  [data-tp-slide].is-swapping { opacity: 0; }
+
+  // Sticky hero stage: S01 holds while S02's copy rises over it (TripFX drives the mask).
+  .tp-hero { position: relative; }
+  .tp-hero > section:first-child { position: sticky; top: 0; z-index: 0; height: max(calc(var(--u) * 900), 100vh); }
+  // On windows taller than the 1440x900 canvas the stage (and its photo) fills the screen.
+  .tp-hero [data-f$="(photo cut-out)"], .tp-hero [data-f$="(photo cut-out)"] > * { height: 100%; }
+  .tp-hero > section:nth-child(2) { z-index: 1; }
+
+  // Kerala hero: the Figma silhouette was Kerala turned on its side and stretched. It is
+  // replaced by a north-up outline (public/trip/kerala-upright.svg, Natural Earth, aspect 0.5577)
+  // centred on the stage. Kerala runs diagonally, so the copy sits in the open space at lower left.
+  .tp-hero--kerala [data-f="Kerala silhouette (photo cut-out)"] > :not(.tp-unmasked) {
+    --kx: calc(var(--u) * 513.2); --ky: calc(var(--u) * 96); --kw: calc(var(--u) * 413.6); --kh: calc(var(--u) * 742);
+    -webkit-mask-image: url("/trip/kerala-upright.svg"); mask-image: url("/trip/kerala-upright.svg");
+    -webkit-mask-size: var(--kw) var(--kh); mask-size: var(--kw) var(--kh);
+    -webkit-mask-position: var(--kx) var(--ky); mask-position: var(--kx) var(--ky);
+  }
+  .tp-hero--kerala .tp-hero-title {
+    // Bottom edge pinned at y=600 so two- and three-line headlines both clear the copy below.
+    left: calc(var(--u) * 100); top: calc(var(--u) * 600); width: calc(var(--u) * 480);
+    transform: translateY(-100%); text-align: left; color: var(--tp-ink); font-size: calc(var(--u) * 54);
+  }
+  .tp-hero--kerala .tp-hero-copy {
+    left: calc(var(--u) * 100); top: calc(var(--u) * 620); width: calc(var(--u) * 380);
+    transform: none; text-align: left; color: var(--tp-ink); opacity: 0.8;
+  }
+  .tp-hero--kerala .tp-hero-cta { left: calc(var(--u) * 100); top: calc(var(--u) * 730); background: var(--tp-ink); }
+  .tp-hero--kerala .tp-hero-cta p { color: var(--tp-cream); }
+  .tp-hero--kerala .tp-hero-cta img { filter: invert(1) brightness(1.9); }
+
+  .tp-unmasked { -webkit-mask-image: none !important; mask-image: none !important; } // layers TripFX adds to the hero
+
+  // Fixed nav built from the frames' two nav variants; TripFX sets data-theme.
+  .tp-nav { position: fixed; inset: 0 0 auto 0; height: calc(var(--u) * 48); z-index: 50; pointer-events: none; }
+  .tp-nav__set { position: absolute; inset: 0; transition: opacity 0.35s ease, visibility 0.35s; }
+  .tp-nav__set > * { pointer-events: auto; }
+  .tp-nav[data-theme="light"] .tp-nav__set[data-set="dark"],
+  .tp-nav[data-theme="dark"] .tp-nav__set[data-set="light"] { opacity: 0; visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tp [data-tp-slide] { transition: none; }
+}
+
+// ============================================================================================
+// Phones and small tablets (< 1024px). The 1440 canvas no longer scales down: --u becomes 1px
+// and each section stacks its content in reading (DOM) order. The converter tags every element
+// with a role: m-bg (fills its section or card), m-text, m-pill, m-media (keeps its aspect
+// ratio via --ar), m-box (a card whose own content stacks), m-rule, m-fig (scaled as one
+// picture), m-hide (desktop-only decoration). Large type uses --fsm.
+// ============================================================================================
+@media (max-width: 1023px) {
+  .tp { --u: 1px; }
+
+  .tp .tp-sec {
+    height: auto !important; min-height: 0;
+    display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start;
+    gap: 14px 10px; padding: 104px 20px 80px; overflow: clip;
+  }
+  .tp .m-hide, .tp [data-f="Line art clip"], .tp [data-f="Card art clip"] { display: none !important; }
+
+  // Shared reset for everything that joins the flow.
+  .tp :is(.m-text, .m-pill, .m-media, .m-box, .m-rule, .m-fig) {
+    position: relative !important; left: auto !important; top: auto !important;
+    right: auto; bottom: auto; transform: none !important; max-width: 100%;
+  }
+  .tp .m-text { flex: 0 0 100%; width: 100% !important; white-space: normal !important; }
+  .tp .m-text * { white-space: normal !important; }
+  .tp .m-pill { flex: none; width: auto !important; }
+  .tp .m-pill p { white-space: normal !important; } // long sticky notes wrap; short pills still fit on one line
+  .tp .m-media { height: auto !important; aspect-ratio: var(--ar); flex: none; }
+  .tp .m-wide { flex: 0 0 100%; width: 100% !important; }
+  .tp .m-rule { flex: 0 0 100%; width: 100% !important; height: 1px !important; }
+  .tp .m-big { font-size: var(--fsm) !important; }
+
+  .tp .m-box {
+    flex: 0 0 100%; width: 100% !important; height: auto !important;
+    display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start;
+    gap: 12px 10px; padding: 28px 22px;
+  }
+  .tp .m-boxbg { min-height: 440px; align-content: flex-end; overflow: clip; }
+  .tp .m-boxbg:has(> [data-f="Card art clip"]) { min-height: 0; } // its line art is hidden on phones
+
+  .tp .m-bg { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; transform: none !important; }
+  .tp .m-bg:not([data-f$="(photo cut-out)"]) > * { left: 0 !important; width: 100% !important; top: -40px !important; height: calc(100% + 40px) !important; inset: auto; }
+  .tp .m-box > .m-bg > * { top: 0 !important; height: 100% !important; }
+  // Torn-edged backgrounds reach up over the previous section, as on desktop, and their torn
+  // masks stretch to the (now taller, narrower) section instead of keeping desktop pixels.
+  .tp .tp-sec > .m-bg:is([data-f^="Photo — "], [data-f$="paper"]) { top: -72px !important; height: calc(100% + 72px) !important; inset: auto 0 0 0 !important; }
+  .tp .tp-sec > .m-bg:not([data-f$="(photo cut-out)"]) > * {
+    -webkit-mask-size: 100% 100% !important; mask-size: 100% 100% !important;
+    -webkit-mask-position: 0 0 !important; mask-position: 0 0 !important;
+  }
+  .tp .m-media:not(.m-wide) { margin-inline: auto; }
+
+  // Destination panels run edge to edge, one under another.
+  .tp section[data-f$="— Panels"] { padding: 0; gap: 0; background: #1b1f22; }
+  .tp section[data-f$="— Panels"] > .m-box { min-height: 520px; padding: 32px 22px; }
+
+  // The route map keeps its drawing and scales to the column.
+  .tp .m-fig { flex: 0 0 100%; --u: calc((100vw - 40px) / var(--fw)); border: 1px solid #e3dacb; }
+
+  // ---- Fixed nav: wordmark, day switcher and Enquire in one row ----
+  .tp .tp-nav { height: 56px; transition: background-color 0.35s ease; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  .tp .tp-nav[data-theme="light"] { background: rgba(251, 248, 243, 0.92); }
+  .tp .tp-nav[data-theme="dark"] { background: rgba(27, 31, 34, 0.72); }
+  .tp .tp-nav__set { display: flex; align-items: center; gap: 12px; padding: 0 16px; }
+  .tp .tp-nav__set > * { position: static !important; transform: none !important; }
+  .tp .tp-nav__set > a[href^="#"], .tp .tp-nav__set > [data-f="Pkg underline"] { display: none; }
+  .tp .tp-nav__set > [data-f="Nav rule"] { position: absolute !important; left: 0; right: 0; bottom: 0; top: auto !important; width: auto !important; }
+  .tp .tp-nav__set > a[href="/"] { order: -1; margin-right: auto; font-size: 20px; }
+  .tp .tp-nav__set > [aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
+  .tp .tp-nav__set > [data-f="Pill — Enquire"] { order: 10; padding: 8px 14px; }
+  .tp .tp-nav__set > :is(p, a) { font-size: 13px; }
+
+  // ---- Hero ----
+  .tp .tp-hero > section:first-child { position: relative; min-height: 100svh; align-content: flex-end; padding-bottom: 44px; }
+  // Kerala: the upright map sits in the top half, the copy below it in ink.
+  .tp .tp-hero--kerala [data-f="Kerala silhouette (photo cut-out)"] > :not(.tp-unmasked) {
+    --kh: min(50svh, 150vw); --kw: calc(var(--kh) * 0.5577);
+    --kx: calc(50vw - var(--kw) / 2); --ky: 84px;
+  }
+  .tp .tp-hero--kerala .tp-hero-cta { background: var(--tp-ink); }
+  // Wayanad: the mountain photo fills the screen and the copy turns white over it.
+  .tp .tp-hero:not(.tp-hero--kerala) [data-f$="(photo cut-out)"] > * { -webkit-mask-image: none !important; mask-image: none !important; }
+  .tp .tp-hero:not(.tp-hero--kerala) > section:first-child .m-text { color: #fff !important; }
+
+  // ---- Experiences carousel: arrows drawn inside their circles ----
+  .tp [data-f="Arrow circle"] { width: 44px !important; height: 44px !important; aspect-ratio: auto; }
+  .tp [data-f="Arrow circle"] + [data-f="Arrow"] { display: none !important; }
+  .tp [data-tp-prev]::after, .tp [data-tp-next]::after {
+    position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: 18px;
+  }
+  .tp [data-tp-prev]::after { content: "←"; }
+  .tp [data-tp-next]::after { content: "→"; }
+
+  // The footer wordmark sits at the bottom of the footer, as on desktop.
+  .tp footer.tp-sec { padding-bottom: 0; }
+  .tp footer.tp-sec .m-big { line-height: 0.8; margin-top: 24px; letter-spacing: 0.04em !important; white-space: nowrap !important; text-align: center; }
+}

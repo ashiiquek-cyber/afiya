@@ -1,0 +1,5098 @@
+[
+ {
+  "n": "01",
+  "slug": "general-surgery",
+  "name": "General Surgery",
+  "cardTitle": "General Surgery",
+  "category": "Specialty",
+  "short": "Keyhole and open surgery by experienced general surgeons.",
+  "cardImg": "/t/ecd49.webp",
+  "title": "General\nSurgery",
+  "titleSize": 176,
+  "heroCaption": "Keyhole and open surgery by experienced\ngeneral surgeons.",
+  "heroNote": "Planned around your\nrecovery and flight home.",
+  "object": "/t/ecd49.webp",
+  "explore": {
+   "headline": "Precise hands.\nSmaller scars.",
+   "callouts": [
+    {
+     "title": "Hernia",
+     "sub": "Inguinal & umbilical repair",
+     "side": "left",
+     "top": 406,
+     "lineLeft": 396.0,
+     "lineW": 204.0,
+     "dot": 595.5
+    },
+    {
+     "title": "Gallbladder",
+     "sub": "Laparoscopic cholecystectomy",
+     "side": "left",
+     "top": 686,
+     "lineLeft": 396.0,
+     "lineW": 214.0,
+     "dot": 605.5
+    },
+    {
+     "title": "Appendix",
+     "sub": "Keyhole appendectomy",
+     "side": "right",
+     "top": 386,
+     "lineLeft": 850.0,
+     "lineW": 194.0,
+     "dot": 845.5
+    },
+    {
+     "title": "Thyroid & breast",
+     "sub": "Lump and gland surgery",
+     "side": "right",
+     "top": 666,
+     "lineLeft": 840.0,
+     "lineW": 204.0,
+     "dot": 835.5
+    }
+   ]
+  },
+  "sequence": {
+   "headline": "Precise surgery, smaller scars",
+   "caption": "Experienced surgical teams with\nkeyhole-first techniques.",
+   "photos": [
+    "/t/d1ea7.webp",
+    "/t/p/b7cf6d.webp",
+    "/t/p/1eaaf9.webp",
+    "/t/p/bd8bd3.webp"
+   ]
+  },
+  "statement": {
+   "lead": "Our goal is",
+   "strong": "to make safe, experienced surgery simple to reach —",
+   "dim": " your scans reviewed by a surgeon before you travel, a clear plan in days, and follow-up after you fly home.",
+   "portrait": "/t/p/bd8bd3.webp",
+   "facts": [
+    {
+     "label": "Pricing",
+     "value": "Personalised packages from different hospitals"
+    },
+    {
+     "label": "Hospital stay",
+     "value": "1–2 weeks"
+    },
+    {
+     "label": "Time in India",
+     "value": "Shared after review"
+    }
+   ],
+   "verify": "VERIFY — stay & duration"
+  },
+  "areasLabel": "Areas of care:",
+  "areas": [
+   {
+    "name": "Laparoscopic surgery",
+    "title": "Laparoscopic\nsurgery",
+    "desc": "Keyhole operations through small incisions, for less pain and a quicker return to normal life.",
+    "services": [
+     "Gallbladder removal",
+     "Hernia repair",
+     "Appendix removal",
+     "Diagnostic laparoscopy",
+     "Hiatus hernia repair"
+    ],
+    "cta": "Ask about laparoscopic surgery",
+    "photo": "/t/p/b7cf6d.webp",
+    "thumb": "/t/p/1eaaf9.webp"
+   },
+   {
+    "name": "Open & complex surgery",
+    "title": "Open &\ncomplex surgery",
+    "desc": "Planned open operations when keyhole surgery is not the right choice.",
+    "services": [
+     "Abdominal wall reconstruction",
+     "Incisional hernia repair",
+     "Bowel resection",
+     "Thyroid surgery",
+     "Breast lump surgery"
+    ],
+    "cta": "Ask about open surgery",
+    "photo": "/t/p/1eaaf9.webp",
+    "thumb": "/t/p/bd8bd3.webp"
+   },
+   {
+    "name": "Day-care procedures",
+    "title": "Day-care\nprocedures",
+    "desc": "Minor procedures planned so you can often return to your hotel the same day.",
+    "services": [
+     "Piles (haemorrhoid) treatment",
+     "Fistula & fissure care",
+     "Lipoma & cyst removal",
+     "Pilonidal sinus surgery",
+     "Ingrown toenail surgery"
+    ],
+    "cta": "Ask about day-care procedures",
+    "photo": "/t/p/bd8bd3.webp",
+    "thumb": "/t/p/b7cf6d.webp"
+   }
+  ],
+  "tech": {
+   "word": "Keyhole-first",
+   "headline": "surgery with smaller\nscars and faster healing",
+   "label": "Technology",
+   "items": [
+    {
+     "title": "4K laparoscopy",
+     "desc": "High-definition keyhole cameras for precise, gentle surgery."
+    },
+    {
+     "title": "Laser proctology",
+     "desc": ""
+    },
+    {
+     "title": "Advanced energy devices",
+     "desc": ""
+    },
+    {
+     "title": "Enhanced recovery (ERAS)",
+     "desc": ""
+    }
+   ],
+   "photos": [
+    "/t/p/1eaaf9.webp",
+    "/t/p/b7cf6d.webp",
+    "/t/p/1eaaf9.webp",
+    "/t/p/bd8bd3.webp"
+   ],
+   "reveal": "/t/p/b7cf6d.webp",
+   "verify": "VERIFY — equipment & standards at partner hospitals"
+  },
+  "team": {
+   "headline": "Your surgical team",
+   "photo": "/t/p/28bc99.webp",
+   "lead": {
+    "name": "[Specialist name]",
+    "role": "Senior Consultant, General & Laparoscopic Surgery"
+   },
+   "otherName": "[Specialist name]"
+  },
+  "why": "you home healed",
+  "stories": {
+   "tags": [
+    "Hernia repair",
+    "Gallbladder surgery",
+    "Piles treatment",
+    "Thyroid surgery"
+   ],
+   "attribution": "[First name] · [Country] · Hernia repair"
+  },
+  "closing": {
+   "line1": "Smaller scars,",
+   "line2": "planned with care.",
+   "label": "General Surgery\nKochi, Kerala",
+   "photo": "/t/p/4010e1.webp"
+  },
+  "cta": "Need a surgical opinion?\nRequest a free consultation.",
+  "preloader": [
+   "Laparoscopic",
+   "Open surgery",
+   "Day care"
+  ]
+ },
+ {
+  "n": "02",
+  "slug": "orthopaedics",
+  "name": "Orthopaedics",
+  "cardTitle": "Orthopaedics",
+  "category": "Specialty",
+  "short": "Robotic joint replacement and minimally invasive spine surgery by experienced surgeons.",
+  "cardImg": "/t/23272.webp",
+  "title": "Orthopaedics",
+  "titleSize": 176,
+  "heroCaption": "Robotic joint replacement and minimally invasive\nspine surgery by experienced surgeons.",
+  "heroNote": "Physiotherapy starts\nthe day after surgery.",
+  "object": "/t/23272.webp",
+  "explore": {
+   "headline": "Built to move.\nEvery level of it, cared for.",
+   "callouts": [
+    {
+     "title": "Discs",
+     "sub": "Endoscopic microdiscectomy",
+     "side": "left",
+     "top": 406,
+     "lineLeft": 396.0,
+     "lineW": 204.0,
+     "dot": 595.5
+    },
+    {
+     "title": "Lower back",
+     "sub": "Fusion & decompression",
+     "side": "left",
+     "top": 686,
+     "lineLeft": 396.0,
+     "lineW": 214.0,
+     "dot": 605.5
+    },
+    {
+     "title": "Alignment",
+     "sub": "Scoliosis correction",
+     "side": "right",
+     "top": 386,
+     "lineLeft": 850.0,
+     "lineW": 194.0,
+     "dot": 845.5
+    },
+    {
+     "title": "Nerves",
+     "sub": "Spinal decompression",
+     "side": "right",
+     "top": 666,
+     "lineLeft": 840.0,
+     "lineW": 204.0,
+     "dot": 835.5
+    }
+   ]
+  },
+  "sequence": {
+   "headline": "Back on your feet, step by careful step",
+   "caption": "Orthopaedic surgeons and\nphysiotherapists, side by side.",
+   "photos": [
+    "/t/c5b23.webp",
+    "/t/p/568b5f.webp",
+    "/t/p/0ae0ca.webp",
+    "/t/p/3bcba2.webp"
+   ]
+  },
+  "statement": {
+   "lead": "Our goal is",
+   "strong": "to help you move without pain again —",
+   "dim": " your scans reviewed by a surgeon before you travel, surgery planned in days, and physiotherapy that continues after you fly home.",
+   "portrait": "/t/p/3bcba2.webp",
+   "facts": [
+    {
+     "label": "Pricing",
+     "value": "Personalised packages from different hospitals"
+    },
+    {
+     "label": "Hospital stay",
+     "value": "1–2 weeks"
+    },
+    {
+     "label": "Time in India",
+     "value": "1–2 weeks"
+    }
+   ],
+   "verify": "VERIFY — stay & duration"
+  },
+  "areasLabel": "Areas of care:",
+  "areas": [
+   {
+    "name": "Joint replacement",
+    "title": "Joint\nreplacement",
+    "desc": "Precise, implant-specific planning for knees, hips and shoulders — with physiotherapy from day one.",
+    "services": [
+     "Robotic total knee replacement",
+     "Partial knee replacement",
+     "Total hip replacement",
+     "Shoulder replacement",
+     "Revision joint surgery"
+    ],
+    "cta": "Ask about joint replacement",
+    "photo": "/t/p/568b5f.webp",
+    "thumb": "/t/p/0ae0ca.webp"
+   },
+   {
+    "name": "Spine surgery",
+    "title": "Spine\nsurgery",
+    "desc": "Minimally invasive and navigation-guided surgery for disc, nerve and alignment problems.",
+    "services": [
+     "Microdiscectomy",
+     "Endoscopic spine surgery",
+     "Spinal fusion",
+     "Scoliosis correction",
+     "Spinal decompression"
+    ],
+    "cta": "Ask about spine surgery",
+    "photo": "/t/p/0ae0ca.webp",
+    "thumb": "/t/p/3bcba2.webp"
+   },
+   {
+    "name": "Sports medicine & arthroscopy",
+    "title": "Sports\nmedicine",
+    "desc": "Keyhole repair of ligaments, cartilage and tendons so you can return to the things you love.",
+    "services": [
+     "ACL reconstruction",
+     "Meniscus repair",
+     "Rotator cuff repair",
+     "Shoulder & knee arthroscopy",
+     "Cartilage restoration"
+    ],
+    "cta": "Ask about sports medicine",
+    "photo": "/t/p/3bcba2.webp",
+    "thumb": "/t/p/568b5f.webp"
+   }
+  ],
+  "tech": {
+   "word": "Robot-assisted",
+   "headline": "surgery planned\nto the millimetre",
+   "label": "Technology",
+   "items": [
+    {
+     "title": "Robotic-arm assisted surgery",
+     "desc": "Implant positioning planned in 3D and executed to the millimetre."
+    },
+    {
+     "title": "Spinal navigation",
+     "desc": ""
+    },
+    {
+     "title": "Intra-operative imaging",
+     "desc": ""
+    },
+    {
+     "title": "Rehabilitation gym",
+     "desc": ""
+    }
+   ],
+   "photos": [
+    "/t/p/0ae0ca.webp",
+    "/t/p/568b5f.webp",
+    "/t/p/0ae0ca.webp",
+    "/t/p/3bcba2.webp"
+   ],
+   "reveal": "/t/p/568b5f.webp",
+   "verify": "VERIFY — equipment & standards at partner hospitals"
+  },
+  "team": {
+   "headline": "Your orthopaedic specialists",
+   "photo": "/t/p/28bc99.webp",
+   "lead": {
+    "name": "Dr. Anita Menon",
+    "role": "Chief, Joint Replacement & Spine Surgery"
+   },
+   "otherName": "[Specialist name]"
+  },
+  "why": "you home moving",
+  "stories": {
+   "tags": [
+    "Knee replacement",
+    "Hip replacement",
+    "Spine surgery",
+    "ACL repair"
+   ],
+   "attribution": "[First name] · [Country] · Knee replacement"
+  },
+  "closing": {
+   "line1": "Move freely again,",
+   "line2": "planned in days.",
+   "label": "Orthopaedics\nKochi, Kerala",
+   "photo": "/t/p/1f6bd8.webp"
+  },
+  "cta": "Ready to move without pain?\nRequest a free consultation.",
+  "preloader": [
+   "Joints",
+   "Spine",
+   "Sports"
+  ]
+ },
+ {
+  "n": "03",
+  "slug": "gynaecology-obstetrics-and-ivf",
+  "name": "Gynaecology, Obstetrics & IVF",
+  "cardTitle": "Gynaecology, Obstetrics & IVF",
+  "category": "Specialty",
+  "short": "Fertility treatment and women’s health with experienced reproductive specialists.",
+  "cardImg": "/t/15c31.webp",
+  "title": "Gynaecology,\nObstetrics & IVF",
+  "titleSize": 140,
+  "heroCaption": "Fertility treatment and women’s health with\nexperienced reproductive specialists.",
+  "heroNote": "Private, unhurried and\nexplained in your language.",
+  "object": "/t/15c31.webp",
+  "explore": {
+   "headline": "Every step of the\njourney, handled gently.",
+   "callouts": [
+    {
+     "title": "Assessment",
+     "sub": "Fertility tests & PCOS care",
+     "side": "left",
+     "top": 406,
+     "lineLeft": 396.0,
+     "lineW": 204.0,
+     "dot": 595.5
+    },
+    {
+     "title": "Stimulation",
+     "sub": "Monitored with 3D ultrasound",
+     "side": "left",
+     "top": 686,
+     "lineLeft": 396.0,
+     "lineW": 214.0,
+     "dot": 605.5
+    },
+    {
+     "title": "Embryology",
+     "sub": "IVF, ICSI & time-lapse imaging",
+     "side": "right",
+     "top": 386,
+     "lineLeft": 850.0,
+     "lineW": 194.0,
+     "dot": 845.5
+    },
+    {
+     "title": "Transfer",
+     "sub": "Fresh or frozen embryo transfer",
+     "side": "right",
+     "top": 666,
+     "lineLeft": 840.0,
+     "lineW": 204.0,
+     "dot": 835.5
+    }
+   ]
+  },
+  "sequence": {
+   "headline": "The family you have been waiting for",
+   "caption": "Fertility specialists who explain\nevery step in your language.",
+   "photos": [
+    "/t/cdaa2.webp",
+    "/t/p/168181.webp",
+    "/t/p/996750.webp",
+    "/t/p/a67201.webp"
+   ]
+  },
+  "statement": {
+   "lead": "Our goal is",
+   "strong": "to make fertility care private and simple to reach —",
+   "dim": " your history reviewed by a specialist before you travel, each step explained in your language, and support after you fly home.",
+   "portrait": "/t/p/a67201.webp",
+   "facts": [
+    {
+     "label": "Pricing",
+     "value": "Personalised packages from different hospitals"
+    },
+    {
+     "label": "Hospital stay",
+     "value": "1–2 weeks"
+    },
+    {
+     "label": "Time in India",
+     "value": "2–3 weeks per cycle"
+    }
+   ],
+   "verify": "VERIFY — stay & duration"
+  },
+  "areasLabel": "Areas of care:",
+  "areas": [
+   {
+    "name": "Fertility & IVF",
+    "title": "Fertility\n& IVF",
+    "desc": "Assisted reproduction with modern embryology and careful monitoring at every step.",
+    "services": [
+     "IVF",
+     "ICSI",
+     "Frozen embryo transfer",
+     "Egg freezing",
+     "IUI"
+    ],
+    "cta": "Ask about fertility & IVF",
+    "photo": "/t/p/168181.webp",
+    "thumb": "/t/p/996750.webp"
+   },
+   {
+    "name": "Gynaecological surgery",
+    "title": "Gynaecological\nsurgery",
+    "desc": "Keyhole surgery for common conditions, with short stays and quicker recovery.",
+    "services": [
+     "Laparoscopic hysterectomy",
+     "Fibroid removal (myomectomy)",
+     "Endometriosis surgery",
+     "Ovarian cyst removal",
+     "Hysteroscopy"
+    ],
+    "cta": "Ask about gynaecological surgery",
+    "photo": "/t/p/996750.webp",
+    "thumb": "/t/p/a67201.webp"
+   },
+   {
+    "name": "Women’s health",
+    "title": "Women’s\nhealth",
+    "desc": "Assessment and ongoing care for every stage of life.",
+    "services": [
+     "Fertility assessment",
+     "PCOS management",
+     "High-risk pregnancy care",
+     "Menopause care",
+     "Well-woman check-up"
+    ],
+    "cta": "Ask about women’s health",
+    "photo": "/t/p/a67201.webp",
+    "thumb": "/t/p/168181.webp"
+   }
+  ],
+  "tech": {
+   "word": "Science-led",
+   "headline": "fertility care, gentle\nat every step",
+   "label": "Technology",
+   "items": [
+    {
+     "title": "Embryology lab",
+     "desc": "Controlled conditions for fertilisation and embryo culture."
+    },
+    {
+     "title": "Time-lapse embryo imaging",
+     "desc": ""
+    },
+    {
+     "title": "Laparoscopic suite",
+     "desc": ""
+    },
+    {
+     "title": "3D / 4D ultrasound",
+     "desc": ""
+    }
+   ],
+   "photos": [
+    "/t/p/996750.webp",
+    "/t/p/168181.webp",
+    "/t/p/996750.webp",
+    "/t/p/a67201.webp"
+   ],
+   "reveal": "/t/p/168181.webp",
+   "verify": "VERIFY — equipment & standards at partner hospitals"
+  },
+  "team": {
+   "headline": "Your fertility specialists",
+   "photo": "/t/p/28bc99.webp",
+   "lead": {
+    "name": "Dr. Fathima Farook",
+    "role": "Director, Reproductive Medicine & IVF"
+   },
+   "otherName": "[Specialist name]"
+  },
+  "why": "your family home",
+  "stories": {
+   "tags": [
+    "IVF",
+    "ICSI",
+    "Egg freezing",
+    "Fibroid removal"
+   ],
+   "attribution": "[First name] · [Country] · IVF"
+  },
+  "closing": {
+   "line1": "A gentle journey,",
+   "line2": "planned around you.",
+   "label": "Gynaecology, Obstetrics & IVF\nKochi, Kerala",
+   "photo": "/t/p/f59937.webp"
+  },
+  "cta": "Ready to start your journey?\nRequest a free consultation.",
+  "preloader": [
+   "Fertility",
+   "Surgery",
+   "Wellbeing"
+  ]
+ },
+ {
+  "n": "04",
+  "slug": "paediatrics",
+  "name": "Paediatrics",
+  "cardTitle": "Paediatrics",
+  "category": "Specialty",
+  "short": "Gentle, expert care for babies, children and teenagers.",
+  "cardImg": "/t/71e52.webp",
+  "title": "Paediatrics",
+  "titleSize": 176,
+  "heroCaption": "Gentle, expert care for babies, children\nand teenagers.",
+  "heroNote": "Parents stay close\nat every step.",
+  "object": "/t/71e52.webp",
+  "explore": {
+   "headline": "Little patients.\nBig care.",
+   "callouts": [
+    {
+     "title": "Newborns",
+     "sub": "Neonatal intensive care",
+     "side": "left",
+     "top": 406,
+     "lineLeft": 396.0,
+     "lineW": 204.0,
+     "dot": 595.5
+    },
+    {
+     "title": "Breathing",
+     "sub": "Asthma & allergy care",
+     "side": "left",
+     "top": 686,
+     "lineLeft": 396.0,
+     "lineW": 214.0,
+     "dot": 605.5
+    },
+    {
+     "title": "Growth",
+     "sub": "Development & nutrition",
+     "side": "right",
+     "top": 386,
+     "lineLeft": 850.0,
+     "lineW": 194.0,
+     "dot": 845.5
+    },
+    {
+     "title": "Heart & more",
+     "sub": "Paediatric specialists",
+     "side": "right",
+     "top": 666,
+     "lineLeft": 840.0,
+     "lineW": 204.0,
+     "dot": 835.5
+    }
+   ]
+  },
+  "sequence": {
+   "headline": "Gentle care for growing lives",
+   "caption": "Paediatric specialists who put\nchildren and parents at ease.",
+   "photos": [
+    "/t/4e37f.webp",
+    "/t/p/05da4a.webp",
+    "/t/p/740170.webp",
+    "/t/p/22882d.webp"
+   ]
+  },
+  "statement": {
+   "lead": "Our goal is",
+   "strong": "to make expert care for children simple to reach —",
+   "dim": " your child’s reports reviewed by a paediatrician before you travel, a calm plan in days, and support after you fly home.",
+   "portrait": "/t/p/22882d.webp",
+   "facts": [
+    {
+     "label": "Pricing",
+     "value": "Personalised packages from different hospitals"
+    },
+    {
+     "label": "Hospital stay",
+     "value": "1–2 weeks"
+    },
+    {
+     "label": "Time in India",
+     "value": "Shared after review"
+    }
+   ],
+   "verify": "VERIFY — stay & duration"
+  },
+  "areasLabel": "Areas of care:",
+  "areas": [
+   {
+    "name": "Newborn & neonatal care",
+    "title": "Newborn\ncare",
+    "desc": "Specialist care for premature and unwell newborns in modern neonatal units.",
+    "services": [
+     "Neonatal intensive care (NICU)",
+     "Premature baby care",
+     "Newborn jaundice treatment",
+     "Newborn screening",
+     "Breastfeeding support"
+    ],
+    "cta": "Ask about newborn care",
+    "photo": "/t/p/05da4a.webp",
+    "thumb": "/t/p/740170.webp"
+   },
+   {
+    "name": "Paediatric specialties",
+    "title": "Paediatric\nspecialties",
+    "desc": "Sub-specialists for children’s heart, kidney, brain and digestive conditions.",
+    "services": [
+     "Paediatric cardiology",
+     "Paediatric neurology",
+     "Paediatric nephrology",
+     "Paediatric gastroenterology",
+     "Paediatric endocrinology"
+    ],
+    "cta": "Ask about paediatric specialists",
+    "photo": "/t/p/740170.webp",
+    "thumb": "/t/p/22882d.webp"
+   },
+   {
+    "name": "Growth & everyday health",
+    "title": "Growth &\nwellbeing",
+    "desc": "Check-ups and long-term care that help children grow strong.",
+    "services": [
+     "Growth & development assessment",
+     "Asthma & allergy care",
+     "Vaccination review",
+     "Nutrition & feeding clinics",
+     "Adolescent health"
+    ],
+    "cta": "Ask about growth & wellbeing",
+    "photo": "/t/p/22882d.webp",
+    "thumb": "/t/p/05da4a.webp"
+   }
+  ],
+  "tech": {
+   "word": "Child-centred",
+   "headline": "care designed around\nchildren and families",
+   "label": "How we care for children",
+   "items": [
+    {
+     "title": "Neonatal ICU",
+     "desc": "Intensive care for the smallest and sickest newborns."
+    },
+    {
+     "title": "Paediatric ICU",
+     "desc": ""
+    },
+    {
+     "title": "Child-friendly imaging",
+     "desc": ""
+    },
+    {
+     "title": "Play & family rooms",
+     "desc": ""
+    }
+   ],
+   "photos": [
+    "/t/p/740170.webp",
+    "/t/p/05da4a.webp",
+    "/t/p/740170.webp",
+    "/t/p/22882d.webp"
+   ],
+   "reveal": "/t/p/05da4a.webp",
+   "verify": "VERIFY — equipment & standards at partner hospitals"
+  },
+  "team": {
+   "headline": "Your child’s specialists",
+   "photo": "/t/p/28bc99.webp",
+   "lead": {
+    "name": "[Specialist name]",
+    "role": "Senior Consultant, Paediatrics"
+   },
+   "otherName": "[Specialist name]"
+  },
+  "why": "your child home well",
+  "stories": {
+   "tags": [
+    "Newborn care",
+    "Asthma care",
+    "Growth clinic",
+    "Paediatric cardiology"
+   ],
+   "attribution": "[First name] · [Country] · Newborn care"
+  },
+  "closing": {
+   "line1": "A healthy childhood,",
+   "line2": "planned with care.",
+   "label": "Paediatrics\nKochi, Kerala",
+   "photo": "/t/p/bb10c8.webp"
+  },
+  "cta": "Worried about your child’s health?\nRequest a free consultation.",
+  "preloader": [
+   "Newborns",
+   "Specialties",
+   "Growth"
+  ]
+ },
+ {
+  "n": "05",
+  "slug": "cardiology",
+  "name": "Cardiology",
+  "cardTitle": "Cardiology",
+  "category": "Specialty",
+  "short": "Heart surgery and cardiology by experienced cardiothoracic teams.",
+  "cardImg": "/t/813d2.webp",
+  "title": "Cardiology",
+  "titleSize": 176,
+  "heroCaption": "Heart surgery and cardiology by experienced\ncardiothoracic teams.",
+  "heroNote": "From your first ECG review\nto follow-up at home.",
+  "object": "/t/813d2.webp",
+  "explore": {
+   "headline": "One heart.\nEvery part of it, cared for.",
+   "callouts": [
+    {
+     "title": "Coronary arteries",
+     "sub": "Angioplasty, stenting & bypass",
+     "side": "left",
+     "top": 406,
+     "lineLeft": 396.0,
+     "lineW": 204.0,
+     "dot": 595.5
+    },
+    {
+     "title": "Heart muscle",
+     "sub": "Echo, CT & heart check-ups",
+     "side": "left",
+     "top": 686,
+     "lineLeft": 396.0,
+     "lineW": 214.0,
+     "dot": 605.5
+    },
+    {
+     "title": "Heart valves",
+     "sub": "Repair, replacement & TAVI",
+     "side": "right",
+     "top": 386,
+     "lineLeft": 850.0,
+     "lineW": 194.0,
+     "dot": 845.5
+    },
+    {
+     "title": "Heart rhythm",
+     "sub": "Ablation & pacemakers",
+     "side": "right",
+     "top": 666,
+     "lineLeft": 840.0,
+     "lineW": 204.0,
+     "dot": 835.5
+    }
+   ]
+  },
+  "sequence": {
+   "headline": "Every heartbeat, in expert hands",
+   "caption": "Cardiologists who review your case\nbefore you board a flight.",
+   "photos": [
+    "/t/f7a7a.webp",
+    "/t/p/580905.webp",
+    "/t/p/ffd0c6.webp",
+    "/t/p/0fec2e.webp"
+   ]
+  },
+  "statement": {
+   "lead": "Our goal is",
+   "strong": "to make expert heart care simple to reach —",
+   "dim": " your reports reviewed by a cardiologist before you travel, treatment planned in days, and follow-up after you fly home.",
+   "portrait": "/t/p/0fec2e.webp",
+   "facts": [
+    {
+     "label": "Pricing",
+     "value": "Personalised packages from different hospitals"
+    },
+    {
+     "label": "Hospital stay",
+     "value": "1–2 weeks"
+    },
+    {
+     "label": "Time in India",
+     "value": "3–4 weeks"
+    }
+   ],
+   "verify": "VERIFY — stay & duration"
+  },
+  "areasLabel": "Areas of care:",
+  "areas": [
+   {
+    "name": "Interventional cardiology",
+    "title": "Interventional\ncardiology",
+    "desc": "Minimally invasive procedures through a small puncture in the wrist or groin — usually with a short hospital stay.",
+    "services": [
+     "Coronary angiography",
+     "Angioplasty & stenting",
+     "Pacemaker implantation",
+     "Cardiac ablation",
+     "TAVI (transcatheter valve)"
+    ],
+    "cta": "Ask about interventional cardiology",
+    "photo": "/t/p/580905.webp",
+    "thumb": "/t/p/ffd0c6.webp"
+   },
+   {
+    "name": "Cardiac surgery",
+    "title": "Cardiac\nsurgery",
+    "desc": "Open and minimally invasive heart surgery for blocked arteries, valve disease and congenital conditions.",
+    "services": [
+     "Coronary bypass surgery (CABG)",
+     "Valve repair & replacement",
+     "Minimally invasive cardiac surgery",
+     "Congenital heart repair",
+     "Aortic surgery"
+    ],
+    "cta": "Ask about cardiac surgery",
+    "photo": "/t/p/ffd0c6.webp",
+    "thumb": "/t/p/0fec2e.webp"
+   },
+   {
+    "name": "Diagnostics & prevention",
+    "title": "Diagnostics\n& prevention",
+    "desc": "Clear answers before any decision is made — and a plan to protect your heart afterwards.",
+    "services": [
+     "Executive heart check-up",
+     "Echocardiography",
+     "CT coronary angiogram",
+     "Stress test (TMT)",
+     "Holter monitoring"
+    ],
+    "cta": "Ask about diagnostics & prevention",
+    "photo": "/t/p/0fec2e.webp",
+    "thumb": "/t/p/580905.webp"
+   }
+  ],
+  "tech": {
+   "word": "Precision-led",
+   "headline": "cardiology for hearts\nthat keep going strong",
+   "label": "Technology",
+   "items": [
+    {
+     "title": "Hybrid operating theatres",
+     "desc": "Surgery and catheter procedures in one room, so your team can adapt without moving you."
+    },
+    {
+     "title": "3D echocardiography",
+     "desc": ""
+    },
+    {
+     "title": "Cardiac CT",
+     "desc": ""
+    },
+    {
+     "title": "Electrophysiology lab",
+     "desc": ""
+    }
+   ],
+   "photos": [
+    "/t/p/ffd0c6.webp",
+    "/t/p/580905.webp",
+    "/t/p/ffd0c6.webp",
+    "/t/p/0fec2e.webp"
+   ],
+   "reveal": "/t/p/580905.webp",
+   "verify": "VERIFY — equipment & standards at partner hospitals"
+  },
+  "team": {
+   "headline": "Your heart specialists",
+   "photo": "/t/p/28bc99.webp",
+   "lead": {
+    "name": "Dr. Rajesh V. Kumar",
+    "role": "Senior Consultant, Cardiothoracic Surgery"
+   },
+   "otherName": "[Specialist name]"
+  },
+  "why": "you home stronger",
+  "stories": {
+   "tags": [
+    "Bypass surgery",
+    "Angioplasty",
+    "Valve replacement",
+    "Heart check-up"
+   ],
+   "attribution": "[First name] · [Country] · Bypass surgery"
+  },
+  "closing": {
+   "line1": "A stronger heart,",
+   "line2": "planned with care.",
+   "label": "Cardiology\nKochi, Kerala",
+   "photo": "/t/p/05f060.webp"
+  },
+  "cta": "Ready to talk about your heart?\nRequest a free consultation.",
+  "preloader": [
+   "Interventional",
+   "Surgery",
+   "Diagnostics"
+  ]
+ },
+ {
+  "n": "06",
+  "slug": "neurology-and-neurosurgery",
+  "name": "Neurology & Neurosurgery",
+  "cardTitle": "Neurology & Neurosurgery",
+  "category": "Specialty",
+  "short": "Brain, spine and nerve care by experienced neurologists and neurosurgeons.",
+  "cardImg": "/t/79d4a.webp",
+  "title": "Neurology &\nNeurosurgery",
+  "titleSize": 140,
+  "heroCaption": "Brain, spine and nerve care by experienced\nneurologists and neurosurgeons.",
+  "heroNote": "Clear answers from\nyour first scan review.",
+  "object": "/t/79d4a.webp",
+  "explore": {
+   "headline": "Every signal\nmatters.",
+   "callouts": [
+    {
+     "title": "Brain",
+     "sub": "Tumours & aneurysms",
+     "side": "left",
+     "top": 406,
+     "lineLeft": 396.0,
+     "lineW": 204.0,
+     "dot": 595.5
+    },
+    {
+     "title": "Stroke",
+     "sub": "Rapid care & rehabilitation",
+     "side": "left",
+     "top": 686,
+     "lineLeft": 396.0,
+     "lineW": 214.0,
+     "dot": 605.5
+    },
+    {
+     "title": "Movement",
+     "sub": "Parkinson’s & tremor care",
+     "side": "right",
+     "top": 386,
+     "lineLeft": 850.0,
+     "lineW": 194.0,
+     "dot": 845.5
+    },
+    {
+     "title": "Seizures",
+     "sub": "Epilepsy assessment & surgery",
+     "side": "right",
+     "top": 666,
+     "lineLeft": 840.0,
+     "lineW": 204.0,
+     "dot": 835.5
+    }
+   ]
+  },
+  "sequence": {
+   "headline": "Every signal, carefully read",
+   "caption": "Neurologists and neurosurgeons\nwho start with your scans.",
+   "photos": [
+    "/t/4c597.webp",
+    "/t/p/d1ea78.webp",
+    "/t/p/9dbe49.webp",
+    "/t/p/599767.webp"
+   ]
+  },
+  "statement": {
+   "lead": "Our goal is",
+   "strong": "to make expert brain and nerve care simple to reach —",
+   "dim": " your scans reviewed by a specialist before you travel, a clear plan in days, and follow-up after you fly home.",
+   "portrait": "/t/p/599767.webp",
+   "facts": [
+    {
+     "label": "Pricing",
+     "value": "Personalised packages from different hospitals"
+    },
+    {
+     "label": "Hospital stay",
+     "value": "1–2 weeks"
+    },
+    {
+     "label": "Time in India",
+     "value": "Shared after review"
+    }
+   ],
+   "verify": "VERIFY — stay & duration"
+  },
+  "areasLabel": "Areas of care:",
+  "areas": [
+   {
+    "name": "Neurosurgery",
+    "title": "Neuro-\nsurgery",
+    "desc": "Microscope and navigation-guided surgery for the brain, spine and nerves.",
+    "services": [
+     "Brain tumour surgery",
+     "Aneurysm treatment",
+     "Deep brain stimulation (DBS)",
+     "Hydrocephalus shunt surgery",
+     "Minimally invasive spine surgery"
+    ],
+    "cta": "Ask about neurosurgery",
+    "photo": "/t/p/d1ea78.webp",
+    "thumb": "/t/p/9dbe49.webp"
+   },
+   {
+    "name": "Neurology",
+    "title": "Neurology",
+    "desc": "Diagnosis and long-term care for conditions of the brain and nervous system.",
+    "services": [
+     "Stroke care",
+     "Epilepsy management",
+     "Parkinson’s disease care",
+     "Multiple sclerosis care",
+     "Migraine & headache clinic"
+    ],
+    "cta": "Ask about neurology",
+    "photo": "/t/p/9dbe49.webp",
+    "thumb": "/t/p/599767.webp"
+   },
+   {
+    "name": "Neuro-diagnostics & rehab",
+    "title": "Diagnostics\n& rehab",
+    "desc": "Precise tests and structured rehabilitation to help you regain function.",
+    "services": [
+     "MRI & CT brain imaging",
+     "EEG & video EEG",
+     "Nerve conduction studies (EMG/NCS)",
+     "Stroke rehabilitation",
+     "Neuro-physiotherapy"
+    ],
+    "cta": "Ask about neuro diagnostics & rehab",
+    "photo": "/t/p/599767.webp",
+    "thumb": "/t/p/d1ea78.webp"
+   }
+  ],
+  "tech": {
+   "word": "Navigation-guided",
+   "headline": "neurosurgery planned\nto the millimetre",
+   "label": "Technology",
+   "items": [
+    {
+     "title": "Neuronavigation",
+     "desc": "Real-time 3D guidance during brain and spine surgery."
+    },
+    {
+     "title": "Surgical microscope",
+     "desc": ""
+    },
+    {
+     "title": "Intra-operative monitoring",
+     "desc": ""
+    },
+    {
+     "title": "3T MRI",
+     "desc": ""
+    }
+   ],
+   "photos": [
+    "/t/p/9dbe49.webp",
+    "/t/p/d1ea78.webp",
+    "/t/p/9dbe49.webp",
+    "/t/p/599767.webp"
+   ],
+   "reveal": "/t/p/d1ea78.webp",
+   "verify": "VERIFY — equipment & standards at partner hospitals"
+  },
+  "team": {
+   "headline": "Your neuro specialists",
+   "photo": "/t/p/28bc99.webp",
+   "lead": {
+    "name": "[Specialist name]",
+    "role": "Senior Consultant, Neurosurgery"
+   },
+   "otherName": "[Specialist name]"
+  },
+  "why": "your focus home",
+  "stories": {
+   "tags": [
+    "Brain tumour surgery",
+    "Epilepsy care",
+    "Stroke rehab",
+    "Parkinson’s care"
+   ],
+   "attribution": "[First name] · [Country] · Brain tumour surgery"
+  },
+  "closing": {
+   "line1": "A clearer path,",
+   "line2": "planned with care.",
+   "label": "Neurology & Neurosurgery\nKochi, Kerala",
+   "photo": "/t/p/63c90e.webp"
+  },
+  "cta": "Need a brain or spine opinion?\nRequest a free consultation.",
+  "preloader": [
+   "Neurosurgery",
+   "Neurology",
+   "Rehab"
+  ]
+ },
+ {
+  "n": "07",
+  "slug": "nephrology",
+  "name": "Nephrology",
+  "cardTitle": "Nephrology",
+  "category": "Specialty",
+  "short": "Kidney care, dialysis and transplant with experienced nephrologists.",
+  "cardImg": "/t/ecbcf.webp",
+  "title": "Nephrology",
+  "titleSize": 176,
+  "heroCaption": "Kidney care, dialysis and transplant\nwith experienced nephrologists.",
+  "heroNote": "Dialysis can be planned\naround your stay.",
+  "object": "/t/ecbcf.webp",
+  "explore": {
+   "headline": "Two kidneys.\nOne careful plan.",
+   "callouts": [
+    {
+     "title": "Filtering",
+     "sub": "Chronic kidney disease care",
+     "side": "left",
+     "top": 406,
+     "lineLeft": 396.0,
+     "lineW": 204.0,
+     "dot": 595.5
+    },
+    {
+     "title": "Dialysis",
+     "sub": "Haemo & peritoneal dialysis",
+     "side": "left",
+     "top": 686,
+     "lineLeft": 396.0,
+     "lineW": 214.0,
+     "dot": 605.5
+    },
+    {
+     "title": "Stones",
+     "sub": "Kidney stone management",
+     "side": "right",
+     "top": 386,
+     "lineLeft": 850.0,
+     "lineW": 194.0,
+     "dot": 845.5
+    },
+    {
+     "title": "Transplant",
+     "sub": "Living-donor kidney transplant",
+     "side": "right",
+     "top": 666,
+     "lineLeft": 840.0,
+     "lineW": 204.0,
+     "dot": 835.5
+    }
+   ]
+  },
+  "sequence": {
+   "headline": "Kidney care that fits your life",
+   "caption": "Dialysis planned around your stay,\ntransplant done the right way.",
+   "photos": [
+    "/t/c75d8.webp",
+    "/t/p/3064bb.webp",
+    "/t/p/96ee52.webp",
+    "/t/p/7926ec.webp"
+   ]
+  },
+  "statement": {
+   "lead": "Our goal is",
+   "strong": "to make expert kidney care simple to reach —",
+   "dim": " your reports reviewed by a nephrologist before you travel, dialysis planned around your stay, and follow-up after you fly home.",
+   "portrait": "/t/p/7926ec.webp",
+   "facts": [
+    {
+     "label": "Pricing",
+     "value": "Personalised packages from different hospitals"
+    },
+    {
+     "label": "Hospital stay",
+     "value": "1–2 weeks"
+    },
+    {
+     "label": "Time in India",
+     "value": "Shared after review"
+    }
+   ],
+   "verify": "VERIFY — stay & duration"
+  },
+  "areasLabel": "Areas of care:",
+  "areas": [
+   {
+    "name": "Kidney disease care",
+    "title": "Kidney\ndisease care",
+    "desc": "Diagnosis and long-term care to protect kidney function.",
+    "services": [
+     "Chronic kidney disease (CKD) care",
+     "Acute kidney injury care",
+     "Glomerulonephritis treatment",
+     "Diabetic kidney disease",
+     "Hypertension & kidney care"
+    ],
+    "cta": "Ask about kidney disease care",
+    "photo": "/t/p/3064bb.webp",
+    "thumb": "/t/p/96ee52.webp"
+   },
+   {
+    "name": "Dialysis",
+    "title": "Dialysis",
+    "desc": "Safe, comfortable dialysis for visitors and for patients preparing for transplant.",
+    "services": [
+     "Haemodialysis",
+     "Peritoneal dialysis",
+     "Holiday dialysis for visitors",
+     "Dialysis access (AV fistula)",
+     "CRRT in intensive care"
+    ],
+    "cta": "Ask about dialysis",
+    "photo": "/t/p/96ee52.webp",
+    "thumb": "/t/p/7926ec.webp"
+   },
+   {
+    "name": "Kidney transplant",
+    "title": "Kidney\ntransplant",
+    "desc": "Living-donor kidney transplant with careful assessment and full legal compliance.",
+    "services": [
+     "Transplant evaluation",
+     "Living-donor transplant",
+     "Laparoscopic donor surgery",
+     "ABO-incompatible transplant",
+     "Post-transplant care"
+    ],
+    "cta": "Ask about kidney transplant",
+    "photo": "/t/p/7926ec.webp",
+    "thumb": "/t/p/3064bb.webp"
+   }
+  ],
+  "tech": {
+   "word": "Kidney-first",
+   "headline": "care that protects\nyour kidneys",
+   "label": "Technology",
+   "items": [
+    {
+     "title": "Modern dialysis units",
+     "desc": "Monitored dialysis with ultrapure water systems."
+    },
+    {
+     "title": "Transplant ICU",
+     "desc": ""
+    },
+    {
+     "title": "Kidney biopsy & pathology",
+     "desc": ""
+    },
+    {
+     "title": "Laparoscopic donor surgery",
+     "desc": ""
+    }
+   ],
+   "photos": [
+    "/t/p/96ee52.webp",
+    "/t/p/3064bb.webp",
+    "/t/p/96ee52.webp",
+    "/t/p/7926ec.webp"
+   ],
+   "reveal": "/t/p/3064bb.webp",
+   "verify": "VERIFY — equipment & standards at partner hospitals"
+  },
+  "team": {
+   "headline": "Your kidney specialists",
+   "photo": "/t/p/28bc99.webp",
+   "lead": {
+    "name": "[Specialist name]",
+    "role": "Senior Consultant, Nephrology"
+   },
+   "otherName": "[Specialist name]"
+  },
+  "why": "your strength home",
+  "stories": {
+   "tags": [
+    "Kidney transplant",
+    "Dialysis",
+    "CKD care",
+    "Kidney stones"
+   ],
+   "attribution": "[First name] · [Country] · Kidney transplant"
+  },
+  "closing": {
+   "line1": "Healthier kidneys,",
+   "line2": "planned with care.",
+   "label": "Nephrology\nKochi, Kerala",
+   "photo": "/t/p/f9e0d1.webp"
+  },
+  "cta": "Need a kidney specialist?\nRequest a free consultation.",
+  "preloader": [
+   "Kidney care",
+   "Dialysis",
+   "Transplant"
+  ]
+ },
+ {
+  "n": "08",
+  "slug": "urology-and-andrology",
+  "name": "Urology & Andrology",
+  "cardTitle": "Urology & Andrology",
+  "category": "Specialty",
+  "short": "Kidney stone, prostate and men’s health care with experienced urologists.",
+  "cardImg": "/t/3a72f.webp",
+  "title": "Urology &\nAndrology",
+  "titleSize": 176,
+  "heroCaption": "Kidney stone, prostate and men’s health\ncare with experienced urologists.",
+  "heroNote": "Private, discreet and\nexplained in your language.",
+  "object": "/t/3a72f.webp",
+  "explore": {
+   "headline": "Discreet care.\nClear answers.",
+   "callouts": [
+    {
+     "title": "Kidney stones",
+     "sub": "Laser & keyhole removal",
+     "side": "left",
+     "top": 406,
+     "lineLeft": 396.0,
+     "lineW": 204.0,
+     "dot": 595.5
+    },
+    {
+     "title": "Bladder",
+     "sub": "Incontinence & bladder care",
+     "side": "left",
+     "top": 686,
+     "lineLeft": 396.0,
+     "lineW": 214.0,
+     "dot": 605.5
+    },
+    {
+     "title": "Prostate",
+     "sub": "Enlargement & cancer care",
+     "side": "right",
+     "top": 386,
+     "lineLeft": 850.0,
+     "lineW": 194.0,
+     "dot": 845.5
+    },
+    {
+     "title": "Men’s health",
+     "sub": "Andrology & fertility",
+     "side": "right",
+     "top": 666,
+     "lineLeft": 840.0,
+     "lineW": 204.0,
+     "dot": 835.5
+    }
+   ]
+  },
+  "sequence": {
+   "headline": "Discreet care, clear answers",
+   "caption": "Experienced urologists, private\nconsultations in your language.",
+   "photos": [
+    "/t/06128.webp",
+    "/t/p/d7f9fe.webp",
+    "/t/p/ecebc7.webp",
+    "/t/p/33056f.webp"
+   ]
+  },
+  "statement": {
+   "lead": "Our goal is",
+   "strong": "to make expert urology care private and simple to reach —",
+   "dim": " your reports reviewed by a urologist before you travel, a clear plan in days, and follow-up after you fly home.",
+   "portrait": "/t/p/33056f.webp",
+   "facts": [
+    {
+     "label": "Pricing",
+     "value": "Personalised packages from different hospitals"
+    },
+    {
+     "label": "Hospital stay",
+     "value": "1–2 weeks"
+    },
+    {
+     "label": "Time in India",
+     "value": "Shared after review"
+    }
+   ],
+   "verify": "VERIFY — stay & duration"
+  },
+  "areasLabel": "Areas of care:",
+  "areas": [
+   {
+    "name": "Stones & endourology",
+    "title": "Stones &\nendourology",
+    "desc": "Minimally invasive removal of kidney and ureter stones, often without cuts.",
+    "services": [
+     "Laser stone surgery (RIRS)",
+     "Ureteroscopy (URS)",
+     "PCNL for large stones",
+     "Shock-wave lithotripsy",
+     "Stone prevention clinic"
+    ],
+    "cta": "Ask about kidney stones",
+    "photo": "/t/p/d7f9fe.webp",
+    "thumb": "/t/p/ecebc7.webp"
+   },
+   {
+    "name": "Prostate & uro-oncology",
+    "title": "Prostate &\nuro-oncology",
+    "desc": "Precise treatment for prostate enlargement and urological cancers.",
+    "services": [
+     "HoLEP laser prostate surgery",
+     "TURP",
+     "Robotic prostatectomy",
+     "Bladder cancer surgery",
+     "Kidney cancer surgery"
+    ],
+    "cta": "Ask about prostate care",
+    "photo": "/t/p/ecebc7.webp",
+    "thumb": "/t/p/33056f.webp"
+   },
+   {
+    "name": "Andrology & men’s health",
+    "title": "Andrology",
+    "desc": "Private, respectful care for men’s sexual and reproductive health.",
+    "services": [
+     "Male infertility assessment",
+     "Erectile dysfunction care",
+     "Varicocele treatment",
+     "Penile implant surgery",
+     "Vasectomy & reversal"
+    ],
+    "cta": "Ask about andrology",
+    "photo": "/t/p/33056f.webp",
+    "thumb": "/t/p/d7f9fe.webp"
+   }
+  ],
+  "tech": {
+   "word": "Laser-precise",
+   "headline": "urology with less pain\nand faster recovery",
+   "label": "Technology",
+   "items": [
+    {
+     "title": "Holmium laser",
+     "desc": "Breaks stones and treats the prostate with minimal bleeding."
+    },
+    {
+     "title": "Flexible ureteroscopy",
+     "desc": ""
+    },
+    {
+     "title": "Robotic surgery",
+     "desc": ""
+    },
+    {
+     "title": "Urodynamics lab",
+     "desc": ""
+    }
+   ],
+   "photos": [
+    "/t/p/ecebc7.webp",
+    "/t/p/d7f9fe.webp",
+    "/t/p/ecebc7.webp",
+    "/t/p/33056f.webp"
+   ],
+   "reveal": "/t/p/d7f9fe.webp",
+   "verify": "VERIFY — equipment & standards at partner hospitals"
+  },
+  "team": {
+   "headline": "Your urology specialists",
+   "photo": "/t/p/28bc99.webp",
+   "lead": {
+    "name": "[Specialist name]",
+    "role": "Senior Consultant, Urology"
+   },
+   "otherName": "[Specialist name]"
+  },
+  "why": "your comfort home",
+  "stories": {
+   "tags": [
+    "Kidney stones",
+    "Prostate surgery",
+    "Male infertility",
+    "Bladder care"
+   ],
+   "attribution": "[First name] · [Country] · Kidney stones"
+  },
+  "closing": {
+   "line1": "Discreet care,",
+   "line2": "planned around you.",
+   "label": "Urology & Andrology\nKochi, Kerala",
+   "photo": "/t/p/733d8b.webp"
+  },
+  "cta": "Need a urology opinion?\nRequest a free consultation.",
+  "preloader": [
+   "Stones",
+   "Prostate",
+   "Andrology"
+  ]
+ },
+ {
+  "n": "09",
+  "slug": "dermatology",
+  "name": "Dermatology",
+  "cardTitle": "Dermatology",
+  "category": "Specialty",
+  "short": "Medical, surgical and aesthetic skin care with experienced dermatologists.",
+  "cardImg": "/t/b98ab.webp",
+  "title": "Dermatology",
+  "titleSize": 160,
+  "heroCaption": "Medical, surgical and aesthetic skin care\nwith experienced dermatologists.",
+  "heroNote": "Treatment plans that fit\ninto a short stay.",
+  "object": "/t/b98ab.webp",
+  "explore": {
+   "headline": "Healthy skin,\nlayer by layer.",
+   "callouts": [
+    {
+     "title": "Surface",
+     "sub": "Acne, eczema & psoriasis",
+     "side": "left",
+     "top": 406,
+     "lineLeft": 396.0,
+     "lineW": 204.0,
+     "dot": 595.5
+    },
+    {
+     "title": "Deeper layers",
+     "sub": "Laser & scar care",
+     "side": "left",
+     "top": 686,
+     "lineLeft": 396.0,
+     "lineW": 214.0,
+     "dot": 605.5
+    },
+    {
+     "title": "Pigment",
+     "sub": "Melasma & vitiligo care",
+     "side": "right",
+     "top": 386,
+     "lineLeft": 850.0,
+     "lineW": 194.0,
+     "dot": 845.5
+    },
+    {
+     "title": "Follicles",
+     "sub": "Hair loss treatment",
+     "side": "right",
+     "top": 666,
+     "lineLeft": 840.0,
+     "lineW": 204.0,
+     "dot": 835.5
+    }
+   ]
+  },
+  "sequence": {
+   "headline": "Healthy skin, realistic results",
+   "caption": "Dermatologists who treat the cause,\nnot just the surface.",
+   "photos": [
+    "/t/d2dfb.webp",
+    "/t/p/58b0cb.webp",
+    "/t/p/253b1c.webp",
+    "/t/p/72da43.webp"
+   ]
+  },
+  "statement": {
+   "lead": "Our goal is",
+   "strong": "to make expert skin care simple to reach —",
+   "dim": " your photos and history reviewed by a dermatologist before you travel, a plan built for your stay, and follow-up after you fly home.",
+   "portrait": "/t/p/72da43.webp",
+   "facts": [
+    {
+     "label": "Pricing",
+     "value": "Personalised packages from different hospitals"
+    },
+    {
+     "label": "Hospital stay",
+     "value": "1–2 weeks"
+    },
+    {
+     "label": "Time in India",
+     "value": "Shared after review"
+    }
+   ],
+   "verify": "VERIFY — stay & duration"
+  },
+  "areasLabel": "Areas of care:",
+  "areas": [
+   {
+    "name": "Medical dermatology",
+    "title": "Medical\ndermatology",
+    "desc": "Diagnosis and long-term care for chronic skin conditions.",
+    "services": [
+     "Psoriasis care",
+     "Eczema & dermatitis",
+     "Acne treatment",
+     "Vitiligo treatment",
+     "Skin allergy testing"
+    ],
+    "cta": "Ask about medical dermatology",
+    "photo": "/t/p/58b0cb.webp",
+    "thumb": "/t/p/253b1c.webp"
+   },
+   {
+    "name": "Laser & aesthetic dermatology",
+    "title": "Laser &\naesthetic",
+    "desc": "Evidence-based laser and skin treatments with realistic results.",
+    "services": [
+     "Laser hair reduction",
+     "Pigmentation & melasma treatment",
+     "Acne scar treatment",
+     "Chemical peels",
+     "Tattoo removal"
+    ],
+    "cta": "Ask about laser treatments",
+    "photo": "/t/p/253b1c.webp",
+    "thumb": "/t/p/72da43.webp"
+   },
+   {
+    "name": "Hair & dermatosurgery",
+    "title": "Hair &\nskin surgery",
+    "desc": "Day procedures for hair loss, moles and skin lesions.",
+    "services": [
+     "Hair loss assessment",
+     "PRP for hair",
+     "Mole & cyst removal",
+     "Skin biopsy",
+     "Vitiligo surgery"
+    ],
+    "cta": "Ask about hair & skin surgery",
+    "photo": "/t/p/72da43.webp",
+    "thumb": "/t/p/58b0cb.webp"
+   }
+  ],
+  "tech": {
+   "word": "Evidence-led",
+   "headline": "skin care with\nrealistic results",
+   "label": "Technology",
+   "items": [
+    {
+     "title": "Digital dermoscopy",
+     "desc": "Magnified imaging to track moles and lesions."
+    },
+    {
+     "title": "Fractional & Q-switched lasers",
+     "desc": ""
+    },
+    {
+     "title": "Phototherapy (NB-UVB)",
+     "desc": ""
+    },
+    {
+     "title": "Allergy patch testing",
+     "desc": ""
+    }
+   ],
+   "photos": [
+    "/t/p/253b1c.webp",
+    "/t/p/58b0cb.webp",
+    "/t/p/253b1c.webp",
+    "/t/p/72da43.webp"
+   ],
+   "reveal": "/t/p/58b0cb.webp",
+   "verify": "VERIFY — equipment & standards at partner hospitals"
+  },
+  "team": {
+   "headline": "Your skin specialists",
+   "photo": "/t/p/28bc99.webp",
+   "lead": {
+    "name": "[Specialist name]",
+    "role": "Senior Consultant, Dermatology"
+   },
+   "otherName": "[Specialist name]"
+  },
+  "why": "your confidence home",
+  "stories": {
+   "tags": [
+    "Psoriasis care",
+    "Laser treatment",
+    "Hair loss",
+    "Vitiligo"
+   ],
+   "attribution": "[First name] · [Country] · Psoriasis care"
+  },
+  "closing": {
+   "line1": "Healthier skin,",
+   "line2": "planned with care.",
+   "label": "Dermatology\nKochi, Kerala",
+   "photo": "/t/p/4c8d88.webp"
+  },
+  "cta": "Ready to talk about your skin?\nRequest a free consultation.",
+  "preloader": [
+   "Medical",
+   "Laser",
+   "Hair & surgery"
+  ]
+ },
+ {
+  "n": "10",
+  "slug": "pulmonology",
+  "name": "Pulmonology",
+  "cardTitle": "Pulmonology",
+  "category": "Specialty",
+  "short": "Breathing and lung care with experienced respiratory physicians.",
+  "cardImg": "/t/246ea.webp",
+  "title": "Pulmonology",
+  "titleSize": 160,
+  "heroCaption": "Breathing and lung care with experienced\nrespiratory physicians.",
+  "heroNote": "Clear tests and a clear\nplan from day one.",
+  "object": "/t/246ea.webp",
+  "explore": {
+   "headline": "Every breath,\nlooked after.",
+   "callouts": [
+    {
+     "title": "Airways",
+     "sub": "Asthma & COPD care",
+     "side": "left",
+     "top": 406,
+     "lineLeft": 396.0,
+     "lineW": 204.0,
+     "dot": 595.5
+    },
+    {
+     "title": "Lung tissue",
+     "sub": "Interstitial lung disease",
+     "side": "left",
+     "top": 686,
+     "lineLeft": 396.0,
+     "lineW": 214.0,
+     "dot": 605.5
+    },
+    {
+     "title": "Sleep",
+     "sub": "Sleep apnoea studies",
+     "side": "right",
+     "top": 386,
+     "lineLeft": 850.0,
+     "lineW": 194.0,
+     "dot": 845.5
+    },
+    {
+     "title": "Nodules",
+     "sub": "Bronchoscopy & biopsy",
+     "side": "right",
+     "top": 666,
+     "lineLeft": 840.0,
+     "lineW": 204.0,
+     "dot": 835.5
+    }
+   ]
+  },
+  "sequence": {
+   "headline": "Breathe easier, with clear answers",
+   "caption": "Respiratory physicians and modern\nlung-function testing.",
+   "photos": [
+    "/t/46ddb.webp",
+    "/t/p/927fcc.webp",
+    "/t/p/a93795.webp",
+    "/t/p/da6d62.webp"
+   ]
+  },
+  "statement": {
+   "lead": "Our goal is",
+   "strong": "to make expert lung care simple to reach —",
+   "dim": " your scans reviewed by a pulmonologist before you travel, clear tests in days, and follow-up after you fly home.",
+   "portrait": "/t/p/da6d62.webp",
+   "facts": [
+    {
+     "label": "Pricing",
+     "value": "Personalised packages from different hospitals"
+    },
+    {
+     "label": "Hospital stay",
+     "value": "1–2 weeks"
+    },
+    {
+     "label": "Time in India",
+     "value": "Shared after review"
+    }
+   ],
+   "verify": "VERIFY — stay & duration"
+  },
+  "areasLabel": "Areas of care:",
+  "areas": [
+   {
+    "name": "Airway diseases",
+    "title": "Airway\ndiseases",
+    "desc": "Long-term control of asthma, COPD and chronic cough.",
+    "services": [
+     "Asthma care",
+     "COPD management",
+     "Chronic cough clinic",
+     "Bronchiectasis care",
+     "Pulmonary rehabilitation"
+    ],
+    "cta": "Ask about airway diseases",
+    "photo": "/t/p/927fcc.webp",
+    "thumb": "/t/p/a93795.webp"
+   },
+   {
+    "name": "Interventional pulmonology",
+    "title": "Interventional\npulmonology",
+    "desc": "Minimally invasive tests and treatments through the airways.",
+    "services": [
+     "Bronchoscopy",
+     "EBUS-guided biopsy",
+     "Thoracoscopy",
+     "Pleural effusion drainage",
+     "Airway stenting"
+    ],
+    "cta": "Ask about interventional pulmonology",
+    "photo": "/t/p/a93795.webp",
+    "thumb": "/t/p/da6d62.webp"
+   },
+   {
+    "name": "Sleep & critical care",
+    "title": "Sleep &\ncritical care",
+    "desc": "Sleep studies and specialist care for serious breathing problems.",
+    "services": [
+     "Sleep study (polysomnography)",
+     "Sleep apnoea & CPAP care",
+     "Interstitial lung disease care",
+     "Tuberculosis care",
+     "Respiratory ICU"
+    ],
+    "cta": "Ask about sleep & critical care",
+    "photo": "/t/p/da6d62.webp",
+    "thumb": "/t/p/927fcc.webp"
+   }
+  ],
+  "tech": {
+   "word": "Breath by breath",
+   "headline": "lung care with\nclear answers",
+   "label": "Technology",
+   "items": [
+    {
+     "title": "Pulmonary function lab",
+     "desc": "Detailed breathing tests in a single visit."
+    },
+    {
+     "title": "EBUS bronchoscopy",
+     "desc": ""
+    },
+    {
+     "title": "Sleep laboratory",
+     "desc": ""
+    },
+    {
+     "title": "High-resolution CT",
+     "desc": ""
+    }
+   ],
+   "photos": [
+    "/t/p/a93795.webp",
+    "/t/p/927fcc.webp",
+    "/t/p/a93795.webp",
+    "/t/p/da6d62.webp"
+   ],
+   "reveal": "/t/p/927fcc.webp",
+   "verify": "VERIFY — equipment & standards at partner hospitals"
+  },
+  "team": {
+   "headline": "Your lung specialists",
+   "photo": "/t/p/28bc99.webp",
+   "lead": {
+    "name": "[Specialist name]",
+    "role": "Senior Consultant, Pulmonology"
+   },
+   "otherName": "[Specialist name]"
+  },
+  "why": "you home breathing easier",
+  "stories": {
+   "tags": [
+    "Asthma care",
+    "COPD",
+    "Sleep apnoea",
+    "Bronchoscopy"
+   ],
+   "attribution": "[First name] · [Country] · Asthma care"
+  },
+  "closing": {
+   "line1": "Easier breathing,",
+   "line2": "planned with care.",
+   "label": "Pulmonology\nKochi, Kerala",
+   "photo": "/t/p/2d49d4.webp"
+  },
+  "cta": "Need a lung specialist?\nRequest a free consultation.",
+  "preloader": [
+   "Airways",
+   "Interventional",
+   "Sleep"
+  ]
+ },
+ {
+  "n": "11",
+  "slug": "gastroenterology-and-gi-surgery",
+  "name": "Gastroenterology & GI Surgery",
+  "cardTitle": "Gastroenterology & GI Surgery",
+  "category": "Specialty",
+  "short": "Digestive, liver and GI surgery care by experienced specialists.",
+  "cardImg": "/t/33931.webp",
+  "title": "Gastroenterology\n& GI Surgery",
+  "titleSize": 126,
+  "heroCaption": "Digestive, liver and GI surgery care by\nexperienced specialists.",
+  "heroNote": "Clear tests and a clear\nplan from day one.",
+  "object": "/t/33931.webp",
+  "explore": {
+   "headline": "Digestive health,\nfrom end to end.",
+   "callouts": [
+    {
+     "title": "Oesophagus",
+     "sub": "Reflux & swallowing care",
+     "side": "left",
+     "top": 406,
+     "lineLeft": 396.0,
+     "lineW": 204.0,
+     "dot": 595.5
+    },
+    {
+     "title": "Bowel",
+     "sub": "Colonoscopy & IBD care",
+     "side": "left",
+     "top": 686,
+     "lineLeft": 396.0,
+     "lineW": 214.0,
+     "dot": 605.5
+    },
+    {
+     "title": "Liver",
+     "sub": "Hepatology & liver care",
+     "side": "right",
+     "top": 386,
+     "lineLeft": 850.0,
+     "lineW": 194.0,
+     "dot": 845.5
+    },
+    {
+     "title": "Stomach",
+     "sub": "Endoscopy & ulcer care",
+     "side": "right",
+     "top": 666,
+     "lineLeft": 840.0,
+     "lineW": 204.0,
+     "dot": 835.5
+    }
+   ]
+  },
+  "sequence": {
+   "headline": "Digestive health, end to end",
+   "caption": "Endoscopy, liver care and GI surgery\nunder one coordinated plan.",
+   "photos": [
+    "/t/a4896.webp",
+    "/t/p/9ed40c.webp",
+    "/t/p/60db10.webp",
+    "/t/p/eb03bd.webp"
+   ]
+  },
+  "statement": {
+   "lead": "Our goal is",
+   "strong": "to make expert digestive care simple to reach —",
+   "dim": " your reports reviewed by a specialist before you travel, tests and treatment planned in days, and follow-up after you fly home.",
+   "portrait": "/t/p/eb03bd.webp",
+   "facts": [
+    {
+     "label": "Pricing",
+     "value": "Personalised packages from different hospitals"
+    },
+    {
+     "label": "Hospital stay",
+     "value": "1–2 weeks"
+    },
+    {
+     "label": "Time in India",
+     "value": "Shared after review"
+    }
+   ],
+   "verify": "VERIFY — stay & duration"
+  },
+  "areasLabel": "Areas of care:",
+  "areas": [
+   {
+    "name": "Gastroenterology & endoscopy",
+    "title": "Endoscopy",
+    "desc": "Diagnosis and treatment through the scope, usually as a day procedure.",
+    "services": [
+     "Upper GI endoscopy",
+     "Colonoscopy",
+     "ERCP",
+     "Endoscopic ultrasound (EUS)",
+     "Capsule endoscopy"
+    ],
+    "cta": "Ask about endoscopy",
+    "photo": "/t/p/9ed40c.webp",
+    "thumb": "/t/p/60db10.webp"
+   },
+   {
+    "name": "Liver & pancreas care",
+    "title": "Liver &\npancreas",
+    "desc": "Specialist care for fatty liver, hepatitis and pancreatic conditions.",
+    "services": [
+     "Fatty liver care",
+     "Hepatitis B & C treatment",
+     "Cirrhosis care",
+     "Pancreatitis care",
+     "Liver transplant evaluation"
+    ],
+    "cta": "Ask about liver care",
+    "photo": "/t/p/60db10.webp",
+    "thumb": "/t/p/eb03bd.webp"
+   },
+   {
+    "name": "GI & bariatric surgery",
+    "title": "GI\nsurgery",
+    "desc": "Keyhole and robotic surgery for the stomach, bowel and weight loss.",
+    "services": [
+     "Laparoscopic colorectal surgery",
+     "Anti-reflux surgery",
+     "Bariatric (weight-loss) surgery",
+     "Pancreatic surgery (Whipple)",
+     "GI cancer surgery"
+    ],
+    "cta": "Ask about GI surgery",
+    "photo": "/t/p/eb03bd.webp",
+    "thumb": "/t/p/9ed40c.webp"
+   }
+  ],
+  "tech": {
+   "word": "Scope-guided",
+   "headline": "digestive care with\nfewer incisions",
+   "label": "Technology",
+   "items": [
+    {
+     "title": "HD endoscopy suite",
+     "desc": "High-definition scopes for precise diagnosis and treatment."
+    },
+    {
+     "title": "Endoscopic ultrasound",
+     "desc": ""
+    },
+    {
+     "title": "FibroScan liver testing",
+     "desc": ""
+    },
+    {
+     "title": "Robotic GI surgery",
+     "desc": ""
+    }
+   ],
+   "photos": [
+    "/t/p/60db10.webp",
+    "/t/p/9ed40c.webp",
+    "/t/p/60db10.webp",
+    "/t/p/eb03bd.webp"
+   ],
+   "reveal": "/t/p/9ed40c.webp",
+   "verify": "VERIFY — equipment & standards at partner hospitals"
+  },
+  "team": {
+   "headline": "Your digestive specialists",
+   "photo": "/t/p/28bc99.webp",
+   "lead": {
+    "name": "[Specialist name]",
+    "role": "Senior Consultant, Gastroenterology"
+   },
+   "otherName": "[Specialist name]"
+  },
+  "why": "your comfort home",
+  "stories": {
+   "tags": [
+    "Endoscopy",
+    "Liver care",
+    "Bariatric surgery",
+    "Colonoscopy"
+   ],
+   "attribution": "[First name] · [Country] · Endoscopy"
+  },
+  "closing": {
+   "line1": "Better digestion,",
+   "line2": "planned with care.",
+   "label": "Gastroenterology & GI Surgery\nKochi, Kerala",
+   "photo": "/t/p/095a61.webp"
+  },
+  "cta": "Need a digestive specialist?\nRequest a free consultation.",
+  "preloader": [
+   "Endoscopy",
+   "Liver",
+   "GI surgery"
+  ]
+ },
+ {
+  "n": "12",
+  "slug": "surgical-oncology-and-cancer-care",
+  "name": "Surgical Oncology & Cancer Care",
+  "cardTitle": "Surgical Oncology & Cancer Care",
+  "category": "Specialty",
+  "short": "Comprehensive cancer care — precise diagnosis, advanced radiation and surgery.",
+  "cardImg": "/t/9b94c.webp",
+  "title": "Surgical Oncology\n& Cancer Care",
+  "titleSize": 140,
+  "heroCaption": "Comprehensive cancer care — precise diagnosis,\nadvanced radiation and surgery.",
+  "heroNote": "A coordinator beside you\nthrough every cycle.",
+  "object": "/t/9b94c.webp",
+  "explore": {
+   "headline": "Treatment as precise\nas the science behind it.",
+   "callouts": [
+    {
+     "title": "Diagnosis",
+     "sub": "PET-CT, biopsy & tumour board",
+     "side": "left",
+     "top": 406,
+     "lineLeft": 396.0,
+     "lineW": 204.0,
+     "dot": 595.5
+    },
+    {
+     "title": "Medicine",
+     "sub": "Targeted therapy & immunotherapy",
+     "side": "left",
+     "top": 686,
+     "lineLeft": 396.0,
+     "lineW": 214.0,
+     "dot": 605.5
+    },
+    {
+     "title": "Radiation",
+     "sub": "CyberKnife & IMRT",
+     "side": "right",
+     "top": 386,
+     "lineLeft": 850.0,
+     "lineW": 194.0,
+     "dot": 845.5
+    },
+    {
+     "title": "Surgery",
+     "sub": "Robotic cancer surgery",
+     "side": "right",
+     "top": 666,
+     "lineLeft": 840.0,
+     "lineW": 204.0,
+     "dot": 835.5
+    }
+   ]
+  },
+  "sequence": {
+   "headline": "Hope, with a plan behind it",
+   "caption": "A tumour board and a coordinator\nbeside you through every cycle.",
+   "photos": [
+    "/t/325bb.webp",
+    "/t/p/c459b5.webp",
+    "/t/p/ed8c6d.webp",
+    "/t/p/780d83.webp"
+   ]
+  },
+  "statement": {
+   "lead": "Our goal is",
+   "strong": "to make world-class cancer care easier to reach —",
+   "dim": " your reports reviewed by a tumour board before you travel, a clear plan in days, and a coordinator beside you through every cycle.",
+   "portrait": "/t/p/780d83.webp",
+   "facts": [
+    {
+     "label": "Pricing",
+     "value": "Personalised packages from different hospitals"
+    },
+    {
+     "label": "Hospital stay",
+     "value": "1–2 weeks"
+    },
+    {
+     "label": "Time in India",
+     "value": "From 2 weeks"
+    }
+   ],
+   "verify": "VERIFY — stay & duration"
+  },
+  "areasLabel": "Areas of care:",
+  "areas": [
+   {
+    "name": "Diagnosis & staging",
+    "title": "Diagnosis\n& staging",
+    "desc": "Accurate staging is the foundation of every good cancer plan.",
+    "services": [
+     "PET-CT scan",
+     "Biopsy & pathology review",
+     "Tumour board second opinion",
+     "Genetic testing",
+     "Tumour markers"
+    ],
+    "cta": "Ask about diagnosis & staging",
+    "photo": "/t/p/c459b5.webp",
+    "thumb": "/t/p/ed8c6d.webp"
+   },
+   {
+    "name": "Radiation & surgery",
+    "title": "Radiation\n& surgery",
+    "desc": "Targeted treatment that protects healthy tissue, from radiosurgery to robotic surgery.",
+    "services": [
+     "CyberKnife radiosurgery",
+     "IMRT / IGRT radiotherapy",
+     "Surgical oncology",
+     "Robotic cancer surgery",
+     "Bone marrow transplant"
+    ],
+    "cta": "Ask about radiation & surgery",
+    "photo": "/t/p/ed8c6d.webp",
+    "thumb": "/t/p/780d83.webp"
+   },
+   {
+    "name": "Medical oncology",
+    "title": "Medical\noncology",
+    "desc": "Modern drug therapies with supportive care to keep you strong between cycles.",
+    "services": [
+     "Chemotherapy",
+     "Targeted therapy",
+     "Immunotherapy",
+     "Hormone therapy",
+     "Palliative & supportive care"
+    ],
+    "cta": "Ask about medical oncology",
+    "photo": "/t/p/780d83.webp",
+    "thumb": "/t/p/c459b5.webp"
+   }
+  ],
+  "tech": {
+   "word": "Precision-led",
+   "headline": "cancer care that protects\nwhat matters",
+   "label": "Technology",
+   "items": [
+    {
+     "title": "CyberKnife",
+     "desc": "Robotic radiosurgery that tracks tumours with sub-millimetre accuracy."
+    },
+    {
+     "title": "PET-CT imaging",
+     "desc": ""
+    },
+    {
+     "title": "Linear accelerator",
+     "desc": ""
+    },
+    {
+     "title": "Robotic surgical system",
+     "desc": ""
+    }
+   ],
+   "photos": [
+    "/t/p/ed8c6d.webp",
+    "/t/p/c459b5.webp",
+    "/t/p/ed8c6d.webp",
+    "/t/p/780d83.webp"
+   ],
+   "reveal": "/t/p/c459b5.webp",
+   "verify": "VERIFY — equipment & standards at partner hospitals"
+  },
+  "team": {
+   "headline": "Your cancer care team",
+   "photo": "/t/p/28bc99.webp",
+   "lead": {
+    "name": "Dr. Harish Nambiar",
+    "role": "Lead Consultant, Medical Oncology"
+   },
+   "otherName": "[Specialist name]"
+  },
+  "why": "you home stronger",
+  "stories": {
+   "tags": [
+    "Radiotherapy",
+    "Robotic surgery",
+    "Immunotherapy",
+    "Second opinion"
+   ],
+   "attribution": "[First name] · [Country] · Radiotherapy"
+  },
+  "closing": {
+   "line1": "A clear plan,",
+   "line2": "and people beside you.",
+   "label": "Surgical Oncology & Cancer Care\nKochi, Kerala",
+   "photo": "/t/p/09f720.webp"
+  },
+  "cta": "Need a second opinion or a plan?\nRequest a free consultation.",
+  "preloader": [
+   "Diagnosis",
+   "Radiation",
+   "Medicine"
+  ]
+ },
+ {
+  "n": "13",
+  "slug": "ent-ear-nose-and-throat",
+  "name": "ENT (Ear, Nose & Throat)",
+  "cardTitle": "ENT (Ear, Nose & Throat)",
+  "category": "Specialty",
+  "short": "Hearing, sinus, voice and head & neck care by experienced ENT surgeons.",
+  "cardImg": "/t/6dba2.webp",
+  "title": "Ear, Nose\n& Throat",
+  "titleSize": 176,
+  "heroCaption": "Hearing, sinus, voice and head & neck care\nby experienced ENT surgeons.",
+  "heroNote": "Clear tests and a clear\nplan from day one.",
+  "object": "/t/6dba2.webp",
+  "explore": {
+   "headline": "Hear, breathe\nand speak freely.",
+   "callouts": [
+    {
+     "title": "Outer ear",
+     "sub": "Ear infections & wax care",
+     "side": "left",
+     "top": 406,
+     "lineLeft": 396.0,
+     "lineW": 204.0,
+     "dot": 595.5
+    },
+    {
+     "title": "Eardrum",
+     "sub": "Tympanoplasty & repair",
+     "side": "left",
+     "top": 686,
+     "lineLeft": 396.0,
+     "lineW": 214.0,
+     "dot": 605.5
+    },
+    {
+     "title": "Cochlea",
+     "sub": "Cochlear implants",
+     "side": "right",
+     "top": 386,
+     "lineLeft": 850.0,
+     "lineW": 194.0,
+     "dot": 845.5
+    },
+    {
+     "title": "Balance",
+     "sub": "Vertigo assessment",
+     "side": "right",
+     "top": 666,
+     "lineLeft": 840.0,
+     "lineW": 204.0,
+     "dot": 835.5
+    }
+   ]
+  },
+  "sequence": {
+   "headline": "Hear, breathe and speak freely",
+   "caption": "ENT surgeons and audiologists\nwho test before they treat.",
+   "photos": [
+    "/t/5204c.webp",
+    "/t/p/c40205.webp",
+    "/t/p/fe6b9f.webp",
+    "/t/p/db921a.webp"
+   ]
+  },
+  "statement": {
+   "lead": "Our goal is",
+   "strong": "to make expert ENT care simple to reach —",
+   "dim": " your scans and hearing tests reviewed before you travel, treatment planned in days, and follow-up after you fly home.",
+   "portrait": "/t/p/db921a.webp",
+   "facts": [
+    {
+     "label": "Pricing",
+     "value": "Personalised packages from different hospitals"
+    },
+    {
+     "label": "Hospital stay",
+     "value": "1–2 weeks"
+    },
+    {
+     "label": "Time in India",
+     "value": "Shared after review"
+    }
+   ],
+   "verify": "VERIFY — stay & duration"
+  },
+  "areasLabel": "Areas of care:",
+  "areas": [
+   {
+    "name": "Ear & hearing",
+    "title": "Ear &\nhearing",
+    "desc": "Hearing tests, ear surgery and implants for all ages.",
+    "services": [
+     "Cochlear implants",
+     "Tympanoplasty",
+     "Mastoid surgery",
+     "Hearing aid fitting",
+     "Vertigo care"
+    ],
+    "cta": "Ask about ear & hearing",
+    "photo": "/t/p/c40205.webp",
+    "thumb": "/t/p/fe6b9f.webp"
+   },
+   {
+    "name": "Nose & sinus",
+    "title": "Nose &\nsinus",
+    "desc": "Endoscopic surgery and medical care for blocked noses and sinusitis.",
+    "services": [
+     "Endoscopic sinus surgery (FESS)",
+     "Septoplasty",
+     "Turbinate reduction",
+     "Nasal polyp removal",
+     "Nasal allergy care"
+    ],
+    "cta": "Ask about nose & sinus",
+    "photo": "/t/p/fe6b9f.webp",
+    "thumb": "/t/p/db921a.webp"
+   },
+   {
+    "name": "Throat, voice & head-neck",
+    "title": "Throat\n& voice",
+    "desc": "Care for snoring, voice problems and head and neck conditions.",
+    "services": [
+     "Tonsil & adenoid surgery",
+     "Snoring & sleep apnoea surgery",
+     "Voice & vocal cord care",
+     "Thyroid & neck lump surgery",
+     "Head & neck cancer surgery"
+    ],
+    "cta": "Ask about throat & voice",
+    "photo": "/t/p/db921a.webp",
+    "thumb": "/t/p/c40205.webp"
+   }
+  ],
+  "tech": {
+   "word": "Endoscope-guided",
+   "headline": "ENT surgery through\nnatural openings",
+   "label": "Technology",
+   "items": [
+    {
+     "title": "ENT endoscopy",
+     "desc": "High-definition views without external cuts."
+    },
+    {
+     "title": "Audiology lab",
+     "desc": ""
+    },
+    {
+     "title": "Navigation sinus surgery",
+     "desc": ""
+    },
+    {
+     "title": "Coblation",
+     "desc": ""
+    }
+   ],
+   "photos": [
+    "/t/p/fe6b9f.webp",
+    "/t/p/c40205.webp",
+    "/t/p/fe6b9f.webp",
+    "/t/p/db921a.webp"
+   ],
+   "reveal": "/t/p/c40205.webp",
+   "verify": "VERIFY — equipment & standards at partner hospitals"
+  },
+  "team": {
+   "headline": "Your ENT specialists",
+   "photo": "/t/p/28bc99.webp",
+   "lead": {
+    "name": "[Specialist name]",
+    "role": "Senior Consultant, ENT & Head-Neck Surgery"
+   },
+   "otherName": "[Specialist name]"
+  },
+  "why": "your voice home",
+  "stories": {
+   "tags": [
+    "Cochlear implant",
+    "Sinus surgery",
+    "Tonsillectomy",
+    "Snoring care"
+   ],
+   "attribution": "[First name] · [Country] · Cochlear implant"
+  },
+  "closing": {
+   "line1": "Hear and breathe,",
+   "line2": "with care.",
+   "label": "ENT (Ear, Nose & Throat)\nKochi, Kerala",
+   "photo": "/t/p/d7e9b0.webp"
+  },
+  "cta": "Need an ENT opinion?\nRequest a free consultation.",
+  "preloader": [
+   "Ear",
+   "Nose",
+   "Throat"
+  ]
+ },
+ {
+  "n": "14",
+  "slug": "ophthalmology",
+  "name": "Ophthalmology",
+  "cardTitle": "Ophthalmology",
+  "category": "Specialty",
+  "short": "Cataract, retina and vision correction with experienced eye surgeons.",
+  "cardImg": "/t/e533e.webp",
+  "title": "Ophthalmology",
+  "titleSize": 150,
+  "heroCaption": "Cataract, retina and vision correction\nwith experienced eye surgeons.",
+  "heroNote": "Your eyes reviewed\nbefore you travel.",
+  "object": "/t/e533e.webp",
+  "explore": {
+   "headline": "See the world\nclearly again.",
+   "callouts": [
+    {
+     "title": "Lens",
+     "sub": "Cataract surgery",
+     "side": "left",
+     "top": 406,
+     "lineLeft": 396.0,
+     "lineW": 204.0,
+     "dot": 595.5
+    },
+    {
+     "title": "Pressure",
+     "sub": "Glaucoma care",
+     "side": "left",
+     "top": 686,
+     "lineLeft": 396.0,
+     "lineW": 214.0,
+     "dot": 605.5
+    },
+    {
+     "title": "Cornea",
+     "sub": "LASIK & corneal care",
+     "side": "right",
+     "top": 386,
+     "lineLeft": 850.0,
+     "lineW": 194.0,
+     "dot": 845.5
+    },
+    {
+     "title": "Retina",
+     "sub": "Retina & diabetic eye care",
+     "side": "right",
+     "top": 666,
+     "lineLeft": 840.0,
+     "lineW": 204.0,
+     "dot": 835.5
+    }
+   ]
+  },
+  "sequence": {
+   "headline": "See the world clearly again",
+   "caption": "Eye surgeons with modern lasers\nand precise diagnostics.",
+   "photos": [
+    "/t/19c5d.webp",
+    "/t/p/403330.webp",
+    "/t/p/5836b2.webp",
+    "/t/p/b4039b.webp"
+   ]
+  },
+  "statement": {
+   "lead": "Our goal is",
+   "strong": "to make expert eye care simple to reach —",
+   "dim": " your eye reports reviewed by a specialist before you travel, surgery planned in days, and follow-up after you fly home.",
+   "portrait": "/t/p/b4039b.webp",
+   "facts": [
+    {
+     "label": "Pricing",
+     "value": "Personalised packages from different hospitals"
+    },
+    {
+     "label": "Hospital stay",
+     "value": "1–2 weeks"
+    },
+    {
+     "label": "Time in India",
+     "value": "Shared after review"
+    }
+   ],
+   "verify": "VERIFY — stay & duration"
+  },
+  "areasLabel": "Areas of care:",
+  "areas": [
+   {
+    "name": "Cataract & refractive",
+    "title": "Cataract &\nrefractive",
+    "desc": "Modern lens and laser surgery for clearer, sharper vision.",
+    "services": [
+     "Phaco cataract surgery",
+     "Premium lens implants",
+     "LASIK",
+     "SMILE laser",
+     "Implantable contact lens (ICL)"
+    ],
+    "cta": "Ask about cataract & LASIK",
+    "photo": "/t/p/403330.webp",
+    "thumb": "/t/p/5836b2.webp"
+   },
+   {
+    "name": "Retina & glaucoma",
+    "title": "Retina &\nglaucoma",
+    "desc": "Specialist care to protect vision from retinal disease and glaucoma.",
+    "services": [
+     "Diabetic retinopathy care",
+     "Retinal detachment surgery",
+     "Intravitreal injections",
+     "Glaucoma surgery",
+     "Macular degeneration care"
+    ],
+    "cta": "Ask about retina & glaucoma",
+    "photo": "/t/p/5836b2.webp",
+    "thumb": "/t/p/b4039b.webp"
+   },
+   {
+    "name": "Cornea, oculoplasty & paediatric",
+    "title": "Cornea &\noculoplasty",
+    "desc": "Corneal, eyelid and children’s eye care.",
+    "services": [
+     "Corneal transplant",
+     "Keratoconus treatment",
+     "Eyelid surgery",
+     "Squint correction",
+     "Paediatric eye care"
+    ],
+    "cta": "Ask about cornea & oculoplasty",
+    "photo": "/t/p/b4039b.webp",
+    "thumb": "/t/p/403330.webp"
+   }
+  ],
+  "tech": {
+   "word": "Laser-precise",
+   "headline": "eye surgery measured\nto the micron",
+   "label": "Technology",
+   "items": [
+    {
+     "title": "Femtosecond laser",
+     "desc": "Blade-free precision for cataract and LASIK."
+    },
+    {
+     "title": "OCT imaging",
+     "desc": ""
+    },
+    {
+     "title": "Phaco systems",
+     "desc": ""
+    },
+    {
+     "title": "Retina laser suite",
+     "desc": ""
+    }
+   ],
+   "photos": [
+    "/t/p/5836b2.webp",
+    "/t/p/403330.webp",
+    "/t/p/5836b2.webp",
+    "/t/p/b4039b.webp"
+   ],
+   "reveal": "/t/p/403330.webp",
+   "verify": "VERIFY — equipment & standards at partner hospitals"
+  },
+  "team": {
+   "headline": "Your eye specialists",
+   "photo": "/t/p/28bc99.webp",
+   "lead": {
+    "name": "[Specialist name]",
+    "role": "Senior Consultant, Ophthalmology"
+   },
+   "otherName": "[Specialist name]"
+  },
+  "why": "your vision home",
+  "stories": {
+   "tags": [
+    "Cataract surgery",
+    "LASIK",
+    "Retina care",
+    "Glaucoma"
+   ],
+   "attribution": "[First name] · [Country] · Cataract surgery"
+  },
+  "closing": {
+   "line1": "Clearer vision,",
+   "line2": "planned with care.",
+   "label": "Ophthalmology\nKochi, Kerala",
+   "photo": "/t/p/02c32c.webp"
+  },
+  "cta": "Ready to see clearly?\nRequest a free consultation.",
+  "preloader": [
+   "Cataract",
+   "Retina",
+   "Cornea"
+  ]
+ },
+ {
+  "n": "15",
+  "slug": "dentistry",
+  "name": "Dentistry",
+  "cardTitle": "Dentistry",
+  "category": "Specialty",
+  "short": "Implants, restorations and smile design by experienced dental surgeons.",
+  "cardImg": "/t/264a6.webp",
+  "title": "Dentistry",
+  "titleSize": 176,
+  "heroCaption": "Implants, restorations and smile design\nby experienced dental surgeons.",
+  "heroNote": "Often completed in\none or two visits.",
+  "object": "/t/264a6.webp",
+  "explore": {
+   "headline": "One tooth.\nEvery layer of it, cared for.",
+   "callouts": [
+    {
+     "title": "Enamel",
+     "sub": "Veneers, whitening & bonding",
+     "side": "left",
+     "top": 406,
+     "lineLeft": 396.0,
+     "lineW": 224.0,
+     "dot": 615.5
+    },
+    {
+     "title": "Root",
+     "sub": "Root canal treatment",
+     "side": "left",
+     "top": 686,
+     "lineLeft": 396.0,
+     "lineW": 244.0,
+     "dot": 635.5
+    },
+    {
+     "title": "Crown",
+     "sub": "Zirconia crowns & bridges",
+     "side": "right",
+     "top": 406,
+     "lineLeft": 820.0,
+     "lineW": 224.0,
+     "dot": 815.5
+    },
+    {
+     "title": "Replacement",
+     "sub": "Implants & All-on-4",
+     "side": "right",
+     "top": 686,
+     "lineLeft": 800.0,
+     "lineW": 244.0,
+     "dot": 795.5
+    }
+   ]
+  },
+  "sequence": {
+   "headline": "A confident smile, planned in days",
+   "caption": "Implant and smile specialists\nwho plan before you travel.",
+   "photos": [
+    "/t/f7fe5.webp",
+    "/t/p/0d18b1.webp",
+    "/t/p/5efea5.webp",
+    "/t/p/fd63f5.webp"
+   ]
+  },
+  "statement": {
+   "lead": "Our goal is",
+   "strong": "to make world-class dental care simple to reach —",
+   "dim": " reviewed by a specialist before you travel, completed in days, and followed up after you fly home.",
+   "portrait": "/t/p/fd63f5.webp",
+   "facts": [
+    {
+     "label": "Pricing",
+     "value": "Personalised packages from different hospitals"
+    },
+    {
+     "label": "Hospital stay",
+     "value": "1–2 weeks"
+    },
+    {
+     "label": "Time in India",
+     "value": "1–2 weeks"
+    }
+   ],
+   "verify": "VERIFY — stay & duration"
+  },
+  "areasLabel": "Services:",
+  "areas": [
+   {
+    "name": "Esthetic dentistry",
+    "title": "Esthetic\ndentistry",
+    "desc": "Natural-looking improvements to the colour, shape and alignment of your smile.",
+    "services": [
+     "Smile makeover",
+     "Porcelain veneers",
+     "Teeth whitening",
+     "Esthetic bonding & contouring",
+     "Gum contouring"
+    ],
+    "cta": "Ask about esthetic dentistry",
+    "photo": "/t/p/0d18b1.webp",
+    "thumb": "/t/p/fd63f5.webp"
+   },
+   {
+    "name": "Restorative & implants",
+    "title": "Restorative\n& implants",
+    "desc": "Replace missing or damaged teeth with restorations that look and feel natural.",
+    "services": [
+     "Dental implants",
+     "All-on-4 full-arch implants",
+     "Zirconia crowns & bridges",
+     "Full mouth rehabilitation",
+     "Tooth-coloured fillings"
+    ],
+    "cta": "Ask about restorative & implants",
+    "photo": "/t/p/5efea5.webp",
+    "thumb": "/t/p/fd63f5.webp"
+   },
+   {
+    "name": "Preventive & specialist care",
+    "title": "Preventive\ncare",
+    "desc": "Everyday care and specialist treatment to keep your results lasting.",
+    "services": [
+     "Comprehensive exam",
+     "Deep cleaning",
+     "Root canal treatment",
+     "Wisdom tooth removal",
+     "Night guards & TMJ care"
+    ],
+    "cta": "Ask about preventive & specialist care",
+    "photo": "/t/p/fd63f5.webp",
+    "thumb": "/t/p/5efea5.webp"
+   }
+  ],
+  "tech": {
+   "word": "Technology-led",
+   "headline": "dentistry for results\nthat last a lifetime",
+   "label": "Technology",
+   "items": [
+    {
+     "title": "Digital intraoral scanning",
+     "desc": "Accurate 3D impressions without trays or putty."
+    },
+    {
+     "title": "3D CBCT scan",
+     "desc": ""
+    },
+    {
+     "title": "CAD/CAM crowns",
+     "desc": ""
+    },
+    {
+     "title": "Dental laser",
+     "desc": ""
+    }
+   ],
+   "photos": [
+    "/t/p/0d18b1.webp",
+    "/t/p/0d18b1.webp",
+    "/t/p/5efea5.webp",
+    "/t/p/fd63f5.webp"
+   ],
+   "reveal": "/t/p/5efea5.webp",
+   "verify": "VERIFY — equipment at partner clinics"
+  },
+  "team": {
+   "headline": "Your dental specialists",
+   "photo": "/t/p/28bc99.webp",
+   "lead": {
+    "name": "[Dental surgeon name]",
+    "role": "Consultant, Prosthodontics & Implantology"
+   },
+   "otherName": "[Dental surgeon name]"
+  },
+  "why": "your smile home",
+  "stories": {
+   "tags": [
+    "Dental implants",
+    "Smile makeover",
+    "Crowns & bridges",
+    "Root canal treatment"
+   ],
+   "attribution": "[First name] · [Country] · Dental implants"
+  },
+  "closing": {
+   "line1": "Your new smile,",
+   "line2": "planned in days.",
+   "label": "Dentistry\nKochi, Kerala",
+   "photo": "/t/p/de0fb7.webp"
+  },
+  "cta": "Ready for your new smile?\nRequest a free consultation.",
+  "preloader": [
+   "Implants",
+   "Smile design",
+   "Restorative care"
+  ]
+ },
+ {
+  "n": "16",
+  "slug": "radiology",
+  "name": "Radiology",
+  "cardTitle": "Radiology",
+  "category": "Specialty",
+  "short": "X-ray, CT, MRI and ultrasound imaging, read by experienced radiologists.",
+  "cardImg": "/t/00ec3.webp",
+  "title": "Radiology",
+  "titleSize": 176,
+  "heroCaption": "Clear imaging, read and explained\nby experienced radiologists.",
+  "heroNote": "Scans reviewed and\nexplained before you decide.",
+  "object": "/t/00ec3.webp",
+  "explore": {
+   "headline": "A clear picture\nbefore any decision.",
+   "callouts": [
+    {
+     "title": "MRI",
+     "sub": "Brain, spine & joints",
+     "side": "left",
+     "top": 406,
+     "lineLeft": 396.0,
+     "lineW": 204.0,
+     "dot": 595.5
+    },
+    {
+     "title": "CT",
+     "sub": "Chest, abdomen & trauma",
+     "side": "left",
+     "top": 686,
+     "lineLeft": 396.0,
+     "lineW": 214.0,
+     "dot": 605.5
+    },
+    {
+     "title": "Ultrasound",
+     "sub": "Abdomen, pregnancy & vessels",
+     "side": "right",
+     "top": 386,
+     "lineLeft": 850.0,
+     "lineW": 194.0,
+     "dot": 845.5
+    },
+    {
+     "title": "X-ray",
+     "sub": "Bones & chest",
+     "side": "right",
+     "top": 666,
+     "lineLeft": 840.0,
+     "lineW": 204.0,
+     "dot": 835.5
+    }
+   ]
+  },
+  "sequence": {
+   "headline": "Clear images, clear answers",
+   "caption": "Radiologists who\nexplain every result.",
+   "photos": [
+    "/t/18392.webp",
+    "/t/p/157afa.webp",
+    "/t/p/e04674.webp",
+    "/t/p/1c0ffb.webp"
+   ]
+  },
+  "statement": {
+   "lead": "Our goal is",
+   "strong": "to make expert imaging simple to reach —",
+   "dim": " your earlier scans reviewed before you travel, new scans scheduled for your stay, and results explained before you fly",
+   "portrait": "/t/p/1c0ffb.webp",
+   "facts": [
+    {
+     "label": "Pricing",
+     "value": "Personalised packages from different hospitals"
+    },
+    {
+     "label": "Hospital stay",
+     "value": "1–2 weeks"
+    },
+    {
+     "label": "Time in India",
+     "value": "Shared after review"
+    }
+   ],
+   "verify": "VERIFY — stay & duration"
+  },
+  "areasLabel": "Areas of care:",
+  "areas": [
+   {
+    "name": "Diagnostic imaging",
+    "title": "Diagnostic\nimaging",
+    "desc": "Scans that show the cause of symptoms and guide treatment.",
+    "services": [
+     "MRI scan",
+     "CT scan",
+     "Ultrasound & Doppler",
+     "Digital X-ray",
+     "Mammography"
+    ],
+    "cta": "Ask about diagnostic imaging",
+    "photo": "/t/p/157afa.webp",
+    "thumb": "/t/p/e04674.webp"
+   },
+   {
+    "name": "Image-guided procedures",
+    "title": "Image-guided\nprocedures",
+    "desc": "Minimally invasive procedures guided by live imaging.",
+    "services": [
+     "Image-guided biopsy",
+     "Drainage procedures",
+     "Angiography",
+     "Embolisation",
+     "Tumour ablation"
+    ],
+    "cta": "Ask about procedures",
+    "photo": "/t/p/e04674.webp",
+    "thumb": "/t/p/1c0ffb.webp"
+   },
+   {
+    "name": "Second opinions",
+    "title": "Second\nopinions",
+    "desc": "Your existing scans re-read by a specialist radiologist.",
+    "services": [
+     "MRI second read",
+     "CT second read",
+     "Cancer staging review",
+     "Pre-surgery imaging review",
+     "Follow-up comparison"
+    ],
+    "cta": "Ask about a second opinion",
+    "photo": "/t/p/1c0ffb.webp",
+    "thumb": "/t/p/157afa.webp"
+   }
+  ],
+  "tech": {
+   "word": "Detail-rich",
+   "headline": "imaging that guides\nevery next step",
+   "label": "Technology",
+   "items": [
+    {
+     "title": "3 Tesla MRI",
+     "desc": "High-field imaging for fine detail."
+    },
+    {
+     "title": "Multi-slice CT",
+     "desc": ""
+    },
+    {
+     "title": "Digital mammography",
+     "desc": ""
+    },
+    {
+     "title": "Interventional suite",
+     "desc": ""
+    }
+   ],
+   "photos": [
+    "/t/p/e04674.webp",
+    "/t/p/157afa.webp",
+    "/t/p/e04674.webp",
+    "/t/p/1c0ffb.webp"
+   ],
+   "reveal": "/t/p/157afa.webp",
+   "verify": "VERIFY — equipment & standards at partner hospitals"
+  },
+  "team": {
+   "headline": "Your radiology team",
+   "photo": "/t/p/28bc99.webp",
+   "lead": {
+    "name": "[Specialist name]",
+    "role": "Senior Consultant, Radiology"
+   },
+   "otherName": "[Specialist name]"
+  },
+  "why": "clear answers home",
+  "stories": {
+   "tags": [
+    "MRI",
+    "CT scan",
+    "Image-guided biopsy",
+    "Second opinion"
+   ],
+   "attribution": "[First name] · [Country] · MRI"
+  },
+  "closing": {
+   "line1": "Clear images,",
+   "line2": "read with care.",
+   "label": "Radiology\nKochi, Kerala",
+   "photo": "/t/p/808734.webp"
+  },
+  "cta": "Need a scan or a second opinion?\nRequest a free consultation.",
+  "preloader": [
+   "Imaging",
+   "Procedures",
+   "Second opinions"
+  ]
+ },
+ {
+  "n": "17",
+  "slug": "nuclear-medicine",
+  "name": "Nuclear Medicine",
+  "cardTitle": "Nuclear Medicine",
+  "category": "Specialty",
+  "short": "Precise imaging and targeted therapy with nuclear medicine specialists.",
+  "cardImg": "/t/5de81.webp",
+  "title": "Nuclear\nMedicine",
+  "titleSize": 176,
+  "heroCaption": "Precise imaging and targeted therapy\nwith nuclear medicine specialists.",
+  "heroNote": "Scans reviewed and\nexplained by specialists.",
+  "object": "/t/5de81.webp",
+  "explore": {
+   "headline": "Seeing how your\nbody works, inside.",
+   "callouts": [
+    {
+     "title": "PET-CT",
+     "sub": "Whole-body imaging",
+     "side": "left",
+     "top": 406,
+     "lineLeft": 396.0,
+     "lineW": 204.0,
+     "dot": 595.5
+    },
+    {
+     "title": "Thyroid",
+     "sub": "Radioiodine therapy",
+     "side": "left",
+     "top": 686,
+     "lineLeft": 396.0,
+     "lineW": 214.0,
+     "dot": 605.5
+    },
+    {
+     "title": "Bone scan",
+     "sub": "Bone & joint imaging",
+     "side": "right",
+     "top": 386,
+     "lineLeft": 850.0,
+     "lineW": 194.0,
+     "dot": 845.5
+    },
+    {
+     "title": "Theranostics",
+     "sub": "PSMA & DOTATATE therapy",
+     "side": "right",
+     "top": 666,
+     "lineLeft": 840.0,
+     "lineW": 204.0,
+     "dot": 835.5
+    }
+   ]
+  },
+  "sequence": {
+   "headline": "Precise images, targeted therapy",
+   "caption": "Nuclear medicine specialists who\nexplain every result.",
+   "photos": [
+    "/t/b730c.webp",
+    "/t/p/157afa.webp",
+    "/t/p/e04674.webp",
+    "/t/p/1c0ffb.webp"
+   ]
+  },
+  "statement": {
+   "lead": "Our goal is",
+   "strong": "to make advanced nuclear medicine simple to reach —",
+   "dim": " your reports reviewed before you travel, scans scheduled for your stay, and results explained before you fly home.",
+   "portrait": "/t/p/1c0ffb.webp",
+   "facts": [
+    {
+     "label": "Pricing",
+     "value": "Personalised packages from different hospitals"
+    },
+    {
+     "label": "Hospital stay",
+     "value": "1–2 weeks"
+    },
+    {
+     "label": "Time in India",
+     "value": "Shared after review"
+    }
+   ],
+   "verify": "VERIFY — stay & duration"
+  },
+  "areasLabel": "Areas of care:",
+  "areas": [
+   {
+    "name": "Diagnostic imaging",
+    "title": "Diagnostic\nimaging",
+    "desc": "Functional scans that show how organs and tissues are working.",
+    "services": [
+     "PET-CT scan",
+     "Bone scan",
+     "Thyroid scan",
+     "Renal (kidney) scan",
+     "Cardiac perfusion scan"
+    ],
+    "cta": "Ask about diagnostic imaging",
+    "photo": "/t/p/157afa.webp",
+    "thumb": "/t/p/e04674.webp"
+   },
+   {
+    "name": "Targeted therapy",
+    "title": "Targeted\ntherapy",
+    "desc": "Radiation delivered to diseased cells from inside the body.",
+    "services": [
+     "Radioiodine therapy",
+     "PSMA-Lu177 therapy",
+     "DOTATATE (PRRT) therapy",
+     "Radiosynovectomy",
+     "Bone pain palliation"
+    ],
+    "cta": "Ask about targeted therapy",
+    "photo": "/t/p/e04674.webp",
+    "thumb": "/t/p/1c0ffb.webp"
+   },
+   {
+    "name": "Specialised studies",
+    "title": "Specialised\nstudies",
+    "desc": "Advanced studies for complex diagnosis and treatment planning.",
+    "services": [
+     "PSMA PET-CT",
+     "DOTA PET-CT",
+     "FDG PET for cancer staging",
+     "Sentinel node mapping",
+     "Infection imaging"
+    ],
+    "cta": "Ask about specialised studies",
+    "photo": "/t/p/1c0ffb.webp",
+    "thumb": "/t/p/157afa.webp"
+   }
+  ],
+  "tech": {
+   "word": "Molecular-precise",
+   "headline": "imaging that shows\nhow your body works",
+   "label": "Technology",
+   "items": [
+    {
+     "title": "Digital PET-CT",
+     "desc": "High-resolution whole-body imaging."
+    },
+    {
+     "title": "SPECT-CT",
+     "desc": ""
+    },
+    {
+     "title": "Theranostics ward",
+     "desc": ""
+    },
+    {
+     "title": "On-site radiopharmacy",
+     "desc": ""
+    }
+   ],
+   "photos": [
+    "/t/p/e04674.webp",
+    "/t/p/157afa.webp",
+    "/t/p/e04674.webp",
+    "/t/p/1c0ffb.webp"
+   ],
+   "reveal": "/t/p/157afa.webp",
+   "verify": "VERIFY — equipment & standards at partner hospitals"
+  },
+  "team": {
+   "headline": "Your nuclear medicine team",
+   "photo": "/t/p/28bc99.webp",
+   "lead": {
+    "name": "[Specialist name]",
+    "role": "Senior Consultant, Nuclear Medicine"
+   },
+   "otherName": "[Specialist name]"
+  },
+  "why": "clear answers home",
+  "stories": {
+   "tags": [
+    "PET-CT",
+    "Radioiodine therapy",
+    "PSMA therapy",
+    "Bone scan"
+   ],
+   "attribution": "[First name] · [Country] · PET-CT"
+  },
+  "closing": {
+   "line1": "Clear answers,",
+   "line2": "planned with care.",
+   "label": "Nuclear Medicine\nKochi, Kerala",
+   "photo": "/t/p/a34c36.webp"
+  },
+  "cta": "Need a scan or therapy plan?\nRequest a free consultation.",
+  "preloader": [
+   "Imaging",
+   "Therapy",
+   "Studies"
+  ]
+ },
+ {
+  "n": "18",
+  "slug": "endocrinology",
+  "name": "Endocrinology",
+  "cardTitle": "Endocrinology",
+  "category": "Specialty",
+  "short": "Diabetes, thyroid and hormone care with experienced endocrinologists.",
+  "cardImg": "/t/1da55.webp",
+  "title": "Endocrinology",
+  "titleSize": 150,
+  "heroCaption": "Diabetes, thyroid and hormone care with\nexperienced endocrinologists.",
+  "heroNote": "Plans you can continue\nonce you are home.",
+  "object": "/t/1da55.webp",
+  "explore": {
+   "headline": "Small glands.\nBig balance.",
+   "callouts": [
+    {
+     "title": "Thyroid",
+     "sub": "Thyroid & parathyroid care",
+     "side": "left",
+     "top": 406,
+     "lineLeft": 396.0,
+     "lineW": 204.0,
+     "dot": 595.5
+    },
+    {
+     "title": "Sugar",
+     "sub": "Diabetes management",
+     "side": "left",
+     "top": 686,
+     "lineLeft": 396.0,
+     "lineW": 214.0,
+     "dot": 605.5
+    },
+    {
+     "title": "Metabolism",
+     "sub": "Obesity & metabolic care",
+     "side": "right",
+     "top": 386,
+     "lineLeft": 850.0,
+     "lineW": 194.0,
+     "dot": 845.5
+    },
+    {
+     "title": "Hormones",
+     "sub": "Pituitary & adrenal care",
+     "side": "right",
+     "top": 666,
+     "lineLeft": 840.0,
+     "lineW": 204.0,
+     "dot": 835.5
+    }
+   ]
+  },
+  "sequence": {
+   "headline": "Back in balance, by the numbers",
+   "caption": "Endocrinologists who build plans\nyou can keep at home.",
+   "photos": [
+    "/t/2ed52.webp",
+    "/t/p/af2c56.webp",
+    "/t/p/ce56e1.webp",
+    "/t/p/73c05d.webp"
+   ]
+  },
+  "statement": {
+   "lead": "Our goal is",
+   "strong": "to make expert hormone care simple to reach —",
+   "dim": " your reports reviewed by an endocrinologist before you travel, a clear plan in days, and follow-up after you fly home.",
+   "portrait": "/t/p/73c05d.webp",
+   "facts": [
+    {
+     "label": "Pricing",
+     "value": "Personalised packages from different hospitals"
+    },
+    {
+     "label": "Hospital stay",
+     "value": "1–2 weeks"
+    },
+    {
+     "label": "Time in India",
+     "value": "Shared after review"
+    }
+   ],
+   "verify": "VERIFY — stay & duration"
+  },
+  "areasLabel": "Areas of care:",
+  "areas": [
+   {
+    "name": "Diabetes care",
+    "title": "Diabetes\ncare",
+    "desc": "Structured plans to control blood sugar and protect your heart, eyes and kidneys.",
+    "services": [
+     "Type 1 & type 2 diabetes care",
+     "Insulin pump therapy",
+     "Continuous glucose monitoring",
+     "Diabetic foot care",
+     "Gestational diabetes care"
+    ],
+    "cta": "Ask about diabetes care",
+    "photo": "/t/p/af2c56.webp",
+    "thumb": "/t/p/ce56e1.webp"
+   },
+   {
+    "name": "Thyroid & parathyroid",
+    "title": "Thyroid &\nparathyroid",
+    "desc": "Diagnosis and treatment for thyroid and calcium disorders.",
+    "services": [
+     "Hypo & hyperthyroidism care",
+     "Thyroid nodule assessment",
+     "Radioiodine therapy",
+     "Parathyroid disorders",
+     "Thyroid surgery referral"
+    ],
+    "cta": "Ask about thyroid care",
+    "photo": "/t/p/ce56e1.webp",
+    "thumb": "/t/p/73c05d.webp"
+   },
+   {
+    "name": "Hormones & metabolism",
+    "title": "Hormones &\nmetabolism",
+    "desc": "Care for pituitary, adrenal, growth and metabolic conditions.",
+    "services": [
+     "Obesity & metabolic care",
+     "PCOS & hormone imbalance",
+     "Pituitary disorders",
+     "Adrenal disorders",
+     "Osteoporosis care"
+    ],
+    "cta": "Ask about hormone care",
+    "photo": "/t/p/73c05d.webp",
+    "thumb": "/t/p/af2c56.webp"
+   }
+  ],
+  "tech": {
+   "word": "Data-led",
+   "headline": "hormone care guided\nby your own numbers",
+   "label": "Technology",
+   "items": [
+    {
+     "title": "Continuous glucose monitoring",
+     "desc": "Round-the-clock sugar readings to fine-tune your plan."
+    },
+    {
+     "title": "Insulin pump clinic",
+     "desc": ""
+    },
+    {
+     "title": "Hormone laboratory",
+     "desc": ""
+    },
+    {
+     "title": "DEXA bone scan",
+     "desc": ""
+    }
+   ],
+   "photos": [
+    "/t/p/ce56e1.webp",
+    "/t/p/af2c56.webp",
+    "/t/p/ce56e1.webp",
+    "/t/p/73c05d.webp"
+   ],
+   "reveal": "/t/p/af2c56.webp",
+   "verify": "VERIFY — equipment & standards at partner hospitals"
+  },
+  "team": {
+   "headline": "Your hormone specialists",
+   "photo": "/t/p/28bc99.webp",
+   "lead": {
+    "name": "[Specialist name]",
+    "role": "Senior Consultant, Endocrinology"
+   },
+   "otherName": "[Specialist name]"
+  },
+  "why": "your balance home",
+  "stories": {
+   "tags": [
+    "Diabetes care",
+    "Thyroid care",
+    "Obesity care",
+    "PCOS"
+   ],
+   "attribution": "[First name] · [Country] · Diabetes care"
+  },
+  "closing": {
+   "line1": "Back in balance,",
+   "line2": "planned with care.",
+   "label": "Endocrinology\nKochi, Kerala",
+   "photo": "/t/p/b97d46.webp"
+  },
+  "cta": "Need a hormone specialist?\nRequest a free consultation.",
+  "preloader": [
+   "Diabetes",
+   "Thyroid",
+   "Hormones"
+  ]
+ },
+ {
+  "n": "19",
+  "slug": "rheumatology",
+  "name": "Rheumatology",
+  "cardTitle": "Rheumatology",
+  "category": "Specialty",
+  "short": "Arthritis and autoimmune care with experienced rheumatologists.",
+  "cardImg": "/t/07fbd.webp",
+  "title": "Rheumatology",
+  "titleSize": 150,
+  "heroCaption": "Arthritis and autoimmune care with\nexperienced rheumatologists.",
+  "heroNote": "Treatment you can continue\nonce you are home.",
+  "object": "/t/07fbd.webp",
+  "explore": {
+   "headline": "Every joint,\nlooked after.",
+   "callouts": [
+    {
+     "title": "Fingers",
+     "sub": "Rheumatoid arthritis care",
+     "side": "left",
+     "top": 406,
+     "lineLeft": 396.0,
+     "lineW": 204.0,
+     "dot": 595.5
+    },
+    {
+     "title": "Wrist",
+     "sub": "Gout & crystal arthritis",
+     "side": "left",
+     "top": 686,
+     "lineLeft": 396.0,
+     "lineW": 214.0,
+     "dot": 605.5
+    },
+    {
+     "title": "Knuckles",
+     "sub": "Osteoarthritis care",
+     "side": "right",
+     "top": 386,
+     "lineLeft": 850.0,
+     "lineW": 194.0,
+     "dot": 845.5
+    },
+    {
+     "title": "Whole body",
+     "sub": "Lupus & autoimmune care",
+     "side": "right",
+     "top": 666,
+     "lineLeft": 840.0,
+     "lineW": 204.0,
+     "dot": 835.5
+    }
+   ]
+  },
+  "sequence": {
+   "headline": "Gentle care for every joint",
+   "caption": "Rheumatologists who calm the\ninflammation and protect movement.",
+   "photos": [
+    "/t/c9d51.webp",
+    "/t/p/4a77cb.webp",
+    "/t/p/a72569.webp",
+    "/t/p/84ea14.webp"
+   ]
+  },
+  "statement": {
+   "lead": "Our goal is",
+   "strong": "to make expert arthritis care simple to reach —",
+   "dim": " your reports reviewed by a rheumatologist before you travel, a clear plan in days, and follow-up after you fly home.",
+   "portrait": "/t/p/84ea14.webp",
+   "facts": [
+    {
+     "label": "Pricing",
+     "value": "Personalised packages from different hospitals"
+    },
+    {
+     "label": "Hospital stay",
+     "value": "1–2 weeks"
+    },
+    {
+     "label": "Time in India",
+     "value": "Shared after review"
+    }
+   ],
+   "verify": "VERIFY — stay & duration"
+  },
+  "areasLabel": "Areas of care:",
+  "areas": [
+   {
+    "name": "Inflammatory arthritis",
+    "title": "Inflammatory\narthritis",
+    "desc": "Early, targeted treatment to calm inflammation and protect joints.",
+    "services": [
+     "Rheumatoid arthritis care",
+     "Psoriatic arthritis care",
+     "Ankylosing spondylitis care",
+     "Gout management",
+     "Juvenile arthritis care"
+    ],
+    "cta": "Ask about arthritis care",
+    "photo": "/t/p/4a77cb.webp",
+    "thumb": "/t/p/a72569.webp"
+   },
+   {
+    "name": "Autoimmune & connective tissue",
+    "title": "Autoimmune\ncare",
+    "desc": "Specialist care for conditions where the immune system affects many organs.",
+    "services": [
+     "Lupus (SLE) care",
+     "Sjögren’s syndrome",
+     "Vasculitis care",
+     "Scleroderma care",
+     "Myositis care"
+    ],
+    "cta": "Ask about autoimmune care",
+    "photo": "/t/p/a72569.webp",
+    "thumb": "/t/p/84ea14.webp"
+   },
+   {
+    "name": "Therapies & bone health",
+    "title": "Therapies &\nbone health",
+    "desc": "Modern medicines, injections and support to keep you moving.",
+    "services": [
+     "Biologic therapy",
+     "Joint injections",
+     "Osteoporosis care",
+     "Fibromyalgia care",
+     "Joint-protection rehabilitation"
+    ],
+    "cta": "Ask about therapies & bone health",
+    "photo": "/t/p/84ea14.webp",
+    "thumb": "/t/p/4a77cb.webp"
+   }
+  ],
+  "tech": {
+   "word": "Targeted",
+   "headline": "treatment that calms\nthe inflammation",
+   "label": "Technology",
+   "items": [
+    {
+     "title": "Biologic infusion suite",
+     "desc": "Monitored infusions of modern targeted medicines."
+    },
+    {
+     "title": "Musculoskeletal ultrasound",
+     "desc": ""
+    },
+    {
+     "title": "Immunology laboratory",
+     "desc": ""
+    },
+    {
+     "title": "DEXA bone scan",
+     "desc": ""
+    }
+   ],
+   "photos": [
+    "/t/p/a72569.webp",
+    "/t/p/4a77cb.webp",
+    "/t/p/a72569.webp",
+    "/t/p/84ea14.webp"
+   ],
+   "reveal": "/t/p/4a77cb.webp",
+   "verify": "VERIFY — equipment & standards at partner hospitals"
+  },
+  "team": {
+   "headline": "Your rheumatology specialists",
+   "photo": "/t/p/28bc99.webp",
+   "lead": {
+    "name": "[Specialist name]",
+    "role": "Senior Consultant, Rheumatology"
+   },
+   "otherName": "[Specialist name]"
+  },
+  "why": "you home moving",
+  "stories": {
+   "tags": [
+    "Rheumatoid arthritis",
+    "Lupus care",
+    "Gout",
+    "Biologic therapy"
+   ],
+   "attribution": "[First name] · [Country] · Rheumatoid arthritis"
+  },
+  "closing": {
+   "line1": "Easier movement,",
+   "line2": "planned with care.",
+   "label": "Rheumatology\nKochi, Kerala",
+   "photo": "/t/p/c966de.webp"
+  },
+  "cta": "Need an arthritis specialist?\nRequest a free consultation.",
+  "preloader": [
+   "Arthritis",
+   "Autoimmune",
+   "Therapies"
+  ]
+ },
+ {
+  "n": "20",
+  "slug": "plastic-and-reconstructive-surgery",
+  "name": "Plastic & Reconstructive Surgery",
+  "cardTitle": "Plastic & Reconstructive Surgery",
+  "category": "Specialty",
+  "short": "Aesthetic and reconstructive surgery by qualified plastic surgeons.",
+  "cardImg": "/t/c894d.webp",
+  "title": "Plastic &\nReconstructive Surgery",
+  "titleSize": 118,
+  "heroCaption": "Aesthetic and reconstructive surgery by\nqualified plastic surgeons.",
+  "heroNote": "Natural results, honest advice,\nrecovery planned in comfort.",
+  "object": "/t/c894d.webp",
+  "explore": {
+   "headline": "Subtle changes.\nStill unmistakably you.",
+   "callouts": [
+    {
+     "title": "Face",
+     "sub": "Rhinoplasty, facelift & eyelids",
+     "side": "left",
+     "top": 406,
+     "lineLeft": 396.0,
+     "lineW": 204.0,
+     "dot": 595.5
+    },
+    {
+     "title": "Skin",
+     "sub": "Laser resurfacing & scar revision",
+     "side": "left",
+     "top": 686,
+     "lineLeft": 396.0,
+     "lineW": 214.0,
+     "dot": 605.5
+    },
+    {
+     "title": "Hair",
+     "sub": "FUE hair restoration",
+     "side": "right",
+     "top": 386,
+     "lineLeft": 850.0,
+     "lineW": 194.0,
+     "dot": 845.5
+    },
+    {
+     "title": "Body",
+     "sub": "Contouring & reconstruction",
+     "side": "right",
+     "top": 666,
+     "lineLeft": 840.0,
+     "lineW": 204.0,
+     "dot": 835.5
+    }
+   ]
+  },
+  "sequence": {
+   "headline": "Subtle results, honest advice",
+   "caption": "Qualified plastic surgeons and\nprivate recovery suites.",
+   "photos": [
+    "/t/ba12c.webp",
+    "/t/p/3a0371.webp",
+    "/t/p/ca711e.webp",
+    "/t/p/90038e.webp"
+   ]
+  },
+  "statement": {
+   "lead": "Our goal is",
+   "strong": "to give honest advice and natural results —",
+   "dim": " your goals discussed with a surgeon before you travel, surgery planned in days, and recovery in comfort before you fly home.",
+   "portrait": "/t/p/90038e.webp",
+   "facts": [
+    {
+     "label": "Pricing",
+     "value": "Personalised packages from different hospitals"
+    },
+    {
+     "label": "Hospital stay",
+     "value": "1–2 weeks"
+    },
+    {
+     "label": "Time in India",
+     "value": "2–3 weeks"
+    }
+   ],
+   "verify": "VERIFY — stay & duration"
+  },
+  "areasLabel": "Areas of care:",
+  "areas": [
+   {
+    "name": "Face",
+    "title": "Face",
+    "desc": "Subtle, balanced changes that still look like you.",
+    "services": [
+     "Rhinoplasty",
+     "Facelift",
+     "Eyelid surgery (blepharoplasty)",
+     "Chin & jaw contouring",
+     "Ear correction (otoplasty)"
+    ],
+    "cta": "Ask about face",
+    "photo": "/t/p/3a0371.webp",
+    "thumb": "/t/p/ca711e.webp"
+   },
+   {
+    "name": "Body",
+    "title": "Body",
+    "desc": "Contouring and reconstruction with careful planning and supervised recovery.",
+    "services": [
+     "Liposuction",
+     "Tummy tuck (abdominoplasty)",
+     "Breast reduction",
+     "Breast reconstruction",
+     "Body contouring after weight loss"
+    ],
+    "cta": "Ask about body",
+    "photo": "/t/p/ca711e.webp",
+    "thumb": "/t/p/90038e.webp"
+   },
+   {
+    "name": "Hair & skin",
+    "title": "Hair\n& skin",
+    "desc": "Restoration and resurfacing treatments, many as day procedures.",
+    "services": [
+     "Hair transplant (FUE)",
+     "Scar revision",
+     "Laser skin resurfacing",
+     "Gynecomastia correction",
+     "Non-surgical rejuvenation"
+    ],
+    "cta": "Ask about hair & skin",
+    "photo": "/t/p/90038e.webp",
+    "thumb": "/t/p/3a0371.webp"
+   }
+  ],
+  "tech": {
+   "word": "Planned in 3D",
+   "headline": "results you can preview\nbefore surgery",
+   "label": "Technology",
+   "items": [
+    {
+     "title": "3D surgical planning",
+     "desc": "Preview and discuss your result before surgery."
+    },
+    {
+     "title": "FUE hair restoration",
+     "desc": ""
+    },
+    {
+     "title": "Laser suite",
+     "desc": ""
+    },
+    {
+     "title": "Day-surgery theatres",
+     "desc": ""
+    }
+   ],
+   "photos": [
+    "/t/p/ca711e.webp",
+    "/t/p/3a0371.webp",
+    "/t/p/ca711e.webp",
+    "/t/p/90038e.webp"
+   ],
+   "reveal": "/t/p/3a0371.webp",
+   "verify": "VERIFY — equipment & standards at partner hospitals"
+  },
+  "team": {
+   "headline": "Your plastic surgeons",
+   "photo": "/t/p/28bc99.webp",
+   "lead": {
+    "name": "[Plastic surgeon name]",
+    "role": "Consultant, Plastic & Reconstructive Surgery"
+   },
+   "otherName": "[Specialist name]"
+  },
+  "why": "your confidence home",
+  "stories": {
+   "tags": [
+    "Rhinoplasty",
+    "Liposuction",
+    "Hair transplant",
+    "Tummy tuck"
+   ],
+   "attribution": "[First name] · [Country] · Rhinoplasty"
+  },
+  "closing": {
+   "line1": "A natural result,",
+   "line2": "planned with honesty.",
+   "label": "Plastic & Reconstructive Surgery\nKochi, Kerala",
+   "photo": "/t/p/c8a1c3.webp"
+  },
+  "cta": "Ready to talk about your goals?\nRequest a free consultation.",
+  "preloader": [
+   "Face",
+   "Body",
+   "Hair & skin"
+  ]
+ },
+ {
+  "n": "21",
+  "slug": "cardiothoracic-and-vascular-surgery",
+  "name": "Cardiothoracic & Vascular Surgery",
+  "cardTitle": "Cardiothoracic & Vascular Surgery",
+  "category": "Specialty",
+  "short": "Heart, lung and blood-vessel surgery by experienced CTVS teams.",
+  "cardImg": "/t/ccedf.webp",
+  "title": "Cardiothoracic\n& Vascular Surgery",
+  "titleSize": 118,
+  "heroCaption": "Heart, lung and blood-vessel surgery by\nexperienced CTVS teams.",
+  "heroNote": "From your first scan review\nto follow-up at home.",
+  "object": "/t/ccedf.webp",
+  "explore": {
+   "headline": "One heart.\nEvery vessel, cared for.",
+   "callouts": [
+    {
+     "title": "Coronary",
+     "sub": "Bypass surgery (CABG)",
+     "side": "left",
+     "top": 406,
+     "lineLeft": 396.0,
+     "lineW": 204.0,
+     "dot": 595.5
+    },
+    {
+     "title": "Veins & arteries",
+     "sub": "Vascular & varicose care",
+     "side": "left",
+     "top": 686,
+     "lineLeft": 396.0,
+     "lineW": 214.0,
+     "dot": 605.5
+    },
+    {
+     "title": "Aorta",
+     "sub": "Aneurysm repair",
+     "side": "right",
+     "top": 386,
+     "lineLeft": 850.0,
+     "lineW": 194.0,
+     "dot": 845.5
+    },
+    {
+     "title": "Valves",
+     "sub": "Repair & replacement",
+     "side": "right",
+     "top": 666,
+     "lineLeft": 840.0,
+     "lineW": 204.0,
+     "dot": 835.5
+    }
+   ]
+  },
+  "sequence": {
+   "headline": "Expert surgery for every vessel",
+   "caption": "Cardiothoracic and vascular teams\nin hybrid operating theatres.",
+   "photos": [
+    "/t/0d67d.webp",
+    "/t/p/a9412c.webp",
+    "/t/p/b9a35c.webp",
+    "/t/p/7ad32f.webp"
+   ]
+  },
+  "statement": {
+   "lead": "Our goal is",
+   "strong": "to make expert heart and vascular surgery simple to reach —",
+   "dim": " your scans reviewed by a surgeon before you travel, surgery planned in days, and follow-up after you fly home.",
+   "portrait": "/t/p/7ad32f.webp",
+   "facts": [
+    {
+     "label": "Pricing",
+     "value": "Personalised packages from different hospitals"
+    },
+    {
+     "label": "Hospital stay",
+     "value": "1–2 weeks"
+    },
+    {
+     "label": "Time in India",
+     "value": "Shared after review"
+    }
+   ],
+   "verify": "VERIFY — stay & duration"
+  },
+  "areasLabel": "Areas of care:",
+  "areas": [
+   {
+    "name": "Cardiac surgery",
+    "title": "Cardiac\nsurgery",
+    "desc": "Open and minimally invasive surgery for the heart and its valves.",
+    "services": [
+     "Coronary bypass (CABG)",
+     "Beating-heart bypass",
+     "Valve repair & replacement",
+     "Minimally invasive cardiac surgery",
+     "Congenital heart surgery"
+    ],
+    "cta": "Ask about cardiac surgery",
+    "photo": "/t/p/a9412c.webp",
+    "thumb": "/t/p/b9a35c.webp"
+   },
+   {
+    "name": "Thoracic surgery",
+    "title": "Thoracic\nsurgery",
+    "desc": "Keyhole and open surgery for the lungs, chest wall and oesophagus.",
+    "services": [
+     "VATS lung surgery",
+     "Lung cancer surgery",
+     "Thymus surgery",
+     "Chest wall surgery",
+     "Oesophageal surgery"
+    ],
+    "cta": "Ask about thoracic surgery",
+    "photo": "/t/p/b9a35c.webp",
+    "thumb": "/t/p/7ad32f.webp"
+   },
+   {
+    "name": "Vascular & endovascular",
+    "title": "Vascular\nsurgery",
+    "desc": "Surgery and catheter treatments for arteries and veins.",
+    "services": [
+     "Aortic aneurysm repair (EVAR)",
+     "Carotid surgery",
+     "Peripheral artery bypass",
+     "Varicose vein laser",
+     "Dialysis access surgery"
+    ],
+    "cta": "Ask about vascular surgery",
+    "photo": "/t/p/7ad32f.webp",
+    "thumb": "/t/p/a9412c.webp"
+   }
+  ],
+  "tech": {
+   "word": "Precision-led",
+   "headline": "surgery for every\nvessel that matters",
+   "label": "Technology",
+   "items": [
+    {
+     "title": "Hybrid operating theatre",
+     "desc": "Open and catheter procedures in one room."
+    },
+    {
+     "title": "Heart-lung machine",
+     "desc": ""
+    },
+    {
+     "title": "Endovascular suite",
+     "desc": ""
+    },
+    {
+     "title": "Vascular Doppler lab",
+     "desc": ""
+    }
+   ],
+   "photos": [
+    "/t/p/b9a35c.webp",
+    "/t/p/a9412c.webp",
+    "/t/p/b9a35c.webp",
+    "/t/p/7ad32f.webp"
+   ],
+   "reveal": "/t/p/a9412c.webp",
+   "verify": "VERIFY — equipment & standards at partner hospitals"
+  },
+  "team": {
+   "headline": "Your CTVS surgeons",
+   "photo": "/t/p/28bc99.webp",
+   "lead": {
+    "name": "[Specialist name]",
+    "role": "Senior Consultant, Cardiothoracic & Vascular Surgery"
+   },
+   "otherName": "[Specialist name]"
+  },
+  "why": "you home stronger",
+  "stories": {
+   "tags": [
+    "Bypass surgery",
+    "Valve replacement",
+    "Aneurysm repair",
+    "Varicose veins"
+   ],
+   "attribution": "[First name] · [Country] · Bypass surgery"
+  },
+  "closing": {
+   "line1": "Stronger circulation,",
+   "line2": "planned with care.",
+   "label": "Cardiothoracic & Vascular Surgery\nKochi, Kerala",
+   "photo": "/t/p/37bc23.webp"
+  },
+  "cta": "Need a heart or vascular surgeon?\nRequest a free consultation.",
+  "preloader": [
+   "Cardiac",
+   "Thoracic",
+   "Vascular"
+  ]
+ },
+ {
+  "n": "22",
+  "slug": "paediatric-surgery",
+  "name": "Paediatric Surgery",
+  "cardTitle": "Paediatric Surgery",
+  "category": "Specialty",
+  "short": "Gentle surgery for babies and children by specialist paediatric surgeons.",
+  "cardImg": "/t/1a1fe.webp",
+  "title": "Paediatric\nSurgery",
+  "titleSize": 176,
+  "heroCaption": "Gentle surgery for babies and children\nby specialist paediatric surgeons.",
+  "heroNote": "Planned around your child\nand your family.",
+  "object": "/t/1a1fe.webp",
+  "explore": {
+   "headline": "Small hands,\nsafe hands.",
+   "callouts": [
+    {
+     "title": "Newborns",
+     "sub": "Birth defect surgery",
+     "side": "left",
+     "top": 406,
+     "lineLeft": 396.0,
+     "lineW": 204.0,
+     "dot": 595.5
+    },
+    {
+     "title": "Urinary",
+     "sub": "Paediatric urology",
+     "side": "left",
+     "top": 686,
+     "lineLeft": 396.0,
+     "lineW": 214.0,
+     "dot": 605.5
+    },
+    {
+     "title": "Tummy",
+     "sub": "Hernia & abdominal surgery",
+     "side": "right",
+     "top": 386,
+     "lineLeft": 850.0,
+     "lineW": 194.0,
+     "dot": 845.5
+    },
+    {
+     "title": "Keyhole",
+     "sub": "Minimally invasive surgery",
+     "side": "right",
+     "top": 666,
+     "lineLeft": 840.0,
+     "lineW": 204.0,
+     "dot": 835.5
+    }
+   ]
+  },
+  "sequence": {
+   "headline": "Small patients, safe hands",
+   "caption": "Paediatric surgeons and anaesthetists\ntrained for the smallest patients.",
+   "photos": [
+    "/t/d6537.webp",
+    "/t/p/9d7e36.webp",
+    "/t/p/b16adb.webp",
+    "/t/p/0f3e0d.webp"
+   ]
+  },
+  "statement": {
+   "lead": "Our goal is",
+   "strong": "to make safe surgery for children simple to reach —",
+   "dim": " your child’s reports reviewed by a paediatric surgeon before you travel, a calm plan in days, and follow-up after you fly home.",
+   "portrait": "/t/p/0f3e0d.webp",
+   "facts": [
+    {
+     "label": "Pricing",
+     "value": "Personalised packages from different hospitals"
+    },
+    {
+     "label": "Hospital stay",
+     "value": "1–2 weeks"
+    },
+    {
+     "label": "Time in India",
+     "value": "Shared after review"
+    }
+   ],
+   "verify": "VERIFY — stay & duration"
+  },
+  "areasLabel": "Areas of care:",
+  "areas": [
+   {
+    "name": "Newborn surgery",
+    "title": "Newborn\nsurgery",
+    "desc": "Specialist surgery for conditions present at birth, with neonatal intensive care.",
+    "services": [
+     "Oesophageal atresia repair",
+     "Intestinal obstruction surgery",
+     "Congenital diaphragmatic hernia",
+     "Anorectal malformation surgery",
+     "Hirschsprung’s disease surgery"
+    ],
+    "cta": "Ask about newborn surgery",
+    "photo": "/t/p/9d7e36.webp",
+    "thumb": "/t/p/b16adb.webp"
+   },
+   {
+    "name": "General paediatric surgery",
+    "title": "Children’s\nsurgery",
+    "desc": "Common operations for children, many as keyhole or day procedures.",
+    "services": [
+     "Hernia & hydrocele repair",
+     "Undescended testis surgery",
+     "Appendix removal",
+     "Tongue-tie release",
+     "Cyst & lump removal"
+    ],
+    "cta": "Ask about children’s surgery",
+    "photo": "/t/p/b16adb.webp",
+    "thumb": "/t/p/0f3e0d.webp"
+   },
+   {
+    "name": "Paediatric urology & keyhole",
+    "title": "Urology &\nkeyhole",
+    "desc": "Child-sized instruments for gentle urinary and laparoscopic surgery.",
+    "services": [
+     "Hypospadias repair",
+     "Pyeloplasty",
+     "Vesicoureteric reflux treatment",
+     "Paediatric laparoscopy",
+     "Paediatric thoracoscopy"
+    ],
+    "cta": "Ask about paediatric urology",
+    "photo": "/t/p/0f3e0d.webp",
+    "thumb": "/t/p/9d7e36.webp"
+   }
+  ],
+  "tech": {
+   "word": "Child-sized",
+   "headline": "surgery gentle enough\nfor the smallest patients",
+   "label": "How we care for children",
+   "items": [
+    {
+     "title": "Paediatric anaesthesia",
+     "desc": "Specialist anaesthetists trained for babies and children."
+    },
+    {
+     "title": "Child-sized keyhole instruments",
+     "desc": ""
+    },
+    {
+     "title": "Neonatal & paediatric ICU",
+     "desc": ""
+    },
+    {
+     "title": "Play & family rooms",
+     "desc": ""
+    }
+   ],
+   "photos": [
+    "/t/p/b16adb.webp",
+    "/t/p/9d7e36.webp",
+    "/t/p/b16adb.webp",
+    "/t/p/0f3e0d.webp"
+   ],
+   "reveal": "/t/p/9d7e36.webp",
+   "verify": "VERIFY — equipment & standards at partner hospitals"
+  },
+  "team": {
+   "headline": "Your child’s surgeons",
+   "photo": "/t/p/28bc99.webp",
+   "lead": {
+    "name": "[Specialist name]",
+    "role": "Senior Consultant, Paediatric Surgery"
+   },
+   "otherName": "[Specialist name]"
+  },
+  "why": "your child home well",
+  "stories": {
+   "tags": [
+    "Hernia repair",
+    "Hypospadias repair",
+    "Newborn surgery",
+    "Keyhole surgery"
+   ],
+   "attribution": "[First name] · [Country] · Hernia repair"
+  },
+  "closing": {
+   "line1": "Safe surgery,",
+   "line2": "gentle recovery.",
+   "label": "Paediatric Surgery\nKochi, Kerala",
+   "photo": "/t/p/edf34b.webp"
+  },
+  "cta": "Does your child need surgery?\nRequest a free consultation.",
+  "preloader": [
+   "Newborns",
+   "Children",
+   "Urology"
+  ]
+ },
+ {
+  "n": "23",
+  "slug": "anaesthetics",
+  "name": "Anaesthetics",
+  "cardTitle": "Anaesthesiology",
+  "category": "Specialty",
+  "short": "Safe anaesthesia and pain management by experienced anaesthetists.",
+  "cardImg": "/t/18ce4.webp",
+  "title": "Anaesthetics",
+  "titleSize": 176,
+  "heroCaption": "Safe anaesthesia and pain care\nby experienced anaesthetists.",
+  "heroNote": "Your anaesthetic plan\nexplained before surgery.",
+  "object": "/t/18ce4.webp",
+  "explore": {
+   "headline": "Comfort and safety,\nplanned around you.",
+   "callouts": [
+    {
+     "title": "Assessment",
+     "sub": "Before your surgery",
+     "side": "left",
+     "top": 406,
+     "lineLeft": 396.0,
+     "lineW": 204.0,
+     "dot": 595.5
+    },
+    {
+     "title": "General",
+     "sub": "Fully asleep",
+     "side": "left",
+     "top": 686,
+     "lineLeft": 396.0,
+     "lineW": 214.0,
+     "dot": 605.5
+    },
+    {
+     "title": "Regional",
+     "sub": "Numbing one area",
+     "side": "right",
+     "top": 386,
+     "lineLeft": 850.0,
+     "lineW": 194.0,
+     "dot": 845.5
+    },
+    {
+     "title": "Pain relief",
+     "sub": "After your procedure",
+     "side": "right",
+     "top": 666,
+     "lineLeft": 840.0,
+     "lineW": 204.0,
+     "dot": 835.5
+    }
+   ]
+  },
+  "sequence": {
+   "headline": "Safe, calm, comfortable",
+   "caption": "Anaesthetists who stay\nwith you throughout.",
+   "photos": [
+    "/t/18392.webp",
+    "/t/p/b7cf6d.webp",
+    "/t/p/1eaaf9.webp",
+    "/t/p/bd8bd3.webp"
+   ]
+  },
+  "statement": {
+   "lead": "Our goal is",
+   "strong": "to make your surgery feel safe —",
+   "dim": " your health reviewed before you travel, your anaesthetic plan explained in your language, and your pain managed well after the procedure",
+   "portrait": "/t/p/bd8bd3.webp",
+   "facts": [
+    {
+     "label": "Pricing",
+     "value": "Personalised packages from different hospitals"
+    },
+    {
+     "label": "Hospital stay",
+     "value": "1–2 weeks"
+    },
+    {
+     "label": "Time in India",
+     "value": "Shared after review"
+    }
+   ],
+   "verify": "VERIFY — stay & duration"
+  },
+  "areasLabel": "Areas of care:",
+  "areas": [
+   {
+    "name": "Anaesthesia for surgery",
+    "title": "Anaesthesia\nfor surgery",
+    "desc": "The right anaesthetic for your procedure and your health.",
+    "services": [
+     "General anaesthesia",
+     "Spinal & epidural anaesthesia",
+     "Nerve blocks",
+     "Sedation for procedures",
+     "Paediatric anaesthesia"
+    ],
+    "cta": "Ask about anaesthesia",
+    "photo": "/t/p/b7cf6d.webp",
+    "thumb": "/t/p/1eaaf9.webp"
+   },
+   {
+    "name": "Before your surgery",
+    "title": "Before\nyour surgery",
+    "desc": "A full review so there are no surprises on the day.",
+    "services": [
+     "Pre-anaesthetic assessment",
+     "Review of your medicines",
+     "Heart & lung risk review",
+     "Fasting & preparation advice",
+     "Plan explained in your language"
+    ],
+    "cta": "Ask about assessment",
+    "photo": "/t/p/1eaaf9.webp",
+    "thumb": "/t/p/bd8bd3.webp"
+   },
+   {
+    "name": "Pain management",
+    "title": "Pain\nmanagement",
+    "desc": "Relief after surgery and care for long-term pain.",
+    "services": [
+     "Post-operative pain relief",
+     "Patient-controlled analgesia",
+     "Labour epidural",
+     "Chronic pain clinic",
+     "Nerve block injections"
+    ],
+    "cta": "Ask about pain care",
+    "photo": "/t/p/bd8bd3.webp",
+    "thumb": "/t/p/b7cf6d.webp"
+   }
+  ],
+  "tech": {
+   "word": "Closely watched",
+   "headline": "from the first breath\nto full recovery",
+   "label": "Safety",
+   "items": [
+    {
+     "title": "Continuous monitoring",
+     "desc": "Heart, breathing and oxygen watched throughout."
+    },
+    {
+     "title": "Ultrasound-guided blocks",
+     "desc": ""
+    },
+    {
+     "title": "Recovery unit",
+     "desc": ""
+    },
+    {
+     "title": "Critical care back-up",
+     "desc": ""
+    }
+   ],
+   "photos": [
+    "/t/p/1eaaf9.webp",
+    "/t/p/b7cf6d.webp",
+    "/t/p/1eaaf9.webp",
+    "/t/p/bd8bd3.webp"
+   ],
+   "reveal": "/t/p/b7cf6d.webp",
+   "verify": "VERIFY — equipment & standards at partner hospitals"
+  },
+  "team": {
+   "headline": "Your anaesthesia team",
+   "photo": "/t/p/28bc99.webp",
+   "lead": {
+    "name": "[Specialist name]",
+    "role": "Senior Consultant, Anaesthesiology"
+   },
+   "otherName": "[Specialist name]"
+  },
+  "why": "calm and comfort",
+  "stories": {
+   "tags": [
+    "General anaesthesia",
+    "Nerve block",
+    "Epidural",
+    "Pain clinic"
+   ],
+   "attribution": "[First name] · [Country] · General anaesthesia"
+  },
+  "closing": {
+   "line1": "Safe hands,",
+   "line2": "every step.",
+   "label": "Anaesthetics\nKochi, Kerala",
+   "photo": "/t/p/808734.webp"
+  },
+  "cta": "Questions about your anaesthetic?\nRequest a free consultation.",
+  "preloader": [
+   "Assessment",
+   "Anaesthesia",
+   "Pain care"
+  ]
+ },
+ {
+  "n": "24",
+  "slug": "ayurveda-and-wellness",
+  "name": "Ayurveda & Wellness",
+  "cardTitle": "Ayurveda & Wellness",
+  "category": "Specialty",
+  "short": "Authentic Kerala Ayurveda under qualified physicians.",
+  "cardImg": "/t/46848.webp",
+  "title": "Ayurveda\n& Wellness",
+  "titleSize": 176,
+  "heroCaption": "Authentic Kerala Ayurveda under\nqualified physicians.",
+  "heroNote": "Therapeutic programmes\nfrom 7 to 28 days.",
+  "object": "/t/46848.webp",
+  "explore": {
+   "headline": "Rooted in Kerala.\nGuided by physicians.",
+   "callouts": [
+    {
+     "title": "Consultation",
+     "sub": "Pulse reading & constitution",
+     "side": "left",
+     "top": 406,
+     "lineLeft": 396.0,
+     "lineW": 204.0,
+     "dot": 595.5
+    },
+    {
+     "title": "Diet & yoga",
+     "sub": "Meals and practice for your body",
+     "side": "left",
+     "top": 686,
+     "lineLeft": 396.0,
+     "lineW": 214.0,
+     "dot": 605.5
+    },
+    {
+     "title": "Panchakarma",
+     "sub": "Classical detox programme",
+     "side": "right",
+     "top": 386,
+     "lineLeft": 850.0,
+     "lineW": 194.0,
+     "dot": 845.5
+    },
+    {
+     "title": "Therapies",
+     "sub": "Abhyanga, Shirodhara & Kizhi",
+     "side": "right",
+     "top": 666,
+     "lineLeft": 840.0,
+     "lineW": 204.0,
+     "dot": 835.5
+    }
+   ]
+  },
+  "sequence": {
+   "headline": "Classical healing, physician-led",
+   "caption": "Authentic Ayurveda with programmes\nbuilt around you.",
+   "photos": [
+    "/t/25131.webp",
+    "/t/p/dda3ae.webp",
+    "/t/p/323d34.webp",
+    "/t/p/2df2a6.webp"
+   ]
+  },
+  "statement": {
+   "lead": "Our goal is",
+   "strong": "to make authentic Ayurveda simple and safe to reach —",
+   "dim": " your history reviewed by a physician before you travel, a programme built for you, and guidance after you fly home.",
+   "portrait": "/t/p/2df2a6.webp",
+   "facts": [
+    {
+     "label": "Pricing",
+     "value": "Personalised packages from different hospitals"
+    },
+    {
+     "label": "Programme stay",
+     "value": "1–2 weeks"
+    },
+    {
+     "label": "Time in India",
+     "value": "1–4 weeks"
+    }
+   ],
+   "verify": "VERIFY — stay & duration"
+  },
+  "areasLabel": "Areas of care:",
+  "areas": [
+   {
+    "name": "Therapeutic programmes",
+    "title": "Therapeutic\nprogrammes",
+    "desc": "Structured programmes for long-standing conditions, from detox to pain management.",
+    "services": [
+     "Panchakarma detox",
+     "Chronic back & joint pain",
+     "Arthritis care",
+     "Diabetes management",
+     "Stress & sleep programme"
+    ],
+    "cta": "Ask about therapeutic programmes",
+    "photo": "/t/p/dda3ae.webp",
+    "thumb": "/t/p/323d34.webp"
+   },
+   {
+    "name": "Recovery & rejuvenation",
+    "title": "Recovery &\nrejuvenation",
+    "desc": "Gentle programmes to rebuild strength after treatment or illness.",
+    "services": [
+     "Post-surgical rejuvenation",
+     "Rasayana rejuvenation",
+     "Weight management",
+     "Skin & hair care",
+     "Women’s wellness"
+    ],
+    "cta": "Ask about recovery & rejuvenation",
+    "photo": "/t/p/323d34.webp",
+    "thumb": "/t/p/2df2a6.webp"
+   },
+   {
+    "name": "Daily therapies",
+    "title": "Daily\ntherapies",
+    "desc": "Classical treatments delivered by trained therapists as part of your plan.",
+    "services": [
+     "Abhyanga massage",
+     "Shirodhara",
+     "Kizhi (herbal poultice)",
+     "Njavarakizhi",
+     "Yoga & breathing"
+    ],
+    "cta": "Ask about daily therapies",
+    "photo": "/t/p/2df2a6.webp",
+    "thumb": "/t/p/dda3ae.webp"
+   }
+  ],
+  "tech": {
+   "word": "Physician-led",
+   "headline": "Ayurveda that is safe\nand supervised",
+   "label": "How we keep it safe",
+   "items": [
+    {
+     "title": "Qualified physicians",
+     "desc": "Programmes led by registered Ayurvedic doctors (BAMS / MD)."
+    },
+    {
+     "title": "Certified centres",
+     "desc": ""
+    },
+    {
+     "title": "Personal diet plans",
+     "desc": ""
+    },
+    {
+     "title": "Medical supervision",
+     "desc": ""
+    }
+   ],
+   "photos": [
+    "/t/p/323d34.webp",
+    "/t/p/dda3ae.webp",
+    "/t/p/323d34.webp",
+    "/t/p/2df2a6.webp"
+   ],
+   "reveal": "/t/p/dda3ae.webp",
+   "verify": "VERIFY — equipment & standards at partner hospitals"
+  },
+  "team": {
+   "headline": "Your Ayurveda physicians",
+   "photo": "/t/p/323d34.webp",
+   "lead": {
+    "name": "[Chief Ayurvedic physician]",
+    "role": "Chief Physician, Ayurveda"
+   },
+   "otherName": "[Specialist name]"
+  },
+  "why": "your balance home",
+  "stories": {
+   "tags": [
+    "Panchakarma",
+    "Back & joint pain",
+    "Stress & sleep",
+    "Rejuvenation"
+   ],
+   "attribution": "[First name] · [Country] · Panchakarma"
+  },
+  "closing": {
+   "line1": "Rest, restore,",
+   "line2": "return renewed.",
+   "label": "Ayurveda & Wellness\nKochi, Kerala",
+   "photo": "/t/p/f6d876.webp"
+  },
+  "cta": "Ready to plan your programme?\nRequest a free consultation.",
+  "preloader": [
+   "Therapies",
+   "Recovery",
+   "Wellness"
+  ]
+ },
+ {
+  "n": "25",
+  "slug": "physical-medicine-and-rehabilitation",
+  "name": "Physical Medicine & Rehabilitation",
+  "cardTitle": "Physical Medicine & Rehabilitation",
+  "category": "Wellness",
+  "short": "Rehabilitation after stroke, surgery and injury with PM&R specialists.",
+  "cardImg": "/t/e10b2.webp",
+  "title": "Physical Medicine\n& Rehabilitation",
+  "titleSize": 116,
+  "heroCaption": "Rehabilitation after stroke, surgery and\ninjury with PM&R specialists.",
+  "heroNote": "Part of Afiya’s wellness\nprogrammes.",
+  "object": "/t/e10b2.webp",
+  "explore": {
+   "headline": "Move again,\nstep by step.",
+   "callouts": [
+    {
+     "title": "Joints",
+     "sub": "Post-surgery rehab",
+     "side": "left",
+     "top": 406,
+     "lineLeft": 396.0,
+     "lineW": 204.0,
+     "dot": 595.5
+    },
+    {
+     "title": "Muscles",
+     "sub": "Sports & pain rehab",
+     "side": "left",
+     "top": 686,
+     "lineLeft": 396.0,
+     "lineW": 214.0,
+     "dot": 605.5
+    },
+    {
+     "title": "Nerves",
+     "sub": "Stroke & spinal cord rehab",
+     "side": "right",
+     "top": 386,
+     "lineLeft": 850.0,
+     "lineW": 194.0,
+     "dot": 845.5
+    },
+    {
+     "title": "Balance",
+     "sub": "Gait & fall prevention",
+     "side": "right",
+     "top": 666,
+     "lineLeft": 840.0,
+     "lineW": 204.0,
+     "dot": 835.5
+    }
+   ]
+  },
+  "sequence": {
+   "headline": "Stronger every day, step by step",
+   "caption": "Rehabilitation specialists and\nprogrammes built around you.",
+   "photos": [
+    "/t/9c97e.webp",
+    "/t/p/03dc33.webp",
+    "/t/p/409863.webp",
+    "/t/p/188a06.webp"
+   ]
+  },
+  "statement": {
+   "lead": "Our goal is",
+   "strong": "to help you regain strength and independence —",
+   "dim": " your reports reviewed by a rehab specialist before you travel, a programme built for you, and exercises to continue after you fly home.",
+   "portrait": "/t/p/188a06.webp",
+   "facts": [
+    {
+     "label": "Pricing",
+     "value": "Personalised packages from different hospitals"
+    },
+    {
+     "label": "Programme stay",
+     "value": "1–2 weeks"
+    },
+    {
+     "label": "Time in India",
+     "value": "Shared after review"
+    }
+   ],
+   "verify": "VERIFY — stay & duration"
+  },
+  "areasLabel": "Areas of care:",
+  "areas": [
+   {
+    "name": "Neuro rehabilitation",
+    "title": "Neuro\nrehab",
+    "desc": "Structured programmes after stroke, brain injury and spinal cord injury.",
+    "services": [
+     "Stroke rehabilitation",
+     "Spinal cord injury rehab",
+     "Brain injury rehab",
+     "Parkinson’s rehabilitation",
+     "Speech & swallow therapy"
+    ],
+    "cta": "Ask about neuro rehab",
+    "photo": "/t/p/03dc33.webp",
+    "thumb": "/t/p/409863.webp"
+   },
+   {
+    "name": "Musculoskeletal & sports rehab",
+    "title": "Musculoskeletal\nrehab",
+    "desc": "Recovery after joint replacement, fractures and sports injuries.",
+    "services": [
+     "Post joint replacement rehab",
+     "Fracture rehabilitation",
+     "Sports injury rehab",
+     "Back & neck pain programmes",
+     "Hydrotherapy"
+    ],
+    "cta": "Ask about musculoskeletal rehab",
+    "photo": "/t/p/409863.webp",
+    "thumb": "/t/p/188a06.webp"
+   },
+   {
+    "name": "Pain & daily living",
+    "title": "Pain &\ndaily living",
+    "desc": "Pain management and therapy to help you live independently.",
+    "services": [
+     "Interventional pain management",
+     "Occupational therapy",
+     "Prosthetics & orthotics",
+     "Cardiac & pulmonary rehab",
+     "Geriatric rehabilitation"
+    ],
+    "cta": "Ask about pain & daily living",
+    "photo": "/t/p/188a06.webp",
+    "thumb": "/t/p/03dc33.webp"
+   }
+  ],
+  "tech": {
+   "word": "Movement-led",
+   "headline": "rehabilitation that puts\nyou back on your feet",
+   "label": "Technology",
+   "items": [
+    {
+     "title": "Robotic gait training",
+     "desc": "Assisted walking practice that builds strength safely."
+    },
+    {
+     "title": "Hydrotherapy pool",
+     "desc": ""
+    },
+    {
+     "title": "Motion analysis lab",
+     "desc": ""
+    },
+    {
+     "title": "Prosthetics workshop",
+     "desc": ""
+    }
+   ],
+   "photos": [
+    "/t/p/409863.webp",
+    "/t/p/03dc33.webp",
+    "/t/p/409863.webp",
+    "/t/p/188a06.webp"
+   ],
+   "reveal": "/t/p/03dc33.webp",
+   "verify": "VERIFY — equipment & standards at partner hospitals"
+  },
+  "team": {
+   "headline": "Your rehabilitation team",
+   "photo": "/t/p/28bc99.webp",
+   "lead": {
+    "name": "[Specialist name]",
+    "role": "Senior Consultant, Physical Medicine & Rehabilitation"
+   },
+   "otherName": "[Specialist name]"
+  },
+  "why": "you home moving",
+  "stories": {
+   "tags": [
+    "Stroke rehab",
+    "Post-surgery rehab",
+    "Sports rehab",
+    "Pain management"
+   ],
+   "attribution": "[First name] · [Country] · Stroke rehab"
+  },
+  "closing": {
+   "line1": "Stronger every day,",
+   "line2": "planned with care.",
+   "label": "Physical Medicine & Rehabilitation\nKochi, Kerala",
+   "photo": "/t/p/066eba.webp"
+  },
+  "cta": "Ready to start your rehab?\nRequest a free consultation.",
+  "preloader": [
+   "Neuro",
+   "Musculoskeletal",
+   "Pain"
+  ]
+ },
+ {
+  "n": "26",
+  "slug": "ambulance-and-air-ambulance",
+  "name": "Ambulance & Air Ambulance",
+  "cardTitle": "Ambulance & Air Ambulance",
+  "category": "Hospital support",
+  "short": "Ground and air medical transfers, coordinated by Afiya.",
+  "cardImg": "/t/c00a4.webp",
+  "title": "Ambulance &\nAir Ambulance",
+  "titleSize": 136,
+  "heroCaption": "Ground and air medical transfers,\ncoordinated by Afiya.",
+  "heroNote": "Bed-to-bed transfers with\na medical team on board.",
+  "object": "/t/c00a4.webp",
+  "explore": {
+   "headline": "From your bedside\nto ours, safely.",
+   "callouts": [
+    {
+     "title": "Air ambulance",
+     "sub": "ICU-equipped jets & helicopters",
+     "side": "left",
+     "top": 406,
+     "lineLeft": 396.0,
+     "lineW": 204.0,
+     "dot": 595.5
+    },
+    {
+     "title": "Medical escort",
+     "sub": "Doctor or nurse on commercial flights",
+     "side": "left",
+     "top": 686,
+     "lineLeft": 396.0,
+     "lineW": 214.0,
+     "dot": 605.5
+    },
+    {
+     "title": "Ground ambulance",
+     "sub": "Advanced life support transfers",
+     "side": "right",
+     "top": 386,
+     "lineLeft": 850.0,
+     "lineW": 194.0,
+     "dot": 845.5
+    },
+    {
+     "title": "Coordination",
+     "sub": "Permits, beds & hand-over",
+     "side": "right",
+     "top": 666,
+     "lineLeft": 840.0,
+     "lineW": 204.0,
+     "dot": 835.5
+    }
+   ]
+  },
+  "sequence": {
+   "headline": "Safe transfers, door to door",
+   "caption": "Medical teams on board,\nfrom take-off to hand-over.",
+   "photos": [
+    "/t/1eca5.webp",
+    "/t/p/f4d4dc.webp",
+    "/t/p/b9ebbb.webp",
+    "/t/p/739aea.webp"
+   ]
+  },
+  "statement": {
+   "lead": "Our goal is",
+   "strong": "to move patients safely when travel is hard —",
+   "dim": " your case reviewed by our medical team, a transfer planned with the receiving hospital, and a hand-over that leaves nothing out.",
+   "portrait": "/t/p/739aea.webp",
+   "facts": [
+    {
+     "label": "Availability",
+     "value": "[To confirm]"
+    },
+    {
+     "label": "Response time",
+     "value": "[To confirm]"
+    },
+    {
+     "label": "Coverage",
+     "value": "[To confirm]"
+    }
+   ],
+   "verify": "VERIFY — stay & duration"
+  },
+  "areasLabel": "Areas of care:",
+  "areas": [
+   {
+    "name": "Air ambulance",
+    "title": "Air\nambulance",
+    "desc": "Jets and helicopters fitted with intensive care equipment and a medical crew.",
+    "services": [
+     "International air ambulance",
+     "Domestic air ambulance",
+     "Helicopter transfers",
+     "Neonatal & paediatric transport",
+     "ICU-to-ICU transfers"
+    ],
+    "cta": "Ask about air ambulance",
+    "photo": "/t/p/f4d4dc.webp",
+    "thumb": "/t/p/b9ebbb.webp"
+   },
+   {
+    "name": "Ground ambulance",
+    "title": "Ground\nambulance",
+    "desc": "Road ambulances with trained paramedics for local and inter-city transfers.",
+    "services": [
+     "Advanced life support (ALS)",
+     "Basic life support (BLS)",
+     "Airport-to-hospital transfers",
+     "Inter-hospital transfers",
+     "Discharge transport"
+    ],
+    "cta": "Ask about ground ambulance",
+    "photo": "/t/p/b9ebbb.webp",
+    "thumb": "/t/p/739aea.webp"
+   },
+   {
+    "name": "Medical escort & coordination",
+    "title": "Escort &\ncoordination",
+    "desc": "A doctor or nurse beside you on commercial flights, with every detail arranged.",
+    "services": [
+     "Doctor or nurse escort",
+     "Stretcher on commercial flights",
+     "Wheelchair & oxygen assistance",
+     "Bed & permit coordination",
+     "Repatriation support"
+    ],
+    "cta": "Ask about medical escort",
+    "photo": "/t/p/739aea.webp",
+    "thumb": "/t/p/f4d4dc.webp"
+   }
+  ],
+  "tech": {
+   "word": "ICU on board",
+   "headline": "intensive care that\ntravels with you",
+   "label": "On board",
+   "items": [
+    {
+     "title": "Ventilators & monitors",
+     "desc": "ICU-level equipment on critical transfers."
+    },
+    {
+     "title": "Trained flight crews",
+     "desc": ""
+    },
+    {
+     "title": "Neonatal transport incubators",
+     "desc": ""
+    },
+    {
+     "title": "Coordination desk",
+     "desc": ""
+    }
+   ],
+   "photos": [
+    "/t/p/b9ebbb.webp",
+    "/t/p/f4d4dc.webp",
+    "/t/p/b9ebbb.webp",
+    "/t/p/739aea.webp"
+   ],
+   "reveal": "/t/p/f4d4dc.webp",
+   "verify": "VERIFY — equipment & standards at partner hospitals"
+  },
+  "team": {
+   "headline": "Your transfer team",
+   "photo": "/t/p/28bc99.webp",
+   "lead": {
+    "name": "[Medical director name]",
+    "role": "Medical Director, Patient Transfers"
+   },
+   "otherName": "[Specialist name]"
+  },
+  "why": "you to care safely",
+  "stories": {
+   "tags": [
+    "Air ambulance",
+    "ICU transfer",
+    "Medical escort",
+    "Repatriation"
+   ],
+   "attribution": "[First name] · [Country] · Air ambulance"
+  },
+  "closing": {
+   "line1": "Safe hands,",
+   "line2": "from door to door.",
+   "label": "Ambulance & Air Ambulance\nKochi, Kerala",
+   "photo": "/t/p/43c6bc.webp"
+  },
+  "cta": "Need a medical transfer?\nRequest a call back now.",
+  "preloader": [
+   "Air",
+   "Ground",
+   "Escort"
+  ]
+ }
+]
