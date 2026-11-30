@@ -4,6 +4,12 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "afiya-medi-travels",
   "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  // Live domains (Cloudflare zone afiyameditravels.com in the same account).
+  "routes": [
+    { "pattern": "afiyameditravels.com", "custom_domain": true },
+    { "pattern": "www.afiyameditravels.com", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./out",
     "html_handling": "auto-trailing-slash",
