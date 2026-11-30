@@ -480,6 +480,7 @@ img { display: block; max-width: none; }
   .globe .roller { position: relative !important; left: auto !important; top: auto !important; height: 210px; order: -2; }
   /* Phone fixes (2026-11-30) */
   .hero .hero__sub { bottom: 236px; }
+  .about > img.sp { width: 40px !important; height: 40px !important; align-self: flex-start; } /* logo mark keeps its 40x40 */
   .stage:not(.hero) > h2 > .abs { position: relative !important; left: auto !important; top: auto !important; transform: none !important; display: block; }
   .tcard > .abs { display: block; white-space: normal; max-width: 240px; }
   .board__row { height: auto; min-height: 40px; padding: 8px 0; white-space: normal; }
