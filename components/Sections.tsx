@@ -46,7 +46,7 @@ export function FloatingPill() {
   return (
     <div className="pill-wrap">
     <a className="pill" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" data-magnetic>
-      <span className="pill__label">WhatsApp a coordinator</span>
+      <span className="pill__label">WhatsApp us</span>
       <span className="pill__icon">
         <img src="/assets/icons/arrow-up-right.svg" alt="" />
       </span>

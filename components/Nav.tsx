@@ -68,6 +68,22 @@ export function Nav() {
     };
   }, [isHome, hidden]);
 
+  // Slide the bar away while scrolling down; bring it back on any upward scroll or near the top.
+  useEffect(() => {
+    const nav = ref.current;
+    if (hidden || !nav) return;
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      const dy = y - last;
+      if (Math.abs(dy) < 6) return; // ignore jitter
+      nav.dataset.away = dy > 0 && y > nav.offsetHeight ? "true" : "false";
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [hidden, pathname]);
+
   if (hidden) return null;
 
   return (
@@ -85,7 +101,8 @@ export function Nav() {
         style={at(720, 24)}
         aria-label={isHome ? "Afiya Medi-Travels, back to top" : "Afiya Medi-Travels home"}
       >
-        <img className="nav__logo" src="/t/ui/aef75.png" alt="" width={36} height={36} />
+        {/* The white emblem is used as a mask over currentColor, so it flips white/ink with the link tone. */}
+        <span className="nav__logo" aria-hidden="true" />
         Afiya
       </a>
       <a href="/ar/" className="abs ulink" style={at(973, 28)} lang="ar" dir="rtl" hrefLang="ar">

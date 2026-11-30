@@ -118,8 +118,8 @@ img { display: block; max-width: none; }
   pointer-events: none;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 100%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  /* Unprefixed only: Lightning CSS collapses "unprefixed + -webkit-" into just -webkit-, which Chrome ignores. It adds the Safari prefix itself. */
   backdrop-filter: blur(32px) saturate(180%);
-  -webkit-backdrop-filter: blur(32px) saturate(180%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 8px 32px rgba(10, 6, 4, 0.12);
   transition: color 0.35s var(--ease-move), background 0.35s var(--ease-move), border-color 0.35s var(--ease-move), box-shadow 0.35s var(--ease-move);
   color: #fff;
@@ -131,6 +131,13 @@ img { display: block; max-width: none; }
   border-bottom-color: rgba(49, 39, 38, 0.1);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 8px 28px rgba(49, 39, 38, 0.06);
 }
+/* Hidden while scrolling down (Nav.tsx sets data-away). Uses `translate`, not `transform`, so it
+   doesn't fight the GSAP intro tween; !important beats the inline `translate: none` GSAP leaves behind.
+   Keyboard focus brings it back. */
+.nav[data-away="true"]:not(:focus-within) { translate: 0 -100% !important; }
+@media (prefers-reduced-motion: no-preference) {
+  .nav { transition-property: color, background, border-color, box-shadow, translate; }
+}
 .nav a, .nav button { pointer-events: auto; transition: color 0.35s var(--ease-move); }
 .nav a[data-tone="light"] { color: #fff; }
 .nav a[data-tone="ink"] { color: var(--ink); }
@@ -140,7 +147,12 @@ img { display: block; max-width: none; }
   display: inline-flex; align-items: center; gap: u(10);
   opacity: 0; transition: opacity 0.5s var(--ease-move);
 }
-.nav__logo { width: u(36); height: u(36); flex: none; }
+.nav__logo {
+  width: u(36); height: u(36); flex: none;
+  background: currentColor;
+  -webkit-mask: url("/t/ui/afiya-mark.png") center / contain no-repeat;
+  mask: url("/t/ui/afiya-mark.png") center / contain no-repeat;
+}
 .nav[data-mark="on"] .nav__mark { opacity: 1; }
 .nav__burger, .nav__trip { display: none; }
 
@@ -151,7 +163,7 @@ img { display: block; max-width: none; }
   border-radius: u(60);
   background: rgba(255, 255, 255, 0.32);
   border: 1px solid rgba(255, 255, 255, 0.55);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
   box-shadow: 0 8px 30px rgba(20, 12, 10, 0.12);
 }
 .pill__label {
