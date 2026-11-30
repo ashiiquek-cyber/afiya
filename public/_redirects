@@ -1,0 +1,2 @@
+# Cloudflare redirects. No "Plan your trip" index page is designed yet, so it opens the first journey.
+/plan-your-trip /plan-your-trip/kerala/8-days 302

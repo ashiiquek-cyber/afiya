@@ -1,0 +1,15 @@
+# Cloudflare response headers for the static export.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# Next.js build assets have content hashes in their names, so they can be cached for good.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/trip/*
+  Cache-Control: public, max-age=604800
+/t/*
+  Cache-Control: public, max-age=604800
+/assets/*
+  Cache-Control: public, max-age=604800
