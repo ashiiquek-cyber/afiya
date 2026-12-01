@@ -1,1 +1,18 @@
-{ "buildPath": "code" }
+{
+  "buildPath": "code",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "components/trip/kerala/KeralaJourney.tsx"
+        ],
+        "createdAt": "2026-12-01T15:27:41.415Z",
+        "reason": "Claude: src and srcSet come from the pic() spread helper, which the static detector cannot see; every path exists in public/kerala"
+      }
+    ]
+  }
+}
