@@ -1,5 +1,4 @@
 @use "sass:math";
-@use "home-treatments";
 
 // Every measurement in the Figma frame is in px on a 1440-wide canvas.
 // u(n) scales it with the viewport so the desktop layout matches the frame exactly at 1440.
@@ -449,6 +448,31 @@ img { display: block; max-width: none; }
 .acc__head:hover span { opacity: 0.7; }
 .arranged__photo { left: u(636); top: u(120); width: u(708); height: u(720); overflow: hidden; }
 
+/* ---------- 08 Treatments ---------- */
+.treat { height: u(1260); background: var(--ivory); }
+.porthole {
+  display: block; left: 0; top: 0; width: u(294); height: u(420);
+  border-radius: u(123.48); overflow: hidden; background: #f4ece1;
+  box-shadow: 0 u(18) u(40) rgba(48, 38, 38, 0.18);
+}
+.porthole::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  box-shadow: inset 0 u(-4) u(10) rgba(48, 38, 38, 0.12); pointer-events: none;
+}
+.porthole__glass {
+  position: absolute; left: u(14); top: u(14); width: u(266); height: u(392);
+  border-radius: u(111.48); overflow: hidden;
+}
+.porthole__glass::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  box-shadow: inset 0 u(6) u(18) rgba(0, 0, 0, 0.25);
+}
+.porthole__glass img { transition: transform 0.6s ease-out; }
+.tcard:hover .porthole__glass img { transform: scale(1.06); }
+.tcard { position: absolute; top: u(500); width: u(294); height: u(600); }
+.tcard .arrow { width: u(12); height: u(12); transition: transform 0.3s var(--ease-reveal); }
+.tcard:hover .arrow { transform: translate(2px, -2px); }
+
 /* ---------- 09 Departures ---------- */
 .dep { height: u(1100); background: linear-gradient(to bottom, #2b221f, #1e1716); }
 .board {
@@ -592,7 +616,7 @@ img { display: block; max-width: none; }
     padding: 96px 16px 72px;
     display: flex; flex-direction: column; gap: 12px;
   }
-  .stage:not(.hero) > .abs, .stage > .rule, .stage > .doc, .stage > .cwin, .stage > .pass {
+  .stage:not(.hero) > .abs, .stage > .rule, .stage > .tcard, .stage > .doc, .stage > .cwin, .stage > .pass {
     position: relative !important; left: auto !important; top: auto !important;
     width: auto !important; max-width: 100%; transform: none !important;
   }
@@ -650,6 +674,10 @@ img { display: block; max-width: none; }
     margin: 0 -16px; padding: 8px 16px 16px; -webkit-overflow-scrolling: touch;
   }
   .row-scroll > * { scroll-snap-align: start; flex: 0 0 auto; position: relative !important; left: auto !important; top: auto !important; }
+  .tcard { width: 240px !important; height: auto; }
+  .tcard .porthole { position: relative; width: 240px; height: 343px; border-radius: 101px; }
+  .tcard .porthole__glass { left: 12px; top: 12px; width: 216px; height: 319px; border-radius: 91px; }
+  .tcard > .abs { position: relative !important; left: auto !important; top: auto !important; margin-top: 12px; }
 
   .board { height: auto !important; padding: 16px 12px; }
   .board__col { position: static; width: 100% !important; }
@@ -679,6 +707,7 @@ img { display: block; max-width: none; }
   /* Phone fixes (2026-11-30) */
   .about > img.sp { width: 40px !important; height: 40px !important; align-self: flex-start; } /* logo mark keeps its 40x40 */
   .stage:not(.hero) > h2 > .abs { position: relative !important; left: auto !important; top: auto !important; transform: none !important; display: block; }
+  .tcard > .abs { display: block; white-space: normal; max-width: 240px; }
   .board__row { height: auto; min-height: 40px; padding: 8px 0; white-space: normal; }
   .board__name { min-width: 0; padding-right: 8px; line-height: 1.25; }
   .board__row::after { display: none; } /* the split-flap seam would cut through two-line names */

@@ -2,7 +2,6 @@ import Image from "next/image";
 import { Baskervville } from "next/font/google";
 import { at } from "@/lib/pos";
 import { svgPath } from "@/lib/svg";
-import { bySlug } from "@/lib/specialties";
 import {
   ABOUT_PILLARS, ARRANGED, CITIES, DOCTORS, EMAIL, FAQ, FEATURED, HOSPITAL_CITIES, JOURNEYS, MAP_POINTS,
   PHONE_LABEL, PLACES, ROUTE_BOXES, SPECIALTIES, STAGES, WHATSAPP_URL, slugify,
@@ -248,56 +247,57 @@ export function Arranged() {
 /* ----------------------------------------------------- 08 Treatments */
 export function Treatments() {
   return (
-    <section className={`treat ${heroSerif.variable}`} id="specialties" data-nav="ink" aria-labelledby="treat-h">
-      <div className="treat__screen">
-        <header className="treat__header">
-          <h2 id="treat-h">Treatments</h2>
-          <p>25+ specialties at accredited hospitals in Kerala</p>
-        </header>
-        <div className="treat__panels">
-          {FEATURED.map((treatment) => {
-            const href = `/treatments/${treatment.slug}`;
-            const areas = bySlug(treatment.slug)?.areas ?? [];
-
-            return (
-              <article key={treatment.slug} className="treat__panel">
-                <div className="treat__photo">
-                  <Image src={treatment.img} alt={treatment.alt} fill sizes="(min-width: 1024px) 60vw, 100vw" className="cover" />
-                </div>
-                <div className="treat__title"><h3>{treatment.name}</h3></div>
-                <div className="treat__detail">
-                  <p>{treatment.body}</p>
-                  <ul className="treat__areas">
-                    {areas.map((area, index) => (
-                      <li key={area.name}>
-                        <a className="treat__area" href={`${href}#area-${index}`}>
-                          <span>{area.name}</span>
-                          <img className="treat__arrow" src="/assets/icons/arrow-up-right.svg" alt="" />
-                          <span className="treat__preview" aria-hidden="true">
-                            <Image src={area.thumb} alt="" fill sizes="160px" className="cover" />
-                          </span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                  <a className="treat__link" href={href} aria-label={`View treatment: ${treatment.name}`}>
-                    View treatment <img className="treat__arrow" src="/assets/icons/arrow-up-right.svg" alt="" />
-                  </a>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-        <nav className="treat__index" aria-label="Featured treatments">
-          {FEATURED.map((treatment) => (
-            <button key={treatment.slug} type="button">{treatment.name}</button>
-          ))}
-        </nav>
-        <footer className="treat__footer">
-          <a href="/treatments">All specialties <img className="treat__arrow" src="/assets/icons/arrow-up-right.svg" alt="" /></a>
-          <a href="#departures">Departures board below</a>
-        </footer>
+    <section className="stage treat" id="specialties" data-nav="ink" aria-labelledby="treat-h">
+      <p className="abs l10" style={at(96, 120)}>
+        Treatments
+      </p>
+      <div className="rule" style={at(96, 150, 1248)} data-rule />
+      <h2 id="treat-h" className="abs" style={at(96, 190)}>
+        <Lines lines={["25+"]} className="d128" />
+        <span className="mask d72" style={{ marginTop: "calc(var(--u) * 13)" }}>
+          <span data-line>specialties</span>
+        </span>
+        <span className="sr-only"> at accredited hospitals in Kerala</span>
+      </h2>
+      <div className="abs" style={at(996, 200, 300)} data-reveal="up">
+        <p className="h24">
+          Packages personalised
+          <br />
+          from different hospitals
+        </p>
+        <p className="b12" style={{ marginTop: "calc(var(--u) * 28)" }}>
+          We curate customized treatment packages from accredited hospitals, with specialized care in cardiology,
+          orthopaedics, oncology, IVF and more. Choose a specialty to see how care is arranged.
+        </p>
       </div>
+      <div className="row-scroll">
+        {FEATURED.map((f) => (
+          <a key={f.slug} href={`/treatments/${f.slug}`} className="tcard" style={{ left: `calc(var(--u) * ${f.x})` }} data-reveal="window">
+            <span className="abs porthole">
+              <span className="porthole__glass">
+                <Image src={f.img} alt={f.alt} fill sizes="(max-width: 1023px) 240px, 20vw" className="cover" />
+              </span>
+            </span>
+            <span className="abs h24" style={at(0, 456)}>
+              {f.name}
+            </span>
+            <span className="abs b12" style={{ ...at(0, 522, 260), color: "rgba(49,39,38,.8)" }}>
+              {f.body}
+            </span>
+            <span className="abs l10" style={{ ...at(0, 566), display: "flex", gap: "calc(var(--u) * 54)", alignItems: "center" }}>
+              View treatment
+              <img className="arrow" src="/assets/icons/arrow.svg" alt="" />
+            </span>
+          </a>
+        ))}
+      </div>
+      <div className="rule" style={at(96, 1140, 1248)} data-rule />
+      <a href="/treatments" className="abs l10 ulink" style={at(96, 1160)}>
+        All specialties
+      </a>
+      <a href="#departures" className="abs l10 mute right desk" style={at(1344, 1160)}>
+        Departures board below
+      </a>
     </section>
   );
 }
