@@ -9,8 +9,11 @@ export default function Home() {
   return (
     <>
       <main>
-        <Intro />
-        <About />
+        <div className="care-opening">
+          <div className="care-opening__sky" aria-hidden="true" />
+          <Intro />
+          <About />
+        </div>
         <Flight />
         <Arranged />
         <Treatments />

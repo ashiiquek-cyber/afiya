@@ -15,8 +15,7 @@ function luminance(color: string): number | null {
 }
 
 /**
- * Site-wide navigation. On the homepage ScrollFX drives the theme and the centred mark
- * (it fades in after the hero). Elsewhere the mark is always shown, section links point
+ * Site-wide navigation. On the homepage ScrollFX drives the theme. Elsewhere section links point
  * back to the homepage, and the type flips between white and ink to suit what is beneath it.
  */
 export function Nav() {
@@ -68,6 +67,17 @@ export function Nav() {
     };
   }, [isHome, hidden]);
 
+  useEffect(() => {
+    const nav = ref.current;
+    const hero = isHome && document.getElementById("top");
+    if (!hero || !nav) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      nav.dataset.careHero = String(entry.isIntersecting);
+    });
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, [isHome]);
+
   // Slide the bar away while scrolling down; bring it back on any upward scroll or near the top.
   useEffect(() => {
     const nav = ref.current;
@@ -87,7 +97,7 @@ export function Nav() {
   if (hidden) return null;
 
   return (
-    <header ref={ref} className="nav" data-theme="light" data-mark={isHome ? "off" : "on"}>
+    <header ref={ref} className="nav" data-theme={isHome ? "ink" : "light"} data-mark="on" data-care-hero={isHome}>
       <nav aria-label="Primary">
         {NAV.map((n) => (
           <a key={n.href} href={n.href.startsWith("/") ? n.href : base + n.href} className="abs ulink" style={at(n.x, 28)}>

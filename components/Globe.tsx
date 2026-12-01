@@ -1,18 +1,17 @@
 "use client";
 
+import dynamic from "next/dynamic";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { at } from "@/lib/pos";
 import { CITIES } from "@/lib/content";
 
 type Path = { d: string; viewBox: string };
 
-const ROW = 30; // px between names on the canvas
+const GlobeScene = dynamic(() => import("./GlobeScene"), { ssr: false });
+const ROW = 30;
 const OPACITY = [1, 0.45, 0.25, 0.12];
 
-/**
- * "Fly from" roller: the Gulf cities roll through the highlighted slot every few seconds,
- * and the matching route on the globe brightens. Pauses while hovered or off-screen.
- */
 export function GlobeRoller({
   routes,
   boxes,
@@ -22,120 +21,134 @@ export function GlobeRoller({
   boxes: Record<string, [number, number, number, number]>;
   orbit: Path;
 }) {
-  const [active, setActive] = useState(3); // Riyadh, as in the design
+  const [active, setActive] = useState(3);
+  const [loadScene, setLoadScene] = useState(false);
+  const [sceneReady, setSceneReady] = useState(false);
   const paused = useRef(false);
-  const visible = useRef(false);
-  const root = useRef<HTMLDivElement>(null);
+  const pickerVisible = useRef(false);
+  const picker = useRef<HTMLDivElement>(null);
+  const frame = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const io = new IntersectionObserver(([e]) => (visible.current = e.isIntersecting));
-    if (root.current) io.observe(root.current);
-    const id = reduce
-      ? 0
-      : window.setInterval(() => {
-          if (!paused.current && visible.current) setActive((a) => (a + 1) % CITIES.length);
-        }, 2200);
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const pickerObserver = new IntersectionObserver(([entry]) => {
+      pickerVisible.current = entry.isIntersecting;
+    });
+    const sceneObserver = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !motion.matches) setLoadScene(true);
+    }, { rootMargin: "320px" });
+    const updateMotion = () => {
+      if (motion.matches) {
+        setLoadScene(false);
+        setSceneReady(false);
+      }
+      if (frame.current) {
+        sceneObserver.unobserve(frame.current);
+        sceneObserver.observe(frame.current);
+      }
+    };
+
+    if (picker.current) pickerObserver.observe(picker.current);
+    if (frame.current) sceneObserver.observe(frame.current);
+    motion.addEventListener("change", updateMotion);
+    const timer = window.setInterval(() => {
+      if (!motion.matches && !paused.current && pickerVisible.current && !document.hidden) {
+        setActive((index) => (index + 1) % CITIES.length);
+      }
+    }, 2200);
     return () => {
-      io.disconnect();
-      clearInterval(id);
+      pickerObserver.disconnect();
+      sceneObserver.disconnect();
+      motion.removeEventListener("change", updateMotion);
+      window.clearInterval(timer);
     };
   }, []);
 
-  const n = CITIES.length;
   const city = CITIES[active];
 
   return (
-    <div
-      ref={root}
-      style={{ display: "contents" }}
-      onMouseEnter={() => (paused.current = true)}
-      onMouseLeave={() => (paused.current = false)}
-    >
-      {/* Fly from → roller */}
-      <p className="abs h24 desk" style={at(547, 330)}>
-        Fly from
-      </p>
+    <>
+      <p className="abs h24 desk" style={at(547, 330)}>Fly from</p>
       <span className="abs desk" style={{ ...at(668, 342, 56, 1), background: "rgba(255,255,255,.4)" }} />
       <img className="abs desk" src="/assets/icons/plane-flyfrom.svg" alt="" style={at(732, 334, 16, 16)} />
-      <div className="abs roller" aria-live="polite">
-        <span className="sr-only">Fly from {city.name} to Kochi, Kerala</span>
-        <ul aria-hidden>
-          {CITIES.map((c, i) => {
-            // signed distance from the active slot, wrapped around the list
-            let d = i - active;
-            if (d > n / 2) d -= n;
-            if (d < -n / 2) d += n;
-            const dist = Math.abs(d);
+      <div
+        ref={picker}
+        className="abs roller"
+        role="group"
+        aria-label="Fly from"
+        onPointerEnter={() => { paused.current = true; }}
+        onPointerLeave={(event) => { paused.current = event.currentTarget.contains(document.activeElement); }}
+        onFocus={() => { paused.current = true; }}
+        onBlur={(event) => {
+          paused.current = event.currentTarget.contains(event.relatedTarget) || event.currentTarget.matches(":hover");
+        }}
+        onKeyDown={(event) => {
+          if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
+          event.preventDefault();
+          const step = event.key === "ArrowDown" ? 1 : -1;
+          const next = (active + step + CITIES.length) % CITIES.length;
+          setActive(next);
+          picker.current?.querySelectorAll("button")[next]?.focus();
+        }}
+      >
+        <ul>
+          {CITIES.map((option, index) => {
+            let distance = index - active;
+            if (distance > CITIES.length / 2) distance -= CITIES.length;
+            if (distance < -CITIES.length / 2) distance += CITIES.length;
             return (
               <li
-                key={c.name}
+                key={option.route}
                 style={{
-                  transform: `translateY(calc(var(--u) * ${90 + d * ROW}))`,
-                  opacity: dist > 3 ? 0 : OPACITY[dist],
+                  transform: `translateY(calc(var(--u) * ${90 + distance * ROW}))`,
+                  opacity: OPACITY[Math.abs(distance)],
                 }}
               >
-                <button onClick={() => setActive(i)} tabIndex={-1}>
-                  {c.name}
+                <button onClick={() => setActive(index)} tabIndex={index === active ? 0 : -1} aria-pressed={index === active}>
+                  {option.name}
                 </button>
               </li>
             );
           })}
         </ul>
       </div>
-      <p className="abs l10" style={{ ...at(776, 470), color: "rgba(255,255,255,.6)" }}>
-        to Kochi, Kerala
-      </p>
-
-      {/* Routes, orbit and markers drawn over the globe render */}
-      <svg className="globe__svg" viewBox="0 0 1440 2100" aria-hidden>
-        <path
-          d={orbit.d}
-          transform="translate(70 1180) scale(1 1)"
-          fill="none"
-          stroke="white"
-          strokeOpacity="0.25"
-          vectorEffect="non-scaling-stroke"
-          data-orbit
-        />
-        {CITIES.map((c, i) => {
-          const r = routes[c.route];
-          const [x, y, w, h] = boxes[c.route];
-          const [, , vw, vh] = r.viewBox.split(" ").map(Number);
-          const on = i === active;
-          return (
-            <g key={c.route} transform={`translate(${x} ${y}) scale(${w / vw} ${h / vh})`}>
-              <path
-                d={r.d}
-                fill="none"
-                stroke="white"
-                strokeWidth={on ? 1.6 : 1}
-                strokeOpacity={on ? 0.95 : 0.35}
-                vectorEffect="non-scaling-stroke"
-                style={{ transition: "stroke-opacity .6s, stroke-width .6s" }}
-                data-route
-              />
-            </g>
-          );
-        })}
-        {CITIES.map((c, i) => (
-          <circle
-            key={c.name}
-            cx={c.dot[0]}
-            cy={c.dot[1]}
-            r={i === active ? 4 : 2.5}
-            fill="white"
-            style={{ transition: "r .5s" }}
-          />
-        ))}
+      <p className="abs l10" style={{ ...at(776, 470), color: "rgba(255,255,255,.6)" }}>to Kochi, Kerala</p>
+      <svg className="globe__orbit desk" viewBox="0 0 1440 2100" aria-hidden="true">
+        <path d={orbit.d} transform="translate(70 1180)" fill="none" stroke="white" strokeOpacity="0.25" vectorEffect="non-scaling-stroke" />
       </svg>
-      <span className="abs l10 white citylabel desk" style={{ ...at(city.dot[0] - 8, city.dot[1] - 6), transform: "translateX(-100%)", lineHeight: "normal" }}>
-        {city.name}
-      </span>
-      <span className="abs dot pulse desk" style={{ ...at(855, 1650, 10, 10), background: "#fff" }} />
-      <span className="abs l10 white desk" style={{ ...at(872, 1649), lineHeight: "normal" }}>
-        Kochi · COK
-      </span>
-    </div>
+      <div className="abs globe__frame" ref={frame}>
+        {!sceneReady && (
+          <div className="globe__fallback" role="img" aria-label={`Globe showing routes from Gulf cities to Kochi, with ${city.name} highlighted`}>
+            <Image src="/assets/globe/globe.png" alt="" fill sizes="(max-width: 1023px) 100vw, 60vw" className="contain" />
+            <svg viewBox="290 1240 860 860" aria-hidden="true">
+              {CITIES.map((option, index) => {
+                const route = routes[option.route];
+                const [x, y, width, height] = boxes[option.route];
+                const [, , viewWidth, viewHeight] = route.viewBox.split(" ").map(Number);
+                return (
+                  <path
+                    key={option.route}
+                    d={route.d}
+                    transform={`translate(${x} ${y}) scale(${width / viewWidth} ${height / viewHeight})`}
+                    fill="none"
+                    stroke="white"
+                    strokeWidth={index === active ? 1.6 : 1}
+                    strokeOpacity={index === active ? 0.95 : 0.35}
+                    vectorEffect="non-scaling-stroke"
+                  />
+                );
+              })}
+              {CITIES.map((option, index) => (
+                <circle key={option.route} cx={option.dot[0]} cy={option.dot[1]} r={index === active ? 4 : 2.5} fill="white" />
+              ))}
+              <circle cx="860" cy="1655" r="5" fill="white" />
+              <text x={city.dot[0] - 8} y={city.dot[1]} textAnchor="end" dominantBaseline="central">{city.name}</text>
+              <text x="872" y="1655" dominantBaseline="central">Kochi · COK</text>
+            </svg>
+          </div>
+        )}
+        {loadScene && <GlobeScene active={active} ready={sceneReady} onReadyChange={setSceneReady} />}
+      </div>
+    </>
   );
 }

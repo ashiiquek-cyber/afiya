@@ -10,6 +10,10 @@ gsap.registerPlugin(ScrollTrigger);
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const u = () => Math.min(window.innerWidth, 1920) / 1440; // px per design unit (matches --u)
+/* Flyward's scroll interactions run with 50% smoothing on top of Lenis (lerp 0.1), so motion trails
+   the scroll by ~90 ms (measured on flyward.com). A short numeric scrub reproduces that follow-through.
+   Route drawing stays locked to the scroll (scrub: true), as on Flyward. */
+const SCRUB = 0.1;
 
 /**
  * Motion for the journey pages, modelled on the scroll interactions of flyward.com:
@@ -156,7 +160,7 @@ export default function TripFX({ experiences }: { experiences: Experience[] }) {
             trigger: hero,
             start: "top top",
             end: () => `+=${h * 0.9}`,
-            scrub: true,
+            scrub: SCRUB,
             onUpdate: (self) => setTheme(self.progress > 0.35 ? "dark" : "light"),
           },
         });
@@ -173,7 +177,7 @@ export default function TripFX({ experiences }: { experiences: Experience[] }) {
         gsap.to(copy, {
           y: () => -h,
           ease: "none",
-          scrollTrigger: { trigger: hero, start: "top top", end: () => `+=${h}`, scrub: true, invalidateOnRefresh: true },
+          scrollTrigger: { trigger: hero, start: "top top", end: () => `+=${h}`, scrub: SCRUB, invalidateOnRefresh: true },
         });
         cleanups.push(() => geo.forEach((g) => ["-webkit-mask-size", "mask-size", "-webkit-mask-position", "mask-position", "-webkit-mask-image", "mask-image"].forEach((k) => g.el.style.removeProperty(k))));
       }
@@ -188,7 +192,7 @@ export default function TripFX({ experiences }: { experiences: Experience[] }) {
         gsap.fromTo(sec, { y: () => 80 * u() }, {
           y: 0,
           ease: "none",
-          scrollTrigger: { trigger: sec, start: "top bottom", end: "top 35%", scrub: true, invalidateOnRefresh: true },
+          scrollTrigger: { trigger: sec, start: "top bottom", end: "top 35%", scrub: SCRUB, invalidateOnRefresh: true },
         });
       }
 
@@ -199,7 +203,7 @@ export default function TripFX({ experiences }: { experiences: Experience[] }) {
         gsap.fromTo(ph, { y: () => -48 * u() }, {
           y: () => 48 * u(),
           ease: "none",
-          scrollTrigger: { trigger: sec, start: "top bottom", end: "bottom top", scrub: true, invalidateOnRefresh: true },
+          scrollTrigger: { trigger: sec, start: "top bottom", end: "bottom top", scrub: SCRUB, invalidateOnRefresh: true },
         });
       });
     }, root);

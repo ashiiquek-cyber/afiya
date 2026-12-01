@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
+import { CustomEase } from "gsap/CustomEase";
 
 /*
  * Motion for the whole page, following the Figma notes:
@@ -12,7 +13,7 @@ import Lenis from "lenis";
  *  - Reveal ease cubic-bezier(.16,1,.3,1), transitions (.65,0,.35,1)
  *  - Pins and parallax only from 1024px; reduced motion = no motion at all
  * Scroll choreography mirrors the "▶ Scroll preview — Homepage v13.1" prototype
- * and the Jesko Jets reference (cabin window → clouds → aircraft → globe).
+ * and the Jesko Jets reference for the flight section.
  */
 
 const EASE = "expo.out"; // ≈ cubic-bezier(.16,1,.3,1)
@@ -22,143 +23,126 @@ const unit = () => Math.min(window.innerWidth, 1920) / 1440;
 
 export default function ScrollFX() {
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    gsap.registerPlugin(ScrollTrigger, CustomEase);
     const nav = document.querySelector<HTMLElement>(".nav");
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      const lenis = window.matchMedia("(pointer: coarse)").matches
+        ? null
+        : new Lenis({ lerp: 0.1, anchors: { offset: 0 } });
+      const raf = (time: number) => lenis?.raf(time * 1000);
+      if (lenis) {
+        lenis.on("scroll", ScrollTrigger.update);
+        gsap.ticker.add(raf);
+        gsap.ticker.lagSmoothing(0);
+      }
 
-    if (reduce) {
-      gsap.set("[data-reveal]", { opacity: 1 });
-      navThemes(nav);
-      if (nav) nav.dataset.mark = "on";
-      return;
-    }
-
-    /* ---------- smooth scroll ---------- */
-    const touch = window.matchMedia("(pointer: coarse)").matches;
-    let lenis: Lenis | null = null;
-    const raf = (t: number) => lenis?.raf(t * 1000);
-    if (!touch) {
-      lenis = new Lenis({ lerp: 0.1, anchors: { offset: 0 } });
-      lenis.on("scroll", ScrollTrigger.update);
-      gsap.ticker.add(raf);
-      gsap.ticker.lagSmoothing(0);
-    }
-
-    const ctx = gsap.context(() => {
-      // Pins first: triggers further down the page must be measured with the pin spacing in place.
-      const mm = gsap.matchMedia();
-      mm.add("(min-width: 1024px)", () => {
-        heroFlight(nav);
-        aircraft();
+      const sizes = gsap.matchMedia();
+      sizes.add("(min-height: 440px)", heroTransition);
+      sizes.add("(min-width: 1024px)", () => {
+        const resetFlight = flightScene(nav);
         splitHeadlines();
         parallax();
-      });
-      mm.add("(max-width: 1023px)", () => {
-        if (nav) nav.dataset.mark = "on";
+        return resetFlight;
       });
 
-      introOnLoad();
       reveals();
       departuresBoard();
       keralaMap();
-      globeRoutes();
       navThemes(nav);
       magnetic();
       ScrollTrigger.sort();
+      return () => {
+        sizes.revert();
+        gsap.ticker.remove(raf);
+        lenis?.destroy();
+      };
     });
+    media.add("(prefers-reduced-motion: reduce)", () => navThemes(nav));
 
-    const onLoad = () => ScrollTrigger.refresh();
-    window.addEventListener("load", onLoad);
-    document.fonts?.ready.then(onLoad);
-
+    let mounted = true;
+    const refresh = () => { if (mounted) ScrollTrigger.refresh(); };
+    window.addEventListener("load", refresh);
+    document.fonts.ready.then(refresh);
     return () => {
-      window.removeEventListener("load", onLoad);
-      ctx.revert();
-      gsap.ticker.remove(raf);
-      lenis?.destroy();
+      mounted = false;
+      window.removeEventListener("load", refresh);
+      media.revert();
     };
   }, []);
 
   return null;
 }
 
-/* ------------------------------------------------------------------ */
-/* 01 · Page load — window settles 1.08 → 1, headline rises line by line */
-function introOnLoad() {
-  const tl = gsap.timeline({ defaults: { ease: EASE } });
-  tl.fromTo("[data-hero-window] img", { scale: 1.08 }, { scale: 1, duration: 2.4 }, 0)
-    .from(".nav", { y: -12, opacity: 0, duration: 0.9 }, 0.3)
-    .from("[data-hero] [data-line]", { yPercent: 110, duration: 0.9, stagger: 0.12 }, 0.5)
-    .from("[data-hero-mark]", { opacity: 0, duration: 1.2 }, 0.6)
-    .from("[data-hero-copy]", { y: 16, opacity: 0, duration: 0.8, stagger: 0.1 }, 1.1)
-    .from(".pill-wrap", { y: 20, opacity: 0, duration: 0.8 }, 1.3);
+/* Once the whole hero has been read, dissolve the photograph into the sky that carries About.
+   A tall mobile hero scrolls normally until its bottom reaches view. */
+function heroTransition() {
+  const opening = document.querySelector<HTMLElement>(".care-opening");
+  const hero = opening?.querySelector<HTMLElement>(".care-hero");
+  const photo = hero?.querySelector<HTMLElement>(".care-hero__photo");
+  const sky = hero?.querySelector<HTMLElement>(".care-hero__window");
+  const actions = hero?.querySelector<HTMLElement>(".care-hero__actions");
+  if (!opening || !hero || !photo || !sky || !actions) return;
+  opening.classList.add("care-opening--motion");
+  const image = photo.querySelector("img");
+
+  const timeline = gsap.timeline({
+    scrollTrigger: {
+      trigger: hero, start: "bottom bottom", end: () => "+=" + Math.round(sky.offsetHeight * .95),
+      pin: true, scrub: true, invalidateOnRefresh: true, anticipatePin: 1,
+      onUpdate: ({ progress }) => { actions.inert = progress > .45; },
+    },
+  });
+  // The room drifts back as the window light takes over: copy lifts away, then the sky dissolves in.
+  timeline.to(".care-hero__copy, .care-hero__support", { y: -24, autoAlpha: 0, duration: .4, ease: "sine.in" }, 0)
+    .fromTo(image, { scale: 1 }, { scale: 1.08, duration: 1, ease: "none" }, 0)
+    .fromTo(sky, { opacity: 0 }, { opacity: 1, duration: .7, ease: "sine.inOut" }, .25)
+    // Both skies now occupy the same pixels. Let About scroll across the stationary backdrop.
+    .set(hero, { visibility: "hidden" }, 1);
+
+  return () => {
+    opening.classList.remove("care-opening--motion");
+    actions.inert = false;
+  };
 }
 
-/* 01 → 02 · Scroll flies the camera through the cabin window into the clouds (pinned) */
-function heroFlight(nav: HTMLElement | null) {
-  const u = unit();
-  const tl = gsap.timeline({
-    defaults: { ease: "none" },
-    scrollTrigger: {
-      trigger: ".intro",
-      start: "top top",
-      end: () => `+=${window.innerHeight * 1.6}`,
-      pin: true,
-      scrub: 1,
-      anticipatePin: 1,
-      onLeave: () => nav && (nav.dataset.mark = "on"),
-      onEnterBack: () => nav && (nav.dataset.mark = "off"),
-    },
-  });
-  tl.to("[data-hero-fade]", { opacity: 0, y: -24 * u, duration: 0.25, ease: "power1.out" }, 0)
-    .to("[data-hero-window]", { scale: 3.2, duration: 0.7, ease: "power2.in" }, 0.08)
-    .to("[data-hero-mark]", { scale: 1.45, y: -54 * u, duration: 0.7, ease: "power2.in" }, 0.08)
-    .to("[data-hero]", { autoAlpha: 0, duration: 0.12 }, 0.68)
-    .fromTo("[data-clouds-sea]", { scale: 1.12 }, { scale: 1, duration: 1 }, 0)
-    .to("[data-clouds-frame]", { scale: 1.9, opacity: 0, duration: 0.3, ease: "power2.in" }, 0.78)
-    .to("[data-clouds-mark]", { opacity: 0, y: -20 * u, duration: 0.14 }, 0.86);
-}
+/* 04 → 05 · The screen and jet stick independently. The jet's initial ascent is
+   native scroll. Only its scale, the sliding panels and their masks are scrubbed. */
+function flightScene(nav: HTMLElement | null) {
+  const scene = document.querySelector<HTMLElement>(".flight");
+  if (!scene) return;
+  const track = scene.querySelector<HTMLElement>(".flight__track")!;
+  scene.classList.add("flight--animated");
 
-/* 04 → 05 · The aircraft rises out of "Fly to Kerala", settles, then turns to blueprint (pinned) */
-function aircraft() {
-  const u = unit();
-  gsap.fromTo(
-    "[data-aircraft]",
-    { y: -300 * u, scale: 1100 / 980 },
-    {
-      y: 0,
-      scale: 1,
-      ease: "none",
-      scrollTrigger: { trigger: "[data-journey]", start: "top bottom", end: "top top", scrub: 1 },
-    },
-  );
-  gsap.to("[data-flyto] [data-split-left]", {
-    x: -70 * u,
-    ease: "none",
-    scrollTrigger: { trigger: "[data-flyto]", start: "top top", end: "bottom top", scrub: 1 },
-  });
-  gsap.to("[data-flyto] [data-split-right]", {
-    x: 70 * u,
-    ease: "none",
-    scrollTrigger: { trigger: "[data-flyto]", start: "top top", end: "bottom top", scrub: 1 },
+  const trigger = (start: string, end: string, scrub: boolean | number) => ({
+    trigger: track, start, end, scrub,
   });
 
-  const tl = gsap.timeline({
-    defaults: { ease: "none" },
-    scrollTrigger: {
-      trigger: "[data-journey]",
-      start: "top top",
-      end: () => `+=${window.innerHeight * 1.1}`,
-      pin: true,
-      scrub: 1,
-      anticipatePin: 1,
-    },
+  gsap.fromTo(".flight__backdrop", { opacity: 0 }, {
+    opacity: 1, ease: "none", scrollTrigger: trigger("top top", "center center", true),
   });
-  tl.from("[data-journey-copy]", { opacity: 0, y: 40 * u, duration: 0.25, stagger: 0.08, ease: "power2.out" }, 0)
-    .from("[data-stage]", { opacity: 0, y: 24 * u, duration: 0.2, stagger: 0.06, ease: "power2.out" }, 0.15)
-    .to("[data-aircraft-photo]", { opacity: 0, duration: 0.25 }, 0.55)
-    .to("[data-aircraft-blueprint]", { opacity: 1, duration: 0.25 }, 0.55)
-    .to("[data-aircraft]", { scale: 0.96, duration: 1 }, 0);
+  gsap.fromTo(".flyto, .journey", { yPercent: 0 }, {
+    yPercent: 100, ease: "none", scrollTrigger: trigger("50% center", "85% bottom", 1.2),
+  });
+  gsap.fromTo(".flight__aircraft", { scale: 1, yPercent: 0 }, {
+    scale: 0.4, yPercent: -15, ease: CustomEase.create("flight-settle", "0.5,0,0.75,0"),
+    scrollTrigger: trigger("25% center", "85% bottom", 1.2),
+  });
+  const reveal = gsap.timeline({
+    defaults: { ease: "none" }, scrollTrigger: trigger("85% bottom", "bottom bottom", true),
+  });
+  reveal.fromTo(".flight__jet", { maskSize: "100% 150%" }, { maskSize: "100% 0%" }, 0)
+    .fromTo(".journey__cabin", { maskSize: "100% 0%", maskPosition: "50% 200%" },
+      { maskSize: "100% 150%", maskPosition: "50% 50%" }, 0);
+
+  ScrollTrigger.create({
+    trigger: scene, start: "top top", end: "bottom top",
+    onToggle: ({ isActive }) => nav?.toggleAttribute("data-flight", isActive),
+  });
+  return () => {
+    scene.classList.remove("flight--animated");
+    nav?.removeAttribute("data-flight");
+  };
 }
 
 /* "Recover | in Kerala" (and similar split headlines) part as they enter */
@@ -196,12 +180,6 @@ function parallax() {
       { yPercent: 6, ease: "none", scrollTrigger: { trigger: img, start: "top bottom", end: "bottom top", scrub: true } },
     );
   });
-  // Globe drifts up and turns slightly as the footer comes in
-  gsap.fromTo(
-    "[data-globe]",
-    { y: 160 * unit(), rotate: -10 },
-    { y: 0, rotate: 0, ease: "none", scrollTrigger: { trigger: "[data-globe]", start: "top bottom", end: "center center", scrub: 1 } },
-  );
   // Image inside each clip reveal settles 1.15 → 1 while scrolling
   gsap.utils.toArray<HTMLElement>(".arranged__photo [data-inner]").forEach((img) => {
     gsap.fromTo(img, { yPercent: -4 }, { yPercent: 4, ease: "none", scrollTrigger: { trigger: img, start: "top bottom", end: "bottom top", scrub: true } });
@@ -334,21 +312,6 @@ function keralaMap() {
 }
 
 /* 07 · Routes from Gulf cities draw toward Kochi, orbit line sweeps */
-function globeRoutes() {
-  const paths = gsap.utils.toArray<SVGPathElement>("[data-route], [data-orbit]");
-  if (!paths.length) return;
-  paths.forEach((p) => {
-    const len = p.getTotalLength() * 1.05;
-    gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
-  });
-  const tl = gsap.timeline({ scrollTrigger: { trigger: "[data-globe]", start: "top 70%", once: true } });
-  tl.to("[data-orbit]", { strokeDashoffset: 0, duration: 2, ease: "power2.inOut" }, 0).to(
-    "[data-route]",
-    { strokeDashoffset: 0, duration: 1.4, stagger: 0.12, ease: "power2.inOut" },
-    0.4,
-  );
-}
-
 /* Nav switches between white and ink type to suit the section beneath it */
 function navThemes(nav: HTMLElement | null) {
   if (!nav) return;

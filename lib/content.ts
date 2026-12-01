@@ -158,18 +158,20 @@ export const FAQ = [
   },
 ];
 
-// Globe: Gulf cities in the "Fly from" roller, with their dot on the globe render (1440 canvas)
+// Airport coordinates and marker positions for the static globe fallback.
 export const CITIES = [
-  { name: "Kuwait", route: "kuwait", dot: [682, 1512] },
-  { name: "Manama", route: "manama", dot: [692, 1545] },
-  { name: "Doha", route: "doha", dot: [697, 1551] },
-  { name: "Riyadh", route: "riyadh", dot: [662, 1565] },
-  { name: "Dubai", route: "dubai", dot: [717, 1547] },
-  { name: "Muscat", route: "muscat", dot: [752, 1577] },
-  { name: "Jeddah", route: "jeddah", dot: [617, 1585] },
+  { name: "Kuwait", route: "kuwait", latitude: 29.2266, longitude: 47.9689, dot: [682, 1512] },
+  { name: "Manama", route: "manama", latitude: 26.2708, longitude: 50.6336, dot: [692, 1545] },
+  { name: "Doha", route: "doha", latitude: 25.2731, longitude: 51.6081, dot: [697, 1551] },
+  { name: "Riyadh", route: "riyadh", latitude: 24.9576, longitude: 46.6988, dot: [662, 1565] },
+  { name: "Dubai", route: "dubai", latitude: 25.2532, longitude: 55.3657, dot: [717, 1547] },
+  { name: "Muscat", route: "muscat", latitude: 23.5933, longitude: 58.2844, dot: [752, 1577] },
+  { name: "Jeddah", route: "jeddah", latitude: 21.6796, longitude: 39.1565, dot: [617, 1585] },
 ] as const;
 
-// Route boxes from the Figma globe frame: [left, top, width, height]
+export const KOCHI_AIRPORT = { latitude: 10.1520, longitude: 76.4019 };
+
+// Route boxes for the static globe fallback: [left, top, width, height]
 export const ROUTE_BOXES: Record<string, [number, number, number, number]> = {
   riyadh: [662, 1565, 198, 103.867],
   kuwait: [682, 1512, 178, 149.195],

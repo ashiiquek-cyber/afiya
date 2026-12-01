@@ -5,3 +5,6 @@ next-env.d.ts
 out
 .wrangler
 .DS_Store
+
+# Local design references (not deployed or committed)
+/references/

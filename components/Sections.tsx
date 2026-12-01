@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Baskervville } from "next/font/google";
 import { at } from "@/lib/pos";
 import { svgPath } from "@/lib/svg";
 import {
@@ -7,6 +8,10 @@ import {
 } from "@/lib/content";
 import { Accordion, KochiClock } from "./Interactive";
 import { GlobeRoller } from "./Globe";
+
+const heroSerif = Baskervville({
+  weight: "400", style: ["normal", "italic"], subsets: ["latin"], display: "swap", variable: "--hero-serif",
+});
 
 /** Masked lines that rise into place (headline reveal). */
 function Lines({ lines, className }: { lines: string[]; className: string }) {
@@ -55,74 +60,46 @@ export function FloatingPill() {
   );
 }
 
-/* -------------------------------------------- 01 Hero + 02 Through the window */
+/* ------------------------------------------------------------- 01 Hero */
 export function Intro() {
   return (
-    <div className="intro" id="top" data-nav="light">
-      {/* 02 — revealed as the camera flies through the window */}
-      <section className="stage clouds" aria-hidden>
-        <div className="abs clouds__sea" data-clouds-sea>
-          <Image src="/assets/scenes/sea-of-clouds.png" alt="" fill sizes="110vw" className="cover" priority />
+    <section id="top" className={`care-hero ${heroSerif.variable}`} data-nav="ink" aria-labelledby="care-title">
+      <div className="care-hero__photo">
+        <picture>
+          <source media="(max-width: 850px)" srcSet="/assets/hero/welcome-room-1024.webp" />
+          <img src="/assets/hero/welcome-room.webp" width={1536} height={864} fetchPriority="high" decoding="async"
+            alt="In a quiet, sunlit recovery suite in Kerala, a care coordinator kneels to offer tea to a father and his daughter." />
+        </picture>
+      </div>
+      <div className="care-hero__main">
+        <div className="care-hero__copy">
+          <p className="care-hero__welcome">
+            <span lang="ar" dir="rtl">أهلاً وسهلاً</span>
+            <span aria-hidden="true" className="care-hero__rule" />
+            Welcome to Kochi
+          </p>
+          <h1 id="care-title">Specialist care <em>in Kerala.</em></h1>
+          <p className="care-hero__summary">
+            Before you travel, our team in Kochi helps you get a specialist’s opinion
+            and compare treatment options at accredited hospitals. When you arrive,
+            we look after everything else.
+          </p>
+          <div className="care-hero__actions">
+            <a className="care-hero__contact" href={`mailto:${EMAIL}?subject=Medical%20travel%20enquiry`}>
+              Email a care coordinator <span aria-hidden="true">↗</span>
+            </a>
+            <a className="care-hero__treatments" href="/treatments">Explore treatments</a>
+          </div>
+          <p className="care-hero__languages">Speak with us in Arabic or English.</p>
         </div>
-        <div className="abs clouds__sky">
-          <Image src="/assets/scenes/sky-plate.png" alt="" fill sizes="100vw" className="cover" />
-        </div>
-        <div className="abs clouds__frame" data-clouds-frame>
-          <Image src="/assets/scenes/window-frame.png" alt="" fill sizes="320vw" className="cover" priority />
-        </div>
-        <p className="abs clouds__mark d44" data-clouds-mark>
-          Afiya
-        </p>
-      </section>
-
-      {/* 01 — cabin window */}
-      <section className="stage hero" data-hero>
-        <div className="abs hero__window" data-hero-window>
-          <Image
-            src="/assets/hero/cabin-window.png"
-            alt="View of the sky through an aircraft cabin window"
-            fill
-            sizes="100vw"
-            className="cover"
-            priority
-          />
-        </div>
-        <div className="abs hero__shade" />
-        <p className="abs hero__mark d30" data-hero-mark aria-hidden>
-          Afiya
-        </p>
-        <h1 style={{ display: "contents" }}>
-          <span className="abs hero__h1a white" style={at(96, 156)} data-hero-fade>
-            <Lines lines={["Treatment", "in Kerala"]} className="d72" />
-          </span>
-          <span className="sr-only">. </span>
-          <span className="abs hero__h1b white right" style={at(1344, 540)} data-hero-fade>
-            <Lines lines={["Every detail", "arranged"]} className="d72" />
-          </span>
-        </h1>
-        <p className="abs hero__sub h24 white" style={at(96, 640)} data-hero-fade data-hero-copy>
-          Your journey
-          <br />
-          to care in
-          <br />
-          Kerala
-        </p>
-        <p className="abs hero__intro b12" style={{ ...at(96, 740, 300), color: "rgba(255,255,255,.85)" }} data-hero-fade data-hero-copy>
-          Afiya Medi-Travels arranges treatment at accredited hospitals in Kerala for patients from the Gulf and Europe,
-          along with the visa, flights, stay and recovery around it.
-        </p>
-        <div className="hero__scroll" data-hero-fade data-hero-copy>
-          <span className="abs" style={{ ...at(996, 740, 348, 1), background: "rgba(255,255,255,.35)" }} />
-          <img className="abs" src="/assets/icons/plane.svg" alt="" style={at(996, 752, 14, 14)} />
-          <span className="abs l10 white" style={at(1020, 754)}>
-            Scroll down
-          </span>
-          <span className="abs l10 white right" style={at(1344, 754)}>
-            To start the journey
-          </span>
-        </div>
-      </section>
-    </div>
+      </div>
+      <dl className="care-hero__support" aria-label="How Afiya supports your medical journey">
+        <div><dt>Before you travel</dt><dd>Reports reviewed by a specialist</dd></div>
+        <div><dt>During your stay</dt><dd>Appointments, transport and accommodation</dd></div>
+        <div><dt>When you return</dt><dd>Follow-up with your care team from home</dd></div>
+      </dl>
+      <div className="care-hero__window" aria-hidden="true" />
+    </section>
   );
 }
 
@@ -130,10 +107,6 @@ export function Intro() {
 export function About() {
   return (
     <section className="stage about" id="about" data-nav="light" aria-labelledby="about-h">
-      <div className="abs about__sky" data-parallax="0.15">
-        <Image src="/assets/scenes/sky-plate.png" alt="" fill sizes="100vw" className="cover" />
-      </div>
-      <div className="abs about__blend" />
       <h2 id="about-h" className="sr-only">
         A medical travel company based in Kochi, Kerala
       </h2>
@@ -168,108 +141,65 @@ export function About() {
 /* ------------------------------------------------ 04 Fly to + 05 Journey */
 export function Flight() {
   return (
-    <div id="journey">
-      <section className="stage flyto" data-nav="ink" data-flyto aria-label="Fly to Kerala">
-        <p className="abs d128" style={at(96, 330)} data-split-left>
-          Fly to
-        </p>
-        <p className="abs d128" style={at(861, 330)} data-split-right>
-          Kerala
-        </p>
-        <p className="abs h24" style={at(96, 500)} data-reveal="up">
-          Flights
-          <br />
-          planned around
-          <br />
-          your treatment
-        </p>
-        <div className="abs" style={at(996, 560, 348)} data-reveal="up">
-          <p className="l10" style={{ display: "flex", justifyContent: "space-between" }}>
-            <span>Cochin International</span>
-            <span>COK</span>
-          </p>
-          <p className="b12" style={{ marginTop: "calc(var(--u) * 28)", width: "calc(var(--u) * 300)" }}>
-            Afiya coordinates every step of your care, from preliminary reports to recovery at home. Through our network
-            of accredited Hospitals and highly experienced senior Doctors we ensure clear, informed treatment decisions in
-            Arabic or English.
-          </p>
-        </div>
-      </section>
-
-      <section className="stage journey" data-nav="ink" data-journey aria-labelledby="journey-h">
-        <div className="abs aircraft" data-aircraft>
-          <Image
-            src="/assets/scenes/aircraft.png"
-            alt="An aircraft seen from above"
-            fill
-            sizes="(max-width: 1023px) 100vw, 70vw"
-            className="contain"
-            data-aircraft-photo
-          />
-          <Image
-            src="/assets/scenes/aircraft-blueprint.png"
-            alt=""
-            fill
-            sizes="(max-width: 1023px) 100vw, 70vw"
-            className="contain blueprint"
-            data-aircraft-blueprint
-          />
-        </div>
-        <h2 id="journey-h" className="abs" style={at(96, 110)} data-journey-copy>
-          <span className="h24" style={{ display: "block" }}>
-            From your city
-          </span>
-          <span className="d72" style={{ display: "block", marginTop: "calc(var(--u) * 8)" }}>
-            to Kochi
-          </span>
-          <span className="sr-only">, and home again</span>
-        </h2>
-        <div className="abs" style={at(996, 110, 300)} data-journey-copy>
-          <p className="h24" aria-hidden>
-            and home
-            <br />
-            again
-          </p>
-          <p className="l10" style={{ marginTop: "calc(var(--u) * 42)" }}>
-            What Afiya arranges
-            <br />
-            at each stage
-          </p>
-          <p className="b12" style={{ marginTop: "calc(var(--u) * 24)" }}>
-            From the first report to follow-up at home. Afiya is not a hospital: we work with accredited hospitals in
-            Kerala so you can choose your treatment with clear information, in Arabic or English.
-          </p>
-        </div>
-        <div className="facts">
-          {STAGES.map((s) => (
-            <div key={s.k} className="abs" style={at(s.x, s.y, 160)} data-stage>
-              <h3 className="l10 mute">{s.k}</h3>
-              <p className="l10 wrap" style={{ marginTop: "calc(var(--u) * 4)" }}>
-                {s.v}
+    <div className="flight">
+      <div className="flight__sky" aria-hidden="true" />
+      <div id="journey" className="flight__track" data-nav="ink">
+        <div className="flight__screen">
+          <div className="flight__backdrop" aria-hidden="true" />
+          <section className="flyto" aria-labelledby="flyto-h">
+            <h2 id="flyto-h" className="flyto__title">
+              <span>Fly to</span>{" "}<span>Kerala</span>
+            </h2>
+            <p className="flyto__subtitle h24">Flights<br />planned around<br />your treatment</p>
+            <div className="flyto__description">
+              <p className="flyto__airport l10"><span>Cochin International</span><span>COK</span></p>
+              <p className="b12">
+                Afiya coordinates every step of your care, from preliminary reports to recovery at home. Through our network
+                of accredited Hospitals and highly experienced senior Doctors we ensure clear, informed treatment decisions in
+                Arabic or English.
               </p>
             </div>
-          ))}
-          <div className="abs" style={at(96, 790, 360)} data-stage>
-            <p className="l10 mute">Arranged for you</p>
-            <dl
-              className="l10"
-              style={{
-                display: "grid",
-                gridTemplateColumns: "calc(var(--u) * 180) 1fr",
-                rowGap: "calc(var(--u) * 4)",
-                marginTop: "calc(var(--u) * 10)",
-              }}
-            >
-              <dt>Languages</dt>
-              <dd style={{ margin: 0 }}>Arabic · English</dd>
-              <dt>Specialties</dt>
-              <dd style={{ margin: 0 }}>25+</dd>
-              <dt>Companion</dt>
-              <dd style={{ margin: 0 }}>Visa, travel and stay</dd>
-            </dl>
-          </div>
+          </section>
+
+          <section className="journey" aria-labelledby="journey-h">
+            <h2 id="journey-h" className="journey__title">
+              <span className="h24">From your city</span>
+              <span className="d72">to Kochi</span>
+              <span className="sr-only">, and home again</span>
+            </h2>
+            <div className="journey__description">
+              <p className="h24" aria-hidden="true">and home<br />again</p>
+              <p className="l10">What Afiya arranges<br />at each stage</p>
+              <p className="b12">
+                From the first report to follow-up at home. Afiya is not a hospital: we work with accredited hospitals in
+                Kerala so you can choose your treatment with clear information, in Arabic or English.
+              </p>
+            </div>
+            <div className="journey__facts">
+              <dl className="journey__stages l10">
+                {STAGES.map((stage) => (
+                  <div key={stage.k}><dt className="mute">{stage.k}</dt><dd>{stage.v}</dd></div>
+                ))}
+              </dl>
+              <div className="journey__services l10">
+                <p className="mute">Arranged for you</p>
+                <dl>
+                  <dt>Languages</dt><dd>Arabic · English</dd>
+                  <dt>Specialties</dt><dd>25+</dd>
+                  <dt>Companion</dt><dd>Visa, travel and stay</dd>
+                </dl>
+              </div>
+            </div>
+            <Image className="journey__cabin" src="/assets/scenes/flight-cabin.avif"
+              alt="Overhead cabin plan showing the jet’s seating and private stateroom."
+              width={1056} height={1416} sizes="32vw" />
+          </section>
         </div>
-      </section>
+        <div className="flight__aircraft" aria-hidden="true">
+          <Image className="flight__jet" src="/assets/scenes/flight-jet.webp" alt=""
+            width={2160} height={2400} sizes="100vw" loading="eager" />
+        </div>
+      </div>
     </div>
   );
 }
@@ -746,11 +676,8 @@ export function GlobeFooter() {
   return (
     <footer className="stage globe" id="contact" data-nav="light" aria-labelledby="contact-h">
       <p className="abs d330 globe__word" data-parallax="-0.25" aria-hidden>
-        Kerala
+        Afiya
       </p>
-      <div className="abs globe__img" data-globe>
-        <Image src="/assets/globe/globe.png" alt="Globe showing routes from Gulf cities to Kochi, Kerala" fill sizes="(max-width: 1023px) 100vw, 60vw" className="contain" />
-      </div>
       <GlobeRoller routes={routes} boxes={ROUTE_BOXES} orbit={orbit} />
 
       <div className="abs card" data-reveal="up" style={{ zIndex: 3 }}>
