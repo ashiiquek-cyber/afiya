@@ -5,7 +5,7 @@
 .cj {
   --ink: #16202a;
   --ink-2: #48535c;
-  --mute: #7d878e;
+  --mute: #5e676e; // 5.8:1 on white, 4.7:1 on sand (AA)
   --paper: #ffffff;
   --sand: #ebe8e1;
   --forest: #183e34;
@@ -75,6 +75,11 @@
   .cj-hero__stage::before {
     content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
     background: linear-gradient(180deg, rgba(14, 24, 30, .42), rgba(14, 24, 30, 0) 28%, rgba(14, 24, 30, 0) 52%, rgba(14, 24, 30, .22));
+  }
+  .cj-hero__route, .cj-hero__meta { text-shadow: 0 1px 14px rgba(8, 18, 24, .55), 0 0 2px rgba(8, 18, 24, .35); }
+  .cj-hero__stage::after {
+    content: ""; position: absolute; z-index: 1; left: 0; top: 30%; width: 46%; height: 34%; pointer-events: none;
+    background: radial-gradient(80% 70% at 18% 50%, rgba(10, 22, 28, .38), rgba(10, 22, 28, 0) 75%);
   }
   .cj-hero__route {
     position: absolute; z-index: 2; left: var(--gut); top: 44%; max-width: 16em;
@@ -155,7 +160,8 @@
   .cj-stays__stage::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(12, 22, 26, .22); pointer-events: none; }
   .cj-stays__title { position: absolute; z-index: 2; left: 0; right: 0; top: 44%; text-align: center; font-size: clamp(44px, 6vw, 112px); }
   .cj-stays__intro {
-    position: absolute; z-index: 2; right: calc(var(--gut) + 52px); top: 20%; width: min(300px, 24vw); font-size: 14px; line-height: 1.6;
+    position: absolute; z-index: 2; right: calc(var(--gut) + 52px); top: 20%; width: min(320px, 25vw); font-size: 14px; line-height: 1.6;
+    padding: 18px 20px; background: rgba(10, 22, 18, .34); backdrop-filter: blur(14px) saturate(115%);
   }
   .cj-stays__stripes { position: absolute; inset: 0; z-index: 3; display: flex; pointer-events: none; }
   .cj-stays__stripes i {
@@ -190,7 +196,7 @@
     }
     &::after {
       content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: var(--photo);
-      background: linear-gradient(180deg, rgba(8, 16, 12, .5), rgba(8, 16, 12, .08) 45%, rgba(8, 16, 12, .35));
+      background: linear-gradient(180deg, rgba(8, 16, 12, .66), rgba(8, 16, 12, .42) 34%, rgba(8, 16, 12, .06) 58%, rgba(8, 16, 12, .4));
     }
     > :not(img) { position: relative; z-index: 1; }
     h3 { font: 400 clamp(34px, 3.1vw, 60px)/1 var(--serif); text-transform: uppercase; letter-spacing: .02em; }
@@ -232,7 +238,9 @@
   .cj-map__region { fill: rgba(255, 255, 255, .28); font: 500 13px var(--sans); letter-spacing: .3em; text-transform: uppercase; }
   .cj-map__ghost { fill: none; stroke: rgba(255, 255, 255, .14); stroke-width: 1.5; stroke-dasharray: 3 6; }
   .cj-map__route { fill: none; stroke: var(--teal); stroke-width: 2.6; stroke-linecap: round; filter: drop-shadow(0 2px 6px rgba(142, 214, 203, .45)); }
-  .cj-map__via { circle { fill: rgba(255, 255, 255, .45); } text { fill: rgba(255, 255, 255, .5); font: 400 15px var(--sans); } }
+  .cj-map text { paint-order: stroke; stroke: #1f2826; stroke-width: 5px; stroke-linejoin: round; }
+  .cj-map .cj-map__region { stroke: none; }
+  .cj-map__via { circle { fill: rgba(255, 255, 255, .45); } text { fill: rgba(255, 255, 255, .55); font: 400 15px var(--sans); } }
   .cj-map__stop {
     circle { fill: #fff; }
     .cj-map__halo { fill: rgba(142, 214, 203, .15); stroke: rgba(142, 214, 203, .5); }
@@ -277,7 +285,7 @@
   /* ---------- 10 Footer ---------- */
   .cj-foot {
     background: var(--sand); color: var(--ink); padding: 10vh var(--gut) 18px; overflow: hidden;
-    min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column;
+    min-height: 78vh; display: flex; flex-direction: column;
   }
   .cj-foot__cols { display: grid; grid-template-columns: 80px repeat(4, minmax(0, 1fr)); gap: 32px; font-size: 14px; }
   .cj-foot__cols > div { display: grid; align-content: start; gap: 8px; color: var(--ink-2); a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; } }
@@ -285,7 +293,13 @@
   .cj-foot__mark { width: 44px; height: 44px; fill: none; stroke: var(--ink); stroke-width: 1.8; }
   .cj-foot__credits {
     margin-top: 6vh; font-size: 12px; color: var(--ink-2);
-    summary { cursor: pointer; width: max-content; font-weight: 500; color: var(--ink); }
+    summary {
+      cursor: pointer; width: max-content; font-weight: 500; color: var(--ink); list-style: none;
+      display: inline-flex; align-items: center; gap: 8px;
+      &::-webkit-details-marker { display: none; }
+      svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.5; transition: transform .25s ease; }
+    }
+    &[open] summary svg { transform: rotate(180deg); }
     ul { margin-top: 12px; columns: 3 260px; column-gap: 32px; li { margin-bottom: 6px; break-inside: avoid; } }
     a { text-decoration: underline; text-underline-offset: 3px; }
   }
@@ -303,8 +317,21 @@
     .cj-tab { display: none; }
     .cj-hero { height: auto; }
     .cj-hero__stage { position: relative; }
-    .cj-hero__route { top: auto; bottom: 36%; }
-    .cj-hero__meta { top: auto; bottom: 31%; }
+    // On phones the route and meta sit just above the giant title, on a full-width darkening that rises
+    // from the bottom edge (a natural vignette, no shape against the cloud). Title ≈ 19vw tall.
+    .cj-hero__route { top: auto; bottom: calc(8% + 19vw + 46px); }
+    .cj-hero__meta { top: auto; bottom: calc(8% + 19vw + 20px); }
+    .cj-hero__stage::after { display: none; }
+    .cj-hero__stage::before {
+      background: linear-gradient(180deg, rgba(14, 24, 30, .4), rgba(14, 24, 30, 0) 22%, rgba(14, 24, 30, 0) 42%,
+        rgba(10, 22, 28, .5) 62%, rgba(10, 22, 28, .78) 82%, rgba(10, 22, 28, .82));
+    }
+    // At phone width the map is ~390px wide: keep the stops legible, drop the minor via names.
+    .cj-map__via text { display: none; }
+    .cj-map__stop text { font-size: 40px; }
+    .cj-map__stop .cj-map__days { font-size: 30px; }
+    .cj-map__region { font-size: 26px; }
+    .cj-stays__intro { background: none; backdrop-filter: none; }
     .cj-hero__fog i { top: 78%; }
     .cj-hero__fog i:nth-child(n + 2) { display: none; }
     .cj-hero__title { font-size: 23vw; color: #fff; bottom: 8%; text-shadow: 0 2px 30px rgba(0, 0, 0, .15); }

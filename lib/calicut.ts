@@ -52,8 +52,8 @@ export function coordOf(p: Place) {
   return `${dm(lat)} N, ${dm(lon)} E`;
 }
 
-const calicut = (days: string): Stop => ({
-  place: "calicut", name: "Calicut", days, nights: "1 night, and 1 at the end",
+const calicut = (lastNight: number): Stop => ({
+  place: "calicut", name: "Calicut", days: `Nights 1 and ${lastNight}`, nights: "2 nights",
   line: "Airport pickup, then the evening on Kozhikode beach. You come back here for the last night before your flight.",
   img: "/calicut/stay-calicut.webp",
 });
@@ -73,7 +73,7 @@ export const CALICUT_JOURNEYS: CalicutJourney[] = [
     route: "Calicut · Wayanad · Mysuru",
     statement: "Land in Calicut. Drive up the ghat road to Wayanad, cross the Bandipur forest to Mysuru, then come back down to the coast.",
     stops: [
-      calicut("Day 1 and days 6–7"),
+      calicut(6),
       wayanad("Days 2–3", "2 nights", "Lakkidi Viewpoint and Pookode Lake on the way up. Next day the Edakkal Caves, Banasura Sagar Dam and a plantation walk."),
       mysuru("Days 4–5", "2 nights", "Mysuru Palace on the first afternoon. Chamundi Hills, Devaraja Market and Brindavan Gardens the next day."),
     ],
@@ -85,7 +85,7 @@ export const CALICUT_JOURNEYS: CalicutJourney[] = [
     route: "Calicut · Wayanad · Mysuru",
     statement: "The same loop with three nights in Wayanad and three in Mysuru, so there is a free day in each.",
     stops: [
-      calicut("Day 1 and days 8–9"),
+      calicut(8),
       wayanad("Days 2–4", "3 nights", "Edakkal Caves and Pookode Lake, then Soochipara Falls, Banasura Sagar Dam and a tea and spice plantation walk."),
       mysuru("Days 5–7", "3 nights", "An early jeep safari at Muthanga on the way. Then the palace, Chamundi Hills and the river island of Srirangapatna."),
     ],
@@ -97,7 +97,7 @@ export const CALICUT_JOURNEYS: CalicutJourney[] = [
     route: "Calicut · Wayanad · Mysuru · Ooty",
     statement: "Wayanad and Mysuru, then up into the Nilgiris to Ooty, and back to Calicut by a different road. Three states in eleven days.",
     stops: [
-      calicut("Day 1 and days 10–11"),
+      calicut(10),
       wayanad("Days 2–4", "3 nights", "Lakkidi Viewpoint and Pookode Lake, then the Edakkal Caves, Soochipara Falls and a plantation walk."),
       mysuru("Days 5–6", "2 nights", "Muthanga in the morning, then Mysuru Palace. Chamundi Hills and Brindavan Gardens the next day."),
       {

@@ -8,3 +8,6 @@ out
 
 # Local design references (not deployed or committed)
 /references/
+
+# Impeccable review captures (screenshots and headless Chrome profiles)
+/.impeccable/review/

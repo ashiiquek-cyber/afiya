@@ -117,16 +117,29 @@ export default function CalicutFX() {
           legs.forEach((li, i) => li.style.opacity = String(state.p * legs.length >= i ? 1 : 0.35));
         };
         draw();
-        gsap.to(state, {
-          p: 1, ease: "none", onUpdate: draw,
+        // The loop closes about three quarters of the way through the pin, then holds so it is seen whole.
+        const map = root.querySelector<SVGSVGElement>(".cj-map")!;
+        gsap.timeline({
           scrollTrigger: desktop
-            ? { trigger: stage, start: "top top", end: () => `+=${window.innerHeight * 1.6}`, pin: true, scrub: SCRUB, invalidateOnRefresh: true }
-            : { trigger: stage, start: "top 70%", end: "bottom 60%", scrub: SCRUB },
-        });
+            ? { trigger: stage, start: "top top", end: () => `+=${window.innerHeight * 1.8}`, pin: true, scrub: SCRUB, invalidateOnRefresh: true }
+            : { trigger: map, start: "top 80%", end: "bottom 65%", scrub: SCRUB }, // closed while the map is mid-screen
+        })
+          .to(state, { p: 1, ease: "none", duration: desktop ? 0.74 : 1, onUpdate: draw })
+          .to({}, { duration: desktop ? 0.26 : 0 });
       }
       };
 
-      if (!desktop) { setupRoute(); return; }
+      if (!desktop) {
+        // Phones keep the reference's glass: each stop card arrives frosted and clears into its photo.
+        gsap.utils.toArray<HTMLElement>(".cj-stay").forEach((card) => {
+          ScrollTrigger.create({
+            trigger: card, start: "top 85%", end: "top 35%", scrub: SCRUB,
+            onUpdate: ({ progress }) => card.style.setProperty("--photo", progress.toFixed(3)),
+          });
+        });
+        setupRoute();
+        return;
+      }
       root.classList.add("cj--motion");
       cleanups.push(() => root.classList.remove("cj--motion"));
 
@@ -144,8 +157,9 @@ export default function CalicutFX() {
         .to(".cj-hero__fog i:nth-child(2)", { yPercent: -85, duration: 0.7 }, 0.12)
         .to(".cj-hero__fog i:nth-child(3)", { yPercent: -112, duration: 0.6 }, 0.3)
         .to(".cj-hero__title", { y: "-5vh", duration: 0.85 }, 0.1)
-        .to(".cj-hero__title", { color: "#8e9ca6", duration: 0.35 }, 0.08) // stays legible against the white mist
-        .to(".cj-hero__title", { filter: "blur(16px)", opacity: 0, duration: 0.45, ease: "power2.in" }, 0.5);
+        // The letters soften and fade with the fog as it reaches them, never resting as flat grey on white.
+        .to(".cj-hero__title", { color: "#a9b6be", duration: 0.3 }, 0.12)
+        .to(".cj-hero__title", { filter: "blur(18px)", opacity: 0, duration: 0.42, ease: "sine.in" }, 0.24);
 
       // ---------- Season: the mountain rises out of the white ----------
       gsap.fromTo(".cj-season__media img", { yPercent: -12 }, {
@@ -173,6 +187,8 @@ export default function CalicutFX() {
           scrollTrigger: {
             trigger: ".cj-journeys__stage", start: "center center", end: () => `+=${window.innerHeight * 0.75 * cards.length}`,
             pin: true, scrub: SCRUB, invalidateOnRefresh: true,
+            // Every resting position shows one open card.
+            snap: { snapTo: 1 / (cards.length - 1), duration: { min: 0.2, max: 0.6 }, delay: 0.08, ease: "power2.inOut" },
           },
         });
       }

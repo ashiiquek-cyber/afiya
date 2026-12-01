@@ -1,0 +1,435 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T00:00:00Z",
+  "title": "Design System: Afiya Medi-Travels, Calicut journeys",
+  "scope": {
+    "surface": "Calicut-to-Calicut journey pages, /plan-your-trip/wayanad-mysuru/{7,9,11}-days",
+    "source": [
+      "components/trip/calicut/CalicutJourney.tsx",
+      "components/trip/calicut/calicut.scss",
+      "components/trip/calicut/CalicutFX.tsx",
+      "lib/calicut.ts"
+    ],
+    "outOfScopeIncumbents": [
+      "Homepage: components/Sections.tsx + app/globals.scss",
+      "Kerala journeys: components/trip/frames/* + app/plan-your-trip/trip*.scss"
+    ]
+  },
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Monsoon Ink",
+        "canonical": "#16202a",
+        "oklch": "oklch(23.9% 0.024 249)",
+        "tonalRamp": [
+          "#040c15",
+          "#1b252f",
+          "#36414c",
+          "#535f6b",
+          "#737f8b",
+          "#93a0ad",
+          "#b9c6d3",
+          "#e3f0fe"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Slate Ink",
+        "canonical": "#48535c",
+        "oklch": "oklch(43.6% 0.020 243)",
+        "tonalRamp": [
+          "#040c13",
+          "#1b252d",
+          "#37414a",
+          "#545f68",
+          "#737f89",
+          "#94a0aa",
+          "#b9c6d1",
+          "#e3f0fb"
+        ]
+      },
+      "mute": {
+        "role": "neutral",
+        "displayName": "Mist Grey",
+        "canonical": "#5e676e",
+        "oklch": "oklch(61.7% 0.016 238)",
+        "tonalRamp": [
+          "#050c11",
+          "#1d252b",
+          "#384147",
+          "#565f66",
+          "#757f86",
+          "#96a0a7",
+          "#bbc6cd",
+          "#e5f0f8"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 90)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#7d7d7d",
+          "#9e9e9e",
+          "#c4c4c4",
+          "#eeeeee"
+        ]
+      },
+      "sand": {
+        "role": "neutral",
+        "displayName": "Sand",
+        "canonical": "#ebe8e1",
+        "oklch": "oklch(93.1% 0.010 87)",
+        "tonalRamp": [
+          "#0d0b07",
+          "#26241f",
+          "#423f3a",
+          "#605d57",
+          "#807d77",
+          "#a19e98",
+          "#c7c4bd",
+          "#f1eee7"
+        ]
+      },
+      "forest": {
+        "role": "primary",
+        "displayName": "Ghat Forest",
+        "canonical": "#183e34",
+        "oklch": "oklch(33.3% 0.047 174)",
+        "tonalRamp": [
+          "#001109",
+          "#032b22",
+          "#22483e",
+          "#41675b",
+          "#60877b",
+          "#81a89c",
+          "#a6cfc1",
+          "#cff9ec"
+        ]
+      },
+      "forest-deep": {
+        "role": "primary",
+        "displayName": "Deep Ghat Forest",
+        "canonical": "#22574a",
+        "oklch": "oklch(41.7% 0.061 175)",
+        "tonalRamp": [
+          "#001209",
+          "#002d22",
+          "#134a3e",
+          "#35695b",
+          "#55897b",
+          "#76ab9c",
+          "#9bd2c1",
+          "#c5fdec"
+        ]
+      },
+      "teal": {
+        "role": "secondary",
+        "displayName": "Route Teal",
+        "canonical": "#8ed6cb",
+        "oklch": "oklch(82.5% 0.074 184)",
+        "tonalRamp": [
+          "#00130e",
+          "#002f28",
+          "#004c44",
+          "#1f6b62",
+          "#448c82",
+          "#66aea3",
+          "#8cd4c9",
+          "#b8fff4"
+        ]
+      },
+      "map-night": {
+        "role": "neutral",
+        "displayName": "Map Night",
+        "canonical": "#0e1314",
+        "oklch": "oklch(18.2% 0.008 211)",
+        "tonalRamp": [
+          "#070c0d",
+          "#202526",
+          "#3b4142",
+          "#595f60",
+          "#787f80",
+          "#99a0a1",
+          "#bec6c7",
+          "#e9f0f1"
+        ]
+      },
+      "tea-ground": {
+        "role": "neutral",
+        "displayName": "Tea Ground",
+        "canonical": "#1d2a24",
+        "oklch": "oklch(27.1% 0.021 165)",
+        "tonalRamp": [
+          "#040e09",
+          "#1a2721",
+          "#36433d",
+          "#53625b",
+          "#72817a",
+          "#93a39b",
+          "#b8c9c1",
+          "#e2f3eb"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Giant condensed place name, airport codes, footer wordmark; one per scene."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Uppercase serif section titles and glass-card stop names."
+      },
+      "statement": {
+        "displayName": "Statement",
+        "purpose": "The one-sentence trip description, revealed word by word."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Mixed-case serif for card names, founder lead, season and footer headings."
+      },
+      "stat": {
+        "displayName": "Stat",
+        "purpose": "Route figures and leg names in Oswald uppercase."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running copy at 14–15px within 44–46ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Nav pills, meta lines, button text, sign-off."
+      },
+      "coord": {
+        "displayName": "Coord",
+        "purpose": "Bracketed latitude/longitude on stay cards and the route header."
+      }
+    },
+    "shadows": [
+      {
+        "name": "glass-lift",
+        "value": "0 30px 60px -30px rgba(6, 20, 14, .45)",
+        "purpose": "Under travelling glass stay cards only."
+      },
+      {
+        "name": "photo-text-halo",
+        "value": "text-shadow: 0 1px 14px rgba(8, 18, 24, .55), 0 0 2px rgba(8, 18, 24, .35)",
+        "purpose": "Small hero copy over bright cloud."
+      },
+      {
+        "name": "route-glow",
+        "value": "drop-shadow(0 2px 6px rgba(142, 214, 203, .45))",
+        "purpose": "The teal route line on the night map."
+      }
+    ],
+    "glass": [
+      {
+        "name": "mat",
+        "value": "background: rgba(255,255,255,.17); backdrop-filter: blur(8px) saturate(115%) brightness(1.06)",
+        "purpose": "Outer frosted mat of the stay card."
+      },
+      {
+        "name": "pane",
+        "value": "background: rgba(28,52,40,.14); backdrop-filter: blur(26px) saturate(110%) brightness(.94)",
+        "purpose": "Heavier-blur inner pane."
+      },
+      {
+        "name": "pill",
+        "value": "background: color-mix(in srgb, currentColor 12%, transparent); backdrop-filter: blur(12px) saturate(120%)",
+        "purpose": "Nav pills; 22% on hover."
+      },
+      {
+        "name": "button-glass",
+        "value": "background: rgba(255,255,255,.16); backdrop-filter: blur(14px) saturate(120%)",
+        "purpose": "Secondary actions over photographs; .28 on hover."
+      },
+      {
+        "name": "panel-night",
+        "value": "background: rgba(255,255,255,.05); backdrop-filter: blur(10px)",
+        "purpose": "Stats panel on the night map."
+      }
+    ],
+    "motion": [
+      {
+        "name": "smooth-scroll",
+        "value": "Lenis lerp 0.1",
+        "purpose": "Pointer-fine devices without reduced motion."
+      },
+      {
+        "name": "scrub",
+        "value": "GSAP ScrollTrigger scrub ≈0.1",
+        "purpose": "All scroll-linked scenes trail the scroll slightly."
+      },
+      {
+        "name": "pinned-scenes",
+        "value": "pin: true, ≥1024px only",
+        "purpose": "Hero (sticky 175vh), journeys track with snap, stays track (~1.8vh), ghat (200vh), route map (1.8× viewport)."
+      },
+      {
+        "name": "ease-ui",
+        "value": "cubic-bezier(.2, .7, .2, 1)",
+        "purpose": "Nav hide/show (.5s) and side-tab growth (.3s)."
+      },
+      {
+        "name": "hover",
+        "value": "background .25s ease",
+        "purpose": "Pill and button hover."
+      },
+      {
+        "name": "reveal",
+        "value": "y 24–30px, autoAlpha 0, power3.out, ~1s, stagger .1–.12",
+        "purpose": "One-shot reveals of copy blocks."
+      },
+      {
+        "name": "snap",
+        "value": "duration .2–.6s, delay .08, power2.inOut",
+        "purpose": "Journey card snapping."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce → static stacked page",
+        "purpose": "Required by PRODUCT.md."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "staged",
+        "value": "1024px",
+        "purpose": "At and above: pinned scenes, side tab, three-column nav. Below: stacked page."
+      },
+      {
+        "name": "hero-image",
+        "value": "900px",
+        "purpose": "Below: 960px hero photo source."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button (WhatsApp)",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The forest-green enquiry action in the closing scene; one per page.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Message us on WhatsApp</a>",
+      "css": ".ds-btn-primary{display:inline-block;padding:16px 24px;font-family: 'Albert Sans', system-ui, sans-serif;font-weight:500;font-size:14px;line-height:1;color:#fff;background:#183e34;border-radius:0;text-decoration:none;transition:background .25s ease}.ds-btn-primary:hover{background:#22574a}.ds-btn-primary:focus-visible{outline:2px solid #8ed6cb;outline-offset:3px}"
+    },
+    {
+      "name": "Glass Button",
+      "kind": "button",
+      "refersTo": "button-glass",
+      "description": "Secondary action over a photograph: square frosted glass.",
+      "html": "<div class=\"ds-photo\"><a class=\"ds-btn-glass\" href=\"#\">Email care@afiyameditravels.com</a></div>",
+      "css": ".ds-photo{padding:48px;background:linear-gradient(160deg,#5d7a6c,#1d2a24)}.ds-btn-glass{display:inline-block;padding:16px 24px;font-family: 'Albert Sans', system-ui, sans-serif;font-weight:500;font-size:14px;line-height:1;color:#fff;background:rgba(255,255,255,.16);backdrop-filter:blur(14px) saturate(120%);-webkit-backdrop-filter:blur(14px) saturate(120%);border-radius:0;text-decoration:none;transition:background .25s ease}.ds-btn-glass:hover{background:rgba(255,255,255,.28)}.ds-btn-glass:focus-visible{outline:2px solid #8ed6cb;outline-offset:3px}"
+    },
+    {
+      "name": "Glass Nav Pills",
+      "kind": "nav",
+      "refersTo": "nav-pill",
+      "description": "Fixed nav: square pills tinted from currentColor, so they follow the light/dark scene theme.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">The trip</a><a href=\"#\">Stops</a><a href=\"#\">Route</a><span class=\"ds-nav__logo\">AFIYA</span><a href=\"#\">Enquire</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:6px;padding:20px;color:#fff;background:linear-gradient(160deg,#6d8a99,#16202a);font-family: 'Albert Sans', system-ui, sans-serif;font-weight:500;font-size:13px;line-height:1}.ds-nav a{padding:12px 18px;color:inherit;text-decoration:none;background:color-mix(in srgb,currentColor 12%,transparent);backdrop-filter:blur(12px) saturate(120%);-webkit-backdrop-filter:blur(12px) saturate(120%);transition:background .25s ease}.ds-nav a:hover{background:color-mix(in srgb,currentColor 22%,transparent)}.ds-nav a:focus-visible{outline:2px solid #8ed6cb;outline-offset:3px}.ds-nav__logo{margin:0 auto;font-family:Oswald,'Arial Narrow',sans-serif;font-size:14px;letter-spacing:.24em}"
+    },
+    {
+      "name": "Side Tab",
+      "kind": "custom",
+      "refersTo": "side-tab",
+      "description": "Fixed forest-green vertical action on the right edge; grows on hover. Desktop only.",
+      "html": "<a class=\"ds-tab\" href=\"#\"><span>Plan this journey</span><svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M3 9 9 3M4 3h5v5\"/></svg></a>",
+      "css": ".ds-tab{display:inline-flex;align-items:center;gap:12px;padding:22px 13px;writing-mode:vertical-rl;transform:rotate(180deg);background:#183e34;color:#fff;font-family: 'Albert Sans', system-ui, sans-serif;font-weight:500;font-size:12px;line-height:1;letter-spacing:.02em;text-decoration:none;transition:padding .3s cubic-bezier(.2,.7,.2,1),background .3s ease}.ds-tab svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.4;transform:rotate(90deg)}.ds-tab:hover{background:#22574a;padding-block:30px}.ds-tab:focus-visible{outline:2px solid #8ed6cb;outline-offset:3px}"
+    },
+    {
+      "name": "Glass Stay Card",
+      "kind": "card",
+      "refersTo": "glass-card",
+      "description": "Signature: pale frosted mat around a heavier-blur pane, square corners; the pane clears into its photograph at centre.",
+      "html": "<div class=\"ds-tea\"><div class=\"ds-stay\"><div class=\"ds-stay__pane\"><h3>Wayanad</h3><p class=\"ds-stay__meta\">Days 1–3 · 2 nights</p><p class=\"ds-stay__line\">Up the ghat to the plateau: tea estates, Edakkal caves and the Banasura dam.</p><p class=\"ds-stay__coord\">[ 11.61° N, 76.08° E ]</p></div></div></div>",
+      "css": ".ds-tea{padding:48px;background:linear-gradient(135deg,#2f5a40,#1d2a24 60%,#3d6b4c)}.ds-stay{width:min(100%,560px);height:340px;padding:clamp(14px,1.45vw,28px);background:rgba(255,255,255,.17);backdrop-filter:blur(8px) saturate(115%) brightness(1.06);-webkit-backdrop-filter:blur(8px) saturate(115%) brightness(1.06);box-shadow:0 30px 60px -30px rgba(6,20,14,.45);color:#fff}.ds-stay__pane{height:100%;display:grid;grid-template-rows:auto auto auto 1fr auto;justify-items:center;text-align:center;padding:7% 9% 5%;background:rgba(28,52,40,.14);backdrop-filter:blur(26px) saturate(110%) brightness(.94);-webkit-backdrop-filter:blur(26px) saturate(110%) brightness(.94);text-shadow:0 1px 16px rgba(0,0,0,.18)}.ds-stay__pane h3{margin:0;font:400 clamp(34px,3.1vw,60px)/1 'Gilda Display',Georgia,serif;text-transform:uppercase;letter-spacing:.02em}.ds-stay__meta{margin:14px 0 0;font-family: 'Albert Sans', system-ui, sans-serif;font-weight:500;font-size:13px;line-height:1;opacity:.9}.ds-stay__line{margin:18px 0 0;max-width:44ch;font-family: 'Albert Sans', system-ui, sans-serif;font-size:15px;line-height:1.55}.ds-stay__coord{grid-row:5;margin:0;font:400 14px/1 Oswald,'Arial Narrow',sans-serif;letter-spacing:.04em}"
+    },
+    {
+      "name": "Route Stats Panel",
+      "kind": "card",
+      "description": "Glass panel on the night map: hairline-divided figures in Oswald.",
+      "html": "<div class=\"ds-night\"><dl class=\"ds-stats\"><div><dt>Time on the road</dt><dd>About 12½ hours</dd></div><div><dt>Distance</dt><dd>About 440 km</dd></div></dl></div>",
+      "css": ".ds-night{padding:40px;background:#0e1314}.ds-stats{margin:0;width:min(330px,100%);background:rgba(255,255,255,.05);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff}.ds-stats div{padding:18px 22px}.ds-stats div+div{border-top:1px solid rgba(255,255,255,.09)}.ds-stats dt{margin-bottom:10px;font-family: 'Albert Sans', system-ui, sans-serif;font-size:13px;line-height:1;color:rgba(255,255,255,.6)}.ds-stats dd{margin:0;font:400 clamp(24px,2vw,34px)/1 Oswald,'Arial Narrow',sans-serif;letter-spacing:.02em;text-transform:uppercase}"
+    },
+    {
+      "name": "Section Headline",
+      "kind": "custom",
+      "refersTo": "headline",
+      "description": "Uppercase light serif section title with bracketed coordinates either side (route header).",
+      "html": "<div class=\"ds-head\"><p class=\"ds-coord\">[ 11.25° N, 75.78° E ]<br>Calicut, Kerala</p><h2>Calicut to Calicut</h2><p class=\"ds-coord ds-coord--end\">[ 12.30° N, 76.64° E ]<br>Mysuru, Karnataka</p></div>",
+      "css": ".ds-head{display:grid;grid-template-columns:1fr auto 1fr;gap:24px;align-items:start;padding:48px 32px;background:#fff;color:#16202a}.ds-head h2{margin:0;font:400 clamp(36px,4vw,76px)/1.02 'Gilda Display',Georgia,serif;text-transform:uppercase;letter-spacing:.01em}.ds-coord{margin:0;font:400 13px/1.6 Oswald,'Arial Narrow',sans-serif;letter-spacing:.04em;color:#48535c}.ds-coord--end{text-align:right}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Road Through the Mist",
+    "overview": "**Creative North Star: \"The Road Through the Mist\"**\n\nThe page is one long, quiet scroll that takes the visitor through the trip in the order it happens: the place name sinking into morning cloud, the trip in one plain sentence, when to go, the three lengths of the loop, who arranges it, the stops, the first ghat road, and the loop drawn on a night map. The ground is cool white paper. Most of the colour comes from full-bleed real photographs of the actual places, set between big blocks of white space. Type does the structural work. Condensed Oswald, set very large, carries place names, airport codes and numbers. A light uppercase Gilda Display serif carries titles and the one-sentence statement. Albert Sans carries the plain facts.\n\nMaterial comes from square frosted glass and atmosphere, not from boxes. The signature object is a pale frosted mat around a heavier-blur pane, with square corners. Motion is scroll-driven and slightly lagging (Lenis lerp 0.1, GSAP scrub about 0.1 s), with pinned scenes on desktop. Every scene still reads as a plain stacked page without JavaScript, below 1024px, or under reduced motion.\n\nDensity is low and the pace is cinematic. Each section owns at least a full viewport, and copy sits in short columns pinned to photo edges. Accent colour is rare. Forest green appears only on the one action (the side tab and the primary close button), and teal appears only on the route line and focus ring.",
+    "keyCharacteristics": [
+      "Cool white ground, real full-bleed photography, white mist as the transition material.",
+      "Three typefaces, each with one job: condensed display for giant names and figures, uppercase light serif for titles, humanist sans for text.",
+      "Square-cornered frosted glass everywhere; no radius anywhere in the world.",
+      "One forest-green action; teal reserved for the route and focus.",
+      "Scrubbed, pinned scroll scenes on desktop that collapse into a plain stacked page."
+    ],
+    "rules": [
+      {
+        "name": "The One Action Rule",
+        "body": "Forest green marks the thing that sends a message to Afiya and nothing else. If a forest-green element isn't an enquiry action, it's wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Route Owns Teal Rule",
+        "body": "Teal belongs to the road (route line, stop halos, the travelling dot) and to keyboard focus. It does not appear as a decorative accent.",
+        "section": "colors"
+      },
+      {
+        "name": "The Three Voices Rule",
+        "body": "Oswald is for names and numbers, Gilda Display is for titles and the statement, and Albert Sans is for facts. A face never borrows another's job: no Oswald paragraphs, no serif buttons.",
+        "section": "typography"
+      },
+      {
+        "name": "The Uppercase Serif Rule",
+        "body": "Section headlines and the statement are uppercase serif with slight positive tracking. Mixed-case serif is kept for smaller titles (cards, founder lead, footer).",
+        "section": "typography"
+      },
+      {
+        "name": "The Plain Page Rule",
+        "body": "Every scene must read correctly as static, stacked content. Motion staging is layered on through the `cj--motion` class and the 1024px media query, never required for comprehension.",
+        "section": "layout"
+      },
+      {
+        "name": "The Frost Not Shadow Rule",
+        "body": "To lift something off a photograph, frost it (backdrop blur 8–26px with slight saturate) before reaching for a shadow. The only box-shadow in the world is the glass lift.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Square Glass Rule",
+        "body": "Glass has square corners. Rounding a pane turns this world into a generic UI kit.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** use real, licensed photographs of the actual places, full-bleed, with provenance recorded and credited in the footer list.",
+      "**Do** keep forest green (#183e34) for enquiry actions only, and teal (#8ed6cb) for the route and focus only.",
+      "**Do** keep every corner square (0px), including glass, buttons and cards.",
+      "**Do** lift elements off photographs with frosted glass (blur 8–26px) and cool blue-black scrims instead of shadows or flat black overlays.",
+      "**Do** set giant names and numbers in Oswald, titles in uppercase Gilda Display, and facts in Albert Sans at 14–15px within 44–46ch.",
+      "**Do** drive scenes with Lenis (lerp 0.1) and GSAP scrub (about 0.1 s), and make sure each scene also works as a stacked static page below 1024px, without JS and under prefers-reduced-motion.",
+      "**Do** align copy to the fluid gutter (clamp(20px, 4vw, 72px)) and clear the side tab by gutter + 52px on the right."
+    ],
+    "donts": [
+      "**Don't** round corners or add card borders; square frosted glass is the material.",
+      "**Don't** use forest green or teal as decoration, section backgrounds or text highlights.",
+      "**Don't** go lighter than Mist Grey (#5e676e) for any text: at 5.8:1 on white and 4.7:1 on sand it is the floor that still passes AA. Keep it for metadata (coordinates, legal lines), never for sentences people need to read.",
+      "**Don't** add box-shadows beyond the single glass lift.",
+      "**Don't** apply this system to the homepage or the Kerala journey pages. They keep their own incumbent styles."
+    ]
+  }
+}

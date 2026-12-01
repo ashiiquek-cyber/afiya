@@ -57,7 +57,21 @@ function routeFor(days: number) {
   ]);
 }
 
-const hrs = (n: number) => `${Math.floor(n)}${n % 1 ? ":30" : ":00"}`;
+/** "About 12½ hours": plain, and honest about the approximation. */
+/** Via labels placed clear of the route line and the stop labels. */
+const VIA_LABEL: Record<string, { dx: number; dy: number; anchor: "start" | "end" }> = {
+  Lakkidi: { dx: -9, dy: 5, anchor: "end" },
+  "Sulthan Bathery": { dx: 8, dy: 22, anchor: "start" },
+  Bandipur: { dx: 10, dy: -8, anchor: "start" },
+  Mudumalai: { dx: -9, dy: -6, anchor: "end" },
+  Gudalur: { dx: -9, dy: 18, anchor: "end" },
+  Nilambur: { dx: 0, dy: 22, anchor: "start" },
+};
+/** The 11-day map adds Mudumalai east of Sulthan Bathery, so Bathery's label moves above the line. */
+const VIA_LABEL_11: typeof VIA_LABEL = { "Sulthan Bathery": { dx: -4, dy: -12, anchor: "end" } };
+const STOP_LEFT = new Set<Place>(["wayanad"]);
+
+const hrs = (n: number) => `About ${Math.floor(n)}${n % 1 ? "½" : ""} hours`;
 
 const Mark = ({ className }: { className?: string }) => (
   <svg className={className} viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.6" /><ellipse cx="20" cy="20" rx="8.4" ry="18.6" /></svg>
@@ -158,12 +172,11 @@ export default function CalicutJourney({ journey }: { journey: Journey }) {
         {/* 05 · Who arranges it (Afiya's own words from the site) */}
         <section className="cj-founder" data-nav="light" aria-label="About Afiya">
           <p className="cj-founder__lead">
-            Afiya is not a hospital. We work with hospitals so you can choose your treatment with clear information,
-            in Arabic or English.
+            One coordinator in Kochi, one car and driver for the whole trip, and every hotel booked before you land.
           </p>
           <p className="cj-founder__body">
-            We arrange these drives the same way: one coordinator in Kochi, one car and driver for the whole trip,
-            and every hotel booked before you land.
+            Afiya is a medical travel company in Kochi, not a hospital. Many of our guests come with family for
+            treatment and add a few days in the hills; others come just for the drive. We speak Arabic and English.
           </p>
           <p className="cj-founder__sign"><Mark /> Afiya Medi-Travels, Kochi</p>
         </section>
@@ -252,25 +265,32 @@ export default function CalicutJourney({ journey }: { journey: Journey }) {
               <path className="cj-map__route" d={routeFor(days)} />
               {VIAS.filter((v) => days === 11 || !["Mudumalai", "Gudalur", "Nilambur"].includes(v.label)).map((v) => {
                 const [x, y] = xy(v.lat, v.lon);
-                return <g key={v.label} className="cj-map__via"><circle cx={x} cy={y} r="3" /><text x={x + 9} y={y + 4}>{v.label}</text></g>;
+                const o = (days === 11 && VIA_LABEL_11[v.label]) || VIA_LABEL[v.label] || { dx: 9, dy: 4, anchor: "start" as const };
+                return <g key={v.label} className="cj-map__via"><circle cx={x} cy={y} r="3" /><text x={x + o.dx} y={y + o.dy} textAnchor={o.anchor}>{v.label}</text></g>;
               })}
               {places.map((p) => {
                 const [x, y] = P(p);
                 const stop = journey.stops.find((s) => s.place === p)!;
+                const left = STOP_LEFT.has(p); // Wayanad sits next to Sulthan Bathery, so its label goes west
+                // On the 11-day loop the road home reaches Calicut from the east, so its label drops below the dot.
+                const below = days === 11 && p === "calicut";
+                const tx = left ? x - 18 : x + 16;
+                const ty = below ? y + 34 : y - 12;
+                const anchor = left ? "end" : "start";
                 return (
                   <g key={p} className="cj-map__stop" data-place={p}>
                     <circle cx={x} cy={y} r="16" className="cj-map__halo" />
                     <circle cx={x} cy={y} r="5.5" />
-                    <text x={x + 16} y={y - 12}>{PLACES[p].label}</text>
-                    <text x={x + 16} y={y + 8} className="cj-map__days">{stop.days}</text>
+                    <text x={tx} y={ty} textAnchor={anchor}>{PLACES[p].label}</text>
+                    <text x={tx} y={ty + 20} textAnchor={anchor} className="cj-map__days">{stop.days}</text>
                   </g>
                 );
               })}
               <circle className="cj-map__dot" r="7" cx={P("calicut")[0]} cy={P("calicut")[1]} />
             </svg>
             <dl className="cj-route__stats">
-              <div><dt>Time on the road</dt><dd>{hrs(totalH)} hrs</dd></div>
-              <div><dt>Distance</dt><dd>{totalKm} km</dd></div>
+              <div><dt>Time on the road</dt><dd>{hrs(totalH)}</dd></div>
+              <div><dt>Distance</dt><dd>About {totalKm} km</dd></div>
               <div><dt>September to March</dt><dd>{CLIMATE[days]}</dd></div>
             </dl>
             <ol className="cj-route__legs">
@@ -319,7 +339,7 @@ export default function CalicutJourney({ journey }: { journey: Journey }) {
           </div>
         </div>
         <details className="cj-foot__credits">
-          <summary>Photo credits</summary>
+          <summary>Photo credits <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" /></svg></summary>
           <ul>
             {PHOTO_CREDITS.map((c) => (
               <li key={c.href}><a href={c.href} target="_blank" rel="noopener noreferrer">{c.what}</a>, {c.who}, {c.licence}</li>
