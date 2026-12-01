@@ -25,6 +25,10 @@ export default function ScrollFX() {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger, CustomEase);
     const nav = document.querySelector<HTMLElement>(".nav");
+    const initialTreatments = window.location.hash === "#specialties"
+      ? document.getElementById("specialties")
+      : null;
+    let scrollImmediately = (top: number) => window.scrollTo({ top, behavior: "instant" });
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference)", () => {
       const lenis = window.matchMedia("(pointer: coarse)").matches
@@ -35,6 +39,7 @@ export default function ScrollFX() {
         lenis.on("scroll", ScrollTrigger.update);
         gsap.ticker.add(raf);
         gsap.ticker.lagSmoothing(0);
+        scrollImmediately = (top) => lenis.scrollTo(top, { immediate: true });
       }
 
       const sizes = gsap.matchMedia();
@@ -45,6 +50,7 @@ export default function ScrollFX() {
         parallax();
         return resetFlight;
       });
+      sizes.add("(min-width: 1024px) and (min-height: 660px)", () => treatmentSequence(lenis));
 
       reveals();
       departuresBoard();
@@ -56,16 +62,38 @@ export default function ScrollFX() {
         sizes.revert();
         gsap.ticker.remove(raf);
         lenis?.destroy();
+        scrollImmediately = (top) => window.scrollTo({ top, behavior: "instant" });
       };
     });
     media.add("(prefers-reduced-motion: reduce)", () => navThemes(nav));
 
     let mounted = true;
-    const refresh = () => { if (mounted) ScrollTrigger.refresh(); };
+    let anchorFrame = 0;
+    const anchor = new AbortController();
+    if (initialTreatments) {
+      const stopAligning = () => anchor.abort();
+      for (const input of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+        window.addEventListener(input, stopAligning, { passive: true, signal: anchor.signal });
+      }
+    }
+    const refresh = () => {
+      if (!mounted) return;
+      ScrollTrigger.refresh();
+      if (!initialTreatments) return;
+      cancelAnimationFrame(anchorFrame);
+      // The earlier pin and font layout move the target after native hash navigation.
+      anchorFrame = requestAnimationFrame(() => {
+        if (!anchor.signal.aborted && window.location.hash === "#specialties") {
+          scrollImmediately(window.scrollY + initialTreatments.getBoundingClientRect().top);
+        }
+      });
+    };
     window.addEventListener("load", refresh);
     document.fonts.ready.then(refresh);
     return () => {
       mounted = false;
+      anchor.abort();
+      cancelAnimationFrame(anchorFrame);
       window.removeEventListener("load", refresh);
       media.revert();
     };
@@ -142,6 +170,78 @@ function flightScene(nav: HTMLElement | null) {
   return () => {
     scene.classList.remove("flight--animated");
     nav?.removeAttribute("data-flight");
+  };
+}
+
+function treatmentSequence(lenis: Lenis | null) {
+  const section = document.querySelector<HTMLElement>(".treat");
+  const screen = section?.querySelector<HTMLElement>(".treat__screen");
+  if (!section || !screen) return;
+
+  const panels = gsap.utils.toArray<HTMLElement>(".treat__panel", section);
+  const photos = gsap.utils.toArray<HTMLElement>(".treat__photo", section);
+  const titles = gsap.utils.toArray<HTMLElement>(".treat__title h3", section);
+  const details = gsap.utils.toArray<HTMLElement>(".treat__detail", section);
+  const buttons = gsap.utils.toArray<HTMLButtonElement>(".treat__index button", section);
+  const steps = panels.length - 1;
+  const duration = steps + .5;
+  let active = -1;
+
+  const setActive = (index: number) => {
+    if (index === active) return;
+    active = index;
+    panels.forEach((panel, i) => {
+      panel.inert = i !== index;
+      if (i === index) buttons[i].setAttribute("aria-current", "true");
+      else buttons[i].removeAttribute("aria-current");
+    });
+  };
+
+  section.style.setProperty("--treat-travel", String(duration * .75));
+  section.classList.add("treat--scroll");
+  setActive(0);
+  gsap.set(photos.slice(1), { clipPath: "inset(100% 0% 0% 0%)" });
+  gsap.set([...titles.slice(1), ...details.slice(1)], { autoAlpha: 0 });
+
+  const sequence = gsap.timeline({
+    defaults: { ease: "none" },
+    scrollTrigger: {
+      trigger: section,
+      start: "top top",
+      end: () => "+=" + (section.offsetHeight - screen.offsetHeight),
+      scrub: true,
+      onUpdate: ({ progress }) => setActive(Math.min(steps, Math.floor(progress * duration + .5))),
+    },
+  });
+
+  // Lift each incoming image through the frame, with the copy handing off at the midpoint.
+  photos.slice(1).forEach((photo, i) => {
+    sequence.fromTo(photo, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: .83 }, i + .12)
+      .fromTo(photo.querySelector("img"), { scale: 1.28 }, { scale: 1, duration: .83 }, i + .12)
+      .to(titles[i], { yPercent: -45, autoAlpha: 0, duration: .26 }, i + .24)
+      .to(details[i], { y: -14, autoAlpha: 0, duration: .22 }, i + .28)
+      .fromTo(titles[i + 1], { yPercent: 58, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: .32, ease: "power2.out" }, i + .5)
+      .fromTo(details[i + 1], { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .34, ease: "power2.out" }, i + .5);
+  });
+  sequence.to({}, { duration: .5 }, steps);
+
+  const controls = new AbortController();
+  buttons.forEach((button, index) => {
+    button.addEventListener("click", () => {
+      const trigger = sequence.scrollTrigger;
+      if (!trigger) return;
+      const top = trigger.start + (trigger.end - trigger.start) * index / duration;
+      if (lenis) lenis.scrollTo(top);
+      else window.scrollTo({ top, behavior: "smooth" });
+    }, { signal: controls.signal });
+  });
+
+  return () => {
+    controls.abort();
+    panels.forEach((panel) => { panel.inert = false; });
+    buttons.forEach((button) => button.removeAttribute("aria-current"));
+    section.classList.remove("treat--scroll");
+    section.style.removeProperty("--treat-travel");
   };
 }
 

@@ -52,10 +52,10 @@ export const ARRANGED = [
 ];
 
 export const FEATURED = [
-  { name: "Cardiology", body: "Heart care and cardiothoracic surgery", img: "/assets/photos/cardiology.png", alt: "A cardiology procedure in progress", slug: "cardiology", x: 96 },
-  { name: "Orthopaedics", body: "Joints, spine and rehabilitation", img: "/assets/photos/orthopaedics.png", alt: "An orthopaedic surgeon reviewing an X-ray", slug: "orthopaedics", x: 414 },
-  { name: "Cancer care", body: "Surgical oncology and cancer care", img: "/assets/photos/cancer-care.png", alt: "A clinician reviewing cancer scans", slug: "surgical-oncology-and-cancer-care", x: 732 },
-  { name: "Gynaecology & IVF", body: "Gynaecology, obstetrics and IVF", img: "/assets/photos/gynaecology-ivf.png", alt: "A fertility specialist at a microscope", slug: "gynaecology-obstetrics-and-ivf", x: 1050 },
+  { name: "Cardiology", body: "Heart care and cardiothoracic surgery", img: "/assets/photos/cardiology.png", alt: "A cardiology procedure in progress", slug: "cardiology" },
+  { name: "Orthopaedics", body: "Joints, spine and rehabilitation", img: "/assets/photos/orthopaedics.png", alt: "An orthopaedic surgeon reviewing an X-ray", slug: "orthopaedics" },
+  { name: "Cancer care", body: "Surgical oncology and cancer care", img: "/assets/photos/cancer-care.png", alt: "A clinician reviewing cancer scans", slug: "surgical-oncology-and-cancer-care" },
+  { name: "Gynaecology & IVF", body: "Gynaecology, obstetrics and IVF", img: "/assets/photos/gynaecology-ivf.png", alt: "A fertility specialist at a microscope", slug: "gynaecology-obstetrics-and-ivf" },
 ];
 
 export const SPECIALTIES = [
