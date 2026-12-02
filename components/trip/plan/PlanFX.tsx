@@ -16,7 +16,7 @@ const OUT = 135;
  *
  *  01 arrival   photo rises out of black, the title rises letter by letter; scrolling pushes the camera
  *               in (1 → 1.4), the foreground hills outrun the sky and the title grows past the frame
- *  02 journey   mist hands over to the road; three landscapes dolly forward while BEYOND / THE /
+ *  02 journey   mist gives way to two landscapes that dolly forward while BEYOND / THE /
  *               ORDINARY. rise behind the foreground hills; the split screen opens, Kochi takes over
  *  03 Kochi     08 / 09 / 10: each chapter wipes its photo up, the numerals rise from their masks,
  *               the copy staggers in and the route draws itself; chapter links jump straight there
@@ -161,22 +161,19 @@ export default function PlanFX() {
             .to(h1, { autoAlpha: 0, duration: 0.5 }, 1.5)
             .to($$(".pj-kicker, .pj-open__support", open), { autoAlpha: 0, y: -50, duration: 0.6 }, 0)
             .to($(".pj-cue", open), { autoAlpha: 0, duration: 0.2 }, 0)
-            // mist swallows the frame and hands over to the road
+            // mist swallows the frame and reveals the valley
             .to($(".pj-mist", open), { autoAlpha: 1, duration: 0.7, ease: "power1.in" }, 1.5)
             .set([far, fore], { autoAlpha: 0 }, 2.25)
             .set([frames[0], fores[0]], { autoAlpha: 1 }, 2.2)
             .to($(".pj-mist", open), { autoAlpha: 0, duration: 0.8, ease: "power1.out" }, 2.3)
             .addLabel("journey", 2.4)
-            // 02: three landscapes, each a slow dolly forward; the foreground runs ahead of it
-            .fromTo(frames[0], { scale: 1.12 }, { scale: 1.42, duration: 2.6 }, 2.2)
-            .fromTo(fores[0], { scale: 1.12 }, { scale: 1.6, yPercent: -4, duration: 2.6 }, 2.2)
-            .fromTo([frames[1], fores[1]], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6 }, 3.6)
-            .fromTo(frames[1], { scale: 1.08 }, { scale: 1.32, duration: 2.4 }, 3.6)
-            .fromTo(fores[1], { scale: 1.08 }, { scale: 1.48, yPercent: -4, duration: 2.4 }, 3.6)
-            .fromTo([frames[2], fores[2]], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6 }, 4.8)
-            .fromTo(frames[2], { scale: 1.06 }, { scale: 1.26, duration: 2.6 }, 4.8)
-            .fromTo(fores[2], { scale: 1.06 }, { scale: 1.44, yPercent: -5, duration: 2.6 }, 4.8)
-            // BEYOND / THE / ORDINARY. — one word per landscape, set behind the foreground hills
+            // 02: the valley gives way to tea hills, with the foreground moving faster
+            .fromTo(frames[0], { scale: 1.08 }, { scale: 1.32, duration: 3.2 }, 2.2)
+            .fromTo(fores[0], { scale: 1.08 }, { scale: 1.48, yPercent: -4, duration: 3.2 }, 2.2)
+            .fromTo([frames[1], fores[1]], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6 }, 4.8)
+            .fromTo(frames[1], { scale: 1.06 }, { scale: 1.26, duration: 2.6 }, 4.8)
+            .fromTo(fores[1], { scale: 1.06 }, { scale: 1.44, yPercent: -5, duration: 2.6 }, 4.8)
+            // BEYOND / THE / ORDINARY. rises behind the foreground hills
             .to(words[0], { yPercent: 0, duration: 0.6, ease: "power3.out" }, 2.9)
             .to(words[1], { yPercent: 0, duration: 0.6, ease: "power3.out" }, 3.9)
             .to(words[2], { yPercent: 0, duration: 0.6, ease: "power3.out" }, 5.0)

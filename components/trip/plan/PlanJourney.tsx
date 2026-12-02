@@ -11,7 +11,6 @@ const serif = Gilda_Display({ weight: "400", subsets: ["latin"], variable: "--pj
 
 const [KOCHI, CALICUT] = GATEWAYS;
 const TRAVEL = [
-  { src: "/calicut/ghat-road.webp", alt: "Hairpin bends of the Thamarassery ghat road." },
   { src: "/plan/valley-dawn.webp", alt: "Tea valley and a river at dawn." },
   { src: "/plan/tea-mist.webp", alt: "Mist lifting over tea-covered hills." },
 ];
@@ -217,7 +216,7 @@ export default function PlanJourney() {
             </div>
             <div className="pj-mist pj-layer" aria-hidden="true" />
 
-            {/* 02: the road through Kerala */}
+            {/* 02: landscapes of Kerala */}
             <div className="pj-travel pj-layer">
               {TRAVEL.map((t, i) => (
                 <figure className="pj-travel__f" data-i={i} key={t.src}>
@@ -433,7 +432,7 @@ export default function PlanJourney() {
                 <Pic src="/plan/kochi-nets.webp" />
               </div>
               <div className="pj-final__bg" data-bg="calicut">
-                <Pic src="/calicut/ghat-road.webp" />
+                <Pic src="/calicut/stay-calicut.webp" />
               </div>
               <div className="pj-final__scrim" aria-hidden="true" />
             </div>
