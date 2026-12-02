@@ -7,12 +7,11 @@ export const EMAIL = "care@afiyameditravels.com";
 export const PHONE_LABEL = "[Phone number]";
 
 export const NAV = [
-  { label: "Journey", href: "#journey", x: 96 },
-  { label: "Specialties", href: "#specialties", x: 172 },
-  { label: "Hospitals", href: "#hospitals", x: 267 },
-  { label: "Recovery", href: "#recovery", x: 354 },
-  { label: "Questions", href: "#questions", x: 440 },
-  { label: "Plan your trip", href: "/plan-your-trip", x: 528 }, // route, not a homepage section
+  { label: "Plan your trip", href: "/plan-your-trip", x: 96 },
+  { label: "Treatments", href: "/treatments", x: 208 },
+  { label: "Hospitals", href: "#hospitals", x: 302 },
+  { label: "About", href: "#about", x: 389 },
+  { label: "Questions", href: "#questions", x: 451 },
 ];
 
 export const ABOUT_PILLARS = [
