@@ -21,7 +21,7 @@ export default function TreatmentsFX() {
     let lenis: Lenis | null = null;
     const raf = (t: number) => lenis?.raf(t * 1000);
     if (!reduce && !matchMedia("(pointer: coarse)").matches) {
-      lenis = new Lenis({ duration: 1.2, orientation: "vertical", smoothWheel: true, anchors: true });
+      lenis = new Lenis({ lerp: 0.14, orientation: "vertical", smoothWheel: true, anchors: true });
       (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
       lenis.on("scroll", ScrollTrigger.update);
       gsap.ticker.add(raf);

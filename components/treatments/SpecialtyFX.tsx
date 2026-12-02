@@ -73,7 +73,7 @@ function hero() {
   if (!sec) return;
   const tl = gsap.timeline({
     defaults: { ease: "none" },
-    scrollTrigger: { trigger: sec, start: "top top", end: () => `+=${innerHeight}`, pin: true, scrub: 0.4 },
+    scrollTrigger: { trigger: sec, start: "top top", end: () => `+=${innerHeight}`, pin: true, scrub: 0.15 },
   });
   tl.fromTo(sec, { "--panel": `${560 * u}px` }, { "--panel": "0px", duration: 1 }, 0)
     .to("[data-hero-obj]", { rotate: -20, scale: 0.8, x: -290 * u, duration: 1 }, 0)
@@ -97,7 +97,7 @@ function explore() {
   const tl = gsap.timeline({
     defaults: { ease: "none" },
     scrollTrigger: {
-      trigger: sec, start: "top top", end: () => `+=${innerHeight}`, pin: true, scrub: 0.4,
+      trigger: sec, start: "top top", end: () => `+=${innerHeight}`, pin: true, scrub: 0.15,
       onUpdate: (self) => count && (count.textContent = `0${Math.min(4, Math.floor(self.progress * 4) + 1)}`),
     },
   });
@@ -119,7 +119,7 @@ function sequence() {
   const tl = gsap.timeline({
     defaults: { ease: "none" },
     scrollTrigger: {
-      trigger: sec, start: "top top", end: () => `+=${innerHeight * 1.5}`, pin: true, scrub: 0.4, invalidateOnRefresh: true,
+      trigger: sec, start: "top top", end: () => `+=${innerHeight * 1.5}`, pin: true, scrub: 0.15, invalidateOnRefresh: true,
       onUpdate: (self) => ticks.forEach((t, i) => t.classList.toggle("is-on", i === Math.min(3, Math.floor(self.progress * 4)))),
     },
   });
@@ -136,10 +136,10 @@ function statement() {
   if (!box) return;
   gsap.to(q(".word", box), {
     opacity: 1, ease: "none", stagger: 0.1,
-    scrollTrigger: { trigger: box, start: "top 60%", end: "bottom 45%", scrub: 0.4 },
+    scrollTrigger: { trigger: box, start: "top 60%", end: "bottom 45%", scrub: 0.15 },
   });
   gsap.fromTo("[data-portrait]", { scale: 0.6, transformOrigin: "50% 0%" }, {
-    scale: 1, ease: "none", scrollTrigger: { trigger: "[data-statement]", start: "top 90%", end: "top 15%", scrub: 0.4 },
+    scale: 1, ease: "none", scrollTrigger: { trigger: "[data-statement]", start: "top 90%", end: "top 15%", scrub: 0.15 },
   });
   gsap.from("[data-facts] > *", { opacity: 0, y: 24, duration: 0.8, ease: EXPO, stagger: 0.08, scrollTrigger: { trigger: "[data-facts]", start: "top 95%", once: true } });
 }
@@ -209,11 +209,11 @@ function technology() {
   if (reveal) {
     gsap.to("[data-reveal-photo]", {
       clipPath: "inset(0% 0% 35% 0%)", yPercent: 20, ease: "none",
-      scrollTrigger: { trigger: reveal, start: "top top", end: "bottom top", scrub: 0.4 },
+      scrollTrigger: { trigger: reveal, start: "top top", end: "bottom top", scrub: 0.15 },
     });
   }
   q("[data-drift] .mask").forEach((m, i) =>
-    gsap.fromTo(m, { x: (i % 2 ? 40 : -40) * u }, { x: (i % 2 ? -40 : 40) * u, ease: "none", scrollTrigger: { trigger: m, start: "top bottom", end: "bottom top", scrub: 0.4 } }),
+    gsap.fromTo(m, { x: (i % 2 ? 40 : -40) * u }, { x: (i % 2 ? -40 : 40) * u, ease: "none", scrollTrigger: { trigger: m, start: "top bottom", end: "bottom top", scrub: 0.15 } }),
   );
   const sec = one("[data-tech]");
   if (!sec) return;
@@ -258,7 +258,7 @@ function why() {
   const lock = () => `top ${innerHeight - 1350 * u}px`; // section top where the sticky stage takes hold
   const tl = gsap.timeline({
     defaults: { ease: "none" },
-    scrollTrigger: { trigger: sec, start: "top 75%", end: lock, scrub: 0.4, invalidateOnRefresh: true },
+    scrollTrigger: { trigger: sec, start: "top 75%", end: lock, scrub: 0.15, invalidateOnRefresh: true },
   });
   tl.fromTo("[data-orbit-l]", { x: 0, y: 0, scale: 1, rotate: 0 }, { x: 720 * u, y: -376 * u, scale: 1.8, rotate: 90, ease: "power2.inOut" }, 0)
     .fromTo("[data-orbit-r]", { x: 0, y: 0, rotate: 0, opacity: 1 }, { x: -720 * u, y: -450 * u, rotate: 90, ease: "power2.inOut" }, 0)
@@ -275,7 +275,7 @@ function closing() {
   const sec = one("[data-close]");
   if (!sec) return;
   const u = unit();
-  gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: sec, start: "top 85%", end: "top top", scrub: 0.4 } })
+  gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: sec, start: "top 85%", end: "top top", scrub: 0.15 } })
     .fromTo("[data-close-l]", { x: -300 * u }, { x: 0 }, 0)
     .fromTo("[data-close-r]", { x: 300 * u }, { x: 0 }, 0);
 }
@@ -285,7 +285,7 @@ function common() {
   q("[data-parallax]").forEach((el) => {
     const f = parseFloat(el.dataset.parallax || "0");
     const sec = el.closest("section")!;
-    gsap.fromTo(el, { yPercent: -f * 50 }, { yPercent: f * 50, ease: "none", scrollTrigger: { trigger: sec, start: "top bottom", end: "bottom top", scrub: 0.4 } });
+    gsap.fromTo(el, { yPercent: -f * 50 }, { yPercent: f * 50, ease: "none", scrollTrigger: { trigger: sec, start: "top bottom", end: "bottom top", scrub: 0.15 } });
   });
   q("[data-letters]").forEach((h) => {
     const text = h.textContent || "";

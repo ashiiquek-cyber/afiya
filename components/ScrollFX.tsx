@@ -29,7 +29,7 @@ export default function ScrollFX() {
     media.add("(prefers-reduced-motion: no-preference)", () => {
       const lenis = window.matchMedia("(pointer: coarse)").matches
         ? null
-        : new Lenis({ lerp: 0.1, anchors: { offset: 0 } });
+        : new Lenis({ lerp: 0.14, anchors: { offset: 0 } });
       const raf = (time: number) => lenis?.raf(time * 1000);
       if (lenis) {
         lenis.on("scroll", ScrollTrigger.update);
@@ -154,7 +154,7 @@ function splitHeadlines() {
       x: dir * 90 * u,
       opacity: 0.2,
       ease: "none",
-      scrollTrigger: { trigger: el, start: "top bottom", end: "top 25%", scrub: 1 },
+      scrollTrigger: { trigger: el, start: "top bottom", end: "top 25%", scrub: 0.3 },
     });
   });
 }
