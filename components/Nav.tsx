@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { at } from "@/lib/pos";
-import { EMAIL, NAV, PHONE_LABEL } from "@/lib/content";
+import { NAV } from "@/lib/content";
 
 /** Relative luminance (0–1) of an rgb()/rgba() string, or null when transparent. */
 function luminance(color: string): number | null {
@@ -117,12 +117,6 @@ export function Nav() {
       </a>
       <a href="/ar/" className="abs ulink" style={at(973, 28)} lang="ar" dir="rtl" hrefLang="ar">
         العربية
-      </a>
-      <a href="tel:" className="abs ulink" style={at(1042, 28)}>
-        {PHONE_LABEL}
-      </a>
-      <a href={`mailto:${EMAIL}`} className="abs ulink" style={at(1171, 28)}>
-        {EMAIL}
       </a>
       {/* Phones hide the section links, so the journey pages get their own link beside Menu. */}
       <a href="/plan-your-trip" className="nav__trip l10">

@@ -254,10 +254,7 @@ img { display: block; max-width: none; }
   .care-hero__window { display: block; }
   .about { margin-top: -38svh; }
 }
-/* The nav keeps its frosted-paper glass over the photograph; only the phone link and pill step aside. */
-.nav[data-care-hero="true"] {
-  a[href="tel:"] { display: none; }
-}
+/* Hide the floating pill while the care hero is visible. */
 .nav[data-care-hero="true"] ~ .pill-wrap { visibility: hidden; }
 
 /* Arrival: the room settles, then the words follow. */
