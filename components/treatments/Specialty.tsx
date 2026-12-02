@@ -2,6 +2,7 @@ import Image from "next/image";
 import { at } from "@/lib/pos";
 import { CONTACT, INDEX_MAIN, INDEX_SUPPORT, INDEX_WELLNESS, type Specialty } from "@/lib/specialties";
 import { BookingForm, Preloader, Stories } from "./SpecialtyClient";
+import { Balls } from "./Balls";
 
 const U = (n: number) => `calc(var(--u) * ${n})`;
 const lines = (s: string) => s.split("\n");
@@ -23,6 +24,12 @@ export function SpecialtyPage({ s }: { s: Specialty }) {
   const beat = s.slug === "cardiology"; // only the heart beats
   const titleLines = lines(s.title).length;
   const titleTop = 450 - (titleLines * s.titleSize * 0.9) / 2;
+  // Stat balls that drop into the arc — only figures already in the data
+  const balls = [
+    ...s.statement.facts.map((f) => ({ label: f.label, value: f.value })),
+    { label: "Areas of care", value: String(s.areas.length) },
+    { label: "Specialties", value: "25+" },
+  ];
   const words = (t: string, dim: boolean) =>
     t.split(/(\s+)/).map((w, i) => (/^\s+$/.test(w) ? w : <span key={`${dim}${i}`} className="word" data-dim={dim || undefined}>{w}</span>));
 
@@ -78,7 +85,7 @@ export function SpecialtyPage({ s }: { s: Specialty }) {
 
       {/* C03 — Horizontal headline over a photo sequence */}
       <section className="sec sp-seq" data-seq aria-label={s.sequence.headline}>
-        <div className="abs" style={at(96, 0, 1344, 900)}>
+        <div className="abs" style={at(0, 0, 1440, 900)}>
           {s.sequence.photos.map((p, i) => (
             <div key={p + i} className="sp-seq__photo" data-seq-photo>
               <Pic src={p} sizes="95vw" />
@@ -86,7 +93,6 @@ export function SpecialtyPage({ s }: { s: Specialty }) {
           ))}
           <div className="abs" style={{ inset: 0, background: "linear-gradient(to bottom, rgba(11,26,26,.15), rgba(11,26,26,.45))" }} />
         </div>
-        <div className="abs desk" style={{ ...at(0, 0, 96, 900), background: "var(--ivory)" }} />
         <p className="abs white seq-title" style={{ ...at(300, 330), fontSize: U(200), lineHeight: 0.96, letterSpacing: "-0.045em", whiteSpace: "nowrap" }} data-seq-title>
           {s.sequence.headline}
         </p>
@@ -103,7 +109,7 @@ export function SpecialtyPage({ s }: { s: Specialty }) {
           <Pic src={s.statement.portrait} sizes="(max-width:1023px) 100vw, 22vw" />
         </div>
         <div className="abs" style={at(760, 214, 640)}>
-          <p style={{ fontSize: U(48), lineHeight: 1.1, letterSpacing: "-0.03em" }} data-words>
+          <p className="serif" style={{ fontSize: U(48), lineHeight: 1.1, letterSpacing: "-0.03em" }} data-words>
             {words(s.statement.strong, false)}
             {words(s.statement.dim, true)}
           </p>
@@ -116,7 +122,6 @@ export function SpecialtyPage({ s }: { s: Specialty }) {
               <p style={i === 0 && f.label === "Pricing" ? { fontSize: U(16), fontWeight: 500, lineHeight: 1.3, marginTop: U(8) } : { fontSize: U(26), fontWeight: 500, lineHeight: 1.4, letterSpacing: "-0.01em", marginTop: U(8) }}>{f.value}</p>
             </div>
           ))}
-          {s.statement.verify && <span className="verify" style={{ alignSelf: "flex-end", marginLeft: U(20) }}>{s.statement.verify.replace(/^VERIFY/, "VERIFY")}</span>}
         </div>
       </section>
 
@@ -166,8 +171,8 @@ export function SpecialtyPage({ s }: { s: Specialty }) {
       <section className="sec sp-reveal" data-reveal-sec aria-hidden>
         <div className="abs" style={{ inset: 0 }} data-reveal-photo>
           <Pic src={s.tech.reveal} />
+          <div className="abs" style={{ ...at(0, 500, 1440, 400), background: "linear-gradient(to bottom, rgba(11,26,26,0), rgba(11,26,26,.6))" }} />
         </div>
-        <div className="abs" style={{ ...at(0, 500, 1440, 400), background: "linear-gradient(to bottom, rgba(11,26,26,0), rgba(11,26,26,.6))" }} />
         <p className="abs r150 white nowrap" style={{ left: "50%", top: U(716), transform: "translateX(-50%)" }} data-t-rise>
           <span className="mask"><span>{s.tech.word}</span></span>
         </p>
@@ -182,19 +187,21 @@ export function SpecialtyPage({ s }: { s: Specialty }) {
 
       {/* C08 — Technology: pinned scroll-spy */}
       <section className="sec sp-tech flow" data-tech aria-labelledby="tech-h">
-        <p className="abs desk" style={{ ...at(96, 400), fontSize: U(72), lineHeight: 0.96, letterSpacing: "-0.03em" }}>
+        <p className="abs desk serif" style={{ ...at(80, 380), fontSize: U(110), lineHeight: 0.96, letterSpacing: "-0.03em" }}>
           <span className="counter"><span data-tech-count>01</span></span>
         </p>
-        <p className="abs lbl desk" style={{ ...at(186, 452), color: "var(--stone)" }}>/ 0{s.tech.items.length}</p>
-        <div className="abs" style={{ ...at(380, 200, 380, 500), overflow: "hidden" }}>
+        <p className="abs lbl desk" style={{ ...at(214, 456), color: "var(--stone)" }}>/ 0{s.tech.items.length}</p>
+        <div className="abs" style={{ ...at(300, 130, 480, 640), overflow: "hidden" }}>
           {s.tech.photos.map((p, i) => (
             <div key={p + i} className="tech-photo" data-tech-photo>
-              <Pic src={p} sizes="(max-width:1023px) 100vw, 27vw" />
+              <Pic src={p} sizes="(max-width:1023px) 100vw, 34vw" />
             </div>
           ))}
         </div>
-        <div className="abs" style={at(860, 200, 520)}>
-          <h2 id="tech-h" className="lbl" style={{ color: "var(--stone)", marginBottom: U(12) }}>{s.tech.label}</h2>
+        <div className="abs" style={at(840, 130, 560)}>
+          <h2 id="tech-h" className="lbl tech-label" style={{ color: "var(--stone)" }}>{s.tech.label}</h2>
+          <div className="tech-window" data-tech-window>
+          <div className="tech-list" data-tech-list>
           {s.tech.items.map((t, i) => (
             <div key={t.title} className={`tech-item${i === 0 ? " is-on" : ""}`} style={{ position: "relative", left: 0 }} data-tech-item={i}>
               <p className="tech-item__t">{t.title}</p>
@@ -204,7 +211,8 @@ export function SpecialtyPage({ s }: { s: Specialty }) {
               </div>
             </div>
           ))}
-          {s.tech.verify && <span className="verify" style={{ marginTop: U(36) }}>{s.tech.verify}</span>}
+          </div>
+          </div>
         </div>
       </section>
 
@@ -222,14 +230,13 @@ export function SpecialtyPage({ s }: { s: Specialty }) {
         </h2>
         {[0, 1, 2].map((i) => (
           <div key={i} className="abs" style={at(40 + i * 460, 980, 420)} data-t-up>
-            <p style={{ fontSize: U(32), fontWeight: 500, lineHeight: 1.4, letterSpacing: "-0.01em" }}>{i === 0 ? s.team.lead.name : s.team.otherName}</p>
+            <p className="serif" style={{ fontSize: U(32), fontWeight: 500, lineHeight: 1.4, letterSpacing: "-0.01em" }}>{i === 0 ? s.team.lead.name : s.team.otherName}</p>
             <p className="b15 w60" style={{ marginTop: U(12) }}>{i === 0 ? s.team.lead.role : "[Specialty to confirm]"}</p>
             <p className="b15" style={{ marginTop: U(22), color: "rgba(255,255,255,.8)", width: U(400) }}>[Two-line bio — training, years in practice and focus, written with the specialist.]</p>
             <div style={{ height: 1, background: "rgba(255,255,255,.18)", marginTop: U(48), width: U(400) }} />
           </div>
         ))}
-        <span className="abs verify" style={at(40, 1190)}>VERIFY — names, consent &amp; credentials</span>
-        <p className="abs" style={{ ...at(40, 1300), fontSize: U(32), fontWeight: 500, lineHeight: 1.2, letterSpacing: "-0.01em", whiteSpace: "pre-line" }} data-t-up>
+        <p className="abs serif" style={{ ...at(40, 1300), fontSize: U(32), fontWeight: 500, lineHeight: 1.2, letterSpacing: "-0.01em", whiteSpace: "pre-line" }} data-t-up>
           {"Specialists who review your case\nbefore you book a flight."}
         </p>
         <a className="abs btn btn--glass" style={{ right: U(40), top: U(1316) }} href="/#doctors">Meet the specialists</a>
@@ -237,23 +244,23 @@ export function SpecialtyPage({ s }: { s: Specialty }) {
 
       {/* C10 — Why Afiya: orbit lines */}
       <section className="sec sp-why flow" data-why aria-label="Why Afiya">
-        <img className="abs orbit-c" src="/t/ui/5df09.svg" alt="" style={at(-80, 40, 820, 820)} data-orbit-l />
-        <img className="abs orbit-c" src="/t/ui/5df09.svg" alt="" style={at(700, 40, 820, 820)} data-orbit-r />
-        <p className="abs r104" style={at(40, 318)} data-why-l>We are here</p>
-        <p className="abs r104" style={{ right: U(40), top: U(318) }} data-why-r>to bring</p>
-        <p className="abs lbl desk" style={{ ...at(680, 354, 80), textAlign: "center", color: "rgba(255,255,255,.7)" }}>
-          Why
-          <br />
-          Afiya?
-        </p>
-        <p className="abs r104 nowrap" style={{ left: "50%", top: U(432), transform: "translateX(-50%)" }} data-why-b>{s.why}</p>
+        <div className="why-stage" data-why-stage>
+          <img className="abs orbit-c" src="/t/ui/5df09.svg" alt="" style={at(-450, 450, 900, 900)} data-orbit-l />
+          <img className="abs orbit-c" src="/t/ui/5df09.svg" alt="" style={at(990, 450, 900, 900)} data-orbit-r />
+          <p className="abs r104" style={at(40, 560)} data-why-l>We are <em>here</em></p>
+          <p className="abs r104" style={{ right: U(40), top: U(560) }} data-why-r>to <em>bring</em></p>
+          <p className="abs lbl desk" style={{ ...at(680, 596, 80), textAlign: "center", color: "rgba(255,255,255,.7)" }} data-why-c>
+            Why
+            <br />
+            Afiya?
+          </p>
+          <p className="abs r104 nowrap" style={{ left: "50%", top: U(674), transform: "translateX(-50%)" }} data-why-b>{s.why}</p>
+          <Balls items={balls} />
+        </div>
       </section>
 
       {/* C11 — Patient stories: arc + quote */}
       <section className="sec sp-stories flow" data-stories aria-labelledby="stories-h">
-        <svg className="abs arc" viewBox="0 0 1720 1720" style={at(-140, -1220, 1720, 1720)} aria-hidden>
-          <circle cx="860" cy="860" r="859" fill="none" stroke="rgba(255,255,255,.28)" data-arc />
-        </svg>
         <Stories tags={s.stories.tags} attribution={s.stories.attribution} />
       </section>
 
@@ -266,8 +273,6 @@ export function SpecialtyPage({ s }: { s: Specialty }) {
         <p className="abs lbl desk" style={{ ...at(600, 400, 240), textAlign: "center", color: "rgba(255,255,255,.8)", whiteSpace: "pre-line" }}>{s.closing.label}</p>
         <p className="abs r104 nowrap close-l" style={at(40, 470)} data-close-l>{s.closing.line1}</p>
         <p className="abs r104 nowrap close-r" style={{ right: U(40), top: U(590), textAlign: "right" }} data-close-r>{s.closing.line2}</p>
-        <img className="abs dome" src="/t/ui/49c2b.svg" alt="" style={at(-580, 750, 2600, 2600)} data-dome />
-        <img className="abs dome" src="/t/ui/7ca18.png" alt="" style={{ ...at(690, 792, 60, 60), borderRadius: "50%", objectFit: "cover" }} data-dome-logo />
       </section>
 
       {/* C13 — All specialties (index) */}
@@ -291,7 +296,7 @@ export function SpecialtyPage({ s }: { s: Specialty }) {
             <a key={t} href="#" aria-label={`${l} (link to confirm)`} style={{ width: U(48), height: U(48), borderRadius: "50%", border: "1px solid rgba(255,255,255,.4)", display: "grid", placeItems: "center", fontSize: U(13), fontWeight: 500 }}>{t}</a>
           ))}
         </div>
-        <h2 id="book-h" className="abs" style={{ ...at(720, 80, 680), fontSize: U(52), lineHeight: 1.05, letterSpacing: "-0.03em", whiteSpace: "pre-line" }}>{s.cta}</h2>
+        <h2 id="book-h" className="abs serif" style={{ ...at(720, 80, 680), fontSize: U(52), lineHeight: 1.05, letterSpacing: "-0.03em", whiteSpace: "pre-line" }}>{s.cta}</h2>
         <BookingForm specialty={s.name} />
         <p className="abs lbl w60" style={at(40, 690)}>Or message us now</p>
         <a className="abs btn btn--glass" style={at(40, 716)} href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>

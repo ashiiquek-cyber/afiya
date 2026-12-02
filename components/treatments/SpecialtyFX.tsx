@@ -3,20 +3,29 @@
 import { useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { CustomEase } from "gsap/CustomEase";
 
 /*
  * Scroll choreography for the specialty template, implementing the Figma interaction notes
  * C01–C14 (and the reference: aventuradentalarts.com). Pins and scrubs run from 1024px up;
  * below that, sections stack and only simple reveals play. Reduced motion: nothing moves.
  */
-const EXPO = "expo.out";
+// ADA's "default-ease" curve (cubic-bezier .24,1,.36,1) — used for every non-scrubbed motion
+const EXPO = "default-ease";
 const unit = () => Math.min(innerWidth, 1920) / 1440;
 const q = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => Array.from(r.querySelectorAll<T>(s));
+// Lenis owns scrolling; native smooth-scroll would fight it
+const goTo = (top: number) => {
+  const l = (window as unknown as { __lenis?: { scrollTo: (y: number, o?: object) => void } }).__lenis;
+  if (l) l.scrollTo(top, { duration: 1.2 });
+  else window.scrollTo({ top, behavior: "smooth" });
+};
 const one = (s: string) => document.querySelector<HTMLElement>(s);
 
 export default function SpecialtyFX() {
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
+    gsap.registerPlugin(ScrollTrigger, CustomEase);
+    CustomEase.create("default-ease", "0.24, 1, 0.36, 1");
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
       q(".sp-area__title, .sp-area__col, .sp-area__photo").forEach((e) => (e.style.opacity = "1"));
       return;
@@ -64,7 +73,7 @@ function hero() {
   if (!sec) return;
   const tl = gsap.timeline({
     defaults: { ease: "none" },
-    scrollTrigger: { trigger: sec, start: "top top", end: () => `+=${innerHeight}`, pin: true, scrub: 1, anticipatePin: 1 },
+    scrollTrigger: { trigger: sec, start: "top top", end: () => `+=${innerHeight}`, pin: true, scrub: 0.4 },
   });
   tl.fromTo(sec, { "--panel": `${560 * u}px` }, { "--panel": "0px", duration: 1 }, 0)
     .to("[data-hero-obj]", { rotate: -20, scale: 0.8, x: -290 * u, duration: 1 }, 0)
@@ -88,7 +97,7 @@ function explore() {
   const tl = gsap.timeline({
     defaults: { ease: "none" },
     scrollTrigger: {
-      trigger: sec, start: "top top", end: () => `+=${innerHeight * 3}`, pin: true, scrub: 1, anticipatePin: 1,
+      trigger: sec, start: "top top", end: () => `+=${innerHeight}`, pin: true, scrub: 0.4,
       onUpdate: (self) => count && (count.textContent = `0${Math.min(4, Math.floor(self.progress * 4) + 1)}`),
     },
   });
@@ -110,7 +119,7 @@ function sequence() {
   const tl = gsap.timeline({
     defaults: { ease: "none" },
     scrollTrigger: {
-      trigger: sec, start: "top top", end: () => `+=${innerHeight * 2}`, pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true,
+      trigger: sec, start: "top top", end: () => `+=${innerHeight * 1.5}`, pin: true, scrub: 0.4, invalidateOnRefresh: true,
       onUpdate: (self) => ticks.forEach((t, i) => t.classList.toggle("is-on", i === Math.min(3, Math.floor(self.progress * 4)))),
     },
   });
@@ -127,10 +136,10 @@ function statement() {
   if (!box) return;
   gsap.to(q(".word", box), {
     opacity: 1, ease: "none", stagger: 0.1,
-    scrollTrigger: { trigger: box, start: "top 60%", end: "bottom 45%", scrub: true },
+    scrollTrigger: { trigger: box, start: "top 60%", end: "bottom 45%", scrub: 0.4 },
   });
   gsap.fromTo("[data-portrait]", { scale: 0.6, transformOrigin: "50% 0%" }, {
-    scale: 1, ease: "none", scrollTrigger: { trigger: "[data-statement]", start: "top 90%", end: "top 15%", scrub: true },
+    scale: 1, ease: "none", scrollTrigger: { trigger: "[data-statement]", start: "top 90%", end: "top 15%", scrub: 0.4 },
   });
   gsap.from("[data-facts] > *", { opacity: 0, y: 24, duration: 0.8, ease: EXPO, stagger: 0.08, scrollTrigger: { trigger: "[data-facts]", start: "top 95%", once: true } });
 }
@@ -144,33 +153,51 @@ function areas() {
   let cur = 0;
   const show = (n: number) => {
     if (n === cur) return;
-    const prev = groups[cur], next = groups[n];
+    const prevIdx = cur;
+    const fwd = n > prevIdx;
     cur = n;
-    gsap.to(prev.querySelector("[data-area-photo]"), { opacity: 0, duration: 0.6, ease: "power2.out" });
-    gsap.fromTo(next.querySelector("[data-area-photo]"), { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 0.9, ease: EXPO });
-    prev.querySelector("[data-area-title]")!.classList.remove("is-on");
-    prev.querySelector("[data-area-col]")!.classList.remove("is-on");
-    gsap.set(prev.querySelectorAll("[data-area-title], [data-area-col]"), { opacity: 0 });
-    const t = next.querySelector("[data-area-title]")!, c = next.querySelector("[data-area-col]")!;
-    t.classList.add("is-on");
-    c.classList.add("is-on");
-    gsap.set(t, { opacity: 1 });
-    gsap.fromTo(t.querySelectorAll(".mask > span"), { yPercent: 110 }, { yPercent: 0, duration: 0.9, ease: EXPO, stagger: 0.08 });
-    gsap.fromTo(c, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7, ease: EXPO, delay: 0.1 });
+    groups.forEach((g, i) => {
+      const ph = g.querySelector<HTMLElement>("[data-area-photo]")!;
+      const t = g.querySelector<HTMLElement>("[data-area-title]")!;
+      const c = g.querySelector<HTMLElement>("[data-area-col]")!;
+      const masks = t.querySelectorAll(".mask > span");
+      // Kill anything still running on this group first — a fast scroll otherwise lets an old
+      // fade-in finish after the new state has started and the two columns draw on top of each other.
+      gsap.killTweensOf([ph, t, c, masks]);
+      if (i === n) {
+        t.classList.add("is-on");
+        c.classList.add("is-on");
+        // ADA-style wipe: the next photo is drawn over the previous one
+        gsap.set(ph, { zIndex: 2, opacity: 1 });
+        gsap.fromTo(ph, { clipPath: fwd ? "inset(0% 0% 100% 0%)" : "inset(100% 0% 0% 0%)", scale: 1.08 }, {
+          clipPath: "inset(0% 0% 0% 0%)", scale: 1, duration: 1.2, ease: EXPO,
+          onComplete: () => { gsap.set(groups[prevIdx].querySelector("[data-area-photo]"), { opacity: 0, zIndex: 0 }); },
+        });
+        gsap.set(t, { opacity: 1 });
+        gsap.fromTo(masks, { yPercent: 110 }, { yPercent: 0, duration: 0.9, ease: EXPO, stagger: 0.08 });
+        gsap.fromTo(c, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7, ease: EXPO, delay: 0.1 });
+      } else {
+        t.classList.remove("is-on");
+        c.classList.remove("is-on");
+        gsap.set([t, c], { opacity: 0 });
+        if (i === prevIdx) gsap.set(ph, { zIndex: 1 }); // stays visible under the wipe, then clears
+        else gsap.set(ph, { opacity: 0, zIndex: 0, clipPath: "none" });
+      }
+    });
     idx.forEach((b, i) => b.classList.toggle("is-on", i === n));
   };
   const st = ScrollTrigger.create({
-    trigger: sec, start: "top top", end: () => `+=${innerHeight * 2}`, pin: true, anticipatePin: 1,
+    trigger: sec, start: "top top", end: () => `+=${innerHeight * 2.5}`, pin: true,
     onUpdate: (self) => show(Math.min(2, Math.floor(self.progress * 3))),
   });
   idx.forEach((b, i) =>
-    b.addEventListener("click", () => window.scrollTo({ top: st.start + ((st.end - st.start) * (i + 0.5)) / 3, behavior: "smooth" })),
+    b.addEventListener("click", () => goTo(st.start + ((st.end - st.start) * (i + 0.5)) / 3)),
   );
   // callouts in C02 jump to an area of care
   q<HTMLAnchorElement>("[data-callout]").forEach((a, i) =>
     a.addEventListener("click", (e) => {
       e.preventDefault();
-      window.scrollTo({ top: st.start + ((st.end - st.start) * (Math.min(i, 2) + 0.5)) / 3, behavior: "smooth" });
+      goTo(st.start + ((st.end - st.start) * (Math.min(i, 2) + 0.5)) / 3);
     }),
   );
 }
@@ -182,11 +209,11 @@ function technology() {
   if (reveal) {
     gsap.to("[data-reveal-photo]", {
       clipPath: "inset(0% 0% 35% 0%)", yPercent: 20, ease: "none",
-      scrollTrigger: { trigger: reveal, start: "top top", end: "bottom top", scrub: true },
+      scrollTrigger: { trigger: reveal, start: "top top", end: "bottom top", scrub: 0.4 },
     });
   }
   q("[data-drift] .mask").forEach((m, i) =>
-    gsap.fromTo(m, { x: (i % 2 ? 40 : -40) * u }, { x: (i % 2 ? -40 : 40) * u, ease: "none", scrollTrigger: { trigger: m, start: "top bottom", end: "bottom top", scrub: true } }),
+    gsap.fromTo(m, { x: (i % 2 ? 40 : -40) * u }, { x: (i % 2 ? -40 : 40) * u, ease: "none", scrollTrigger: { trigger: m, start: "top bottom", end: "bottom top", scrub: 0.4 } }),
   );
   const sec = one("[data-tech]");
   if (!sec) return;
@@ -194,8 +221,14 @@ function technology() {
   const photos = q("[data-tech-photo]", sec);
   const count = one("[data-tech-count]");
   let cur = 0;
+  const list = one("[data-tech-list]");
+  // collapsed row height (every item except the first starts collapsed)
+  const rowH = () => (items.length > 1 ? items[1].offsetHeight : 0);
+  const slide = (n: number, fast = false) =>
+    list && gsap.to(list, { y: -n * rowH(), duration: fast ? 0 : 0.9, ease: "default-ease", overwrite: true });
   const show = (n: number) => {
     if (n === cur) return;
+    slide(n);
     items.forEach((it, i) => it.classList.toggle("is-on", i === n));
     gsap.set(photos, { zIndex: 0 });
     gsap.set(photos[n], { zIndex: 2 });
@@ -207,28 +240,34 @@ function technology() {
     cur = n;
   };
   const st = ScrollTrigger.create({
-    trigger: sec, start: "top top", end: () => `+=${innerHeight * 3}`, pin: true, anticipatePin: 1,
+    trigger: sec, start: "top top", end: () => `+=${innerHeight * 2}`, pin: true,
     onUpdate: (self) => show(Math.min(items.length - 1, Math.floor(self.progress * items.length))),
   });
   items.forEach((it, i) =>
-    it.addEventListener("click", () => window.scrollTo({ top: st.start + ((st.end - st.start) * (i + 0.5)) / items.length, behavior: "smooth" })),
+    it.addEventListener("click", () => goTo(st.start + ((st.end - st.start) * (i + 0.5)) / items.length)),
   );
 }
 
-/* C10 — pinned 150vh: circles turn ±40° and slide together; words slide in from the edges */
+/* C10 — ADA's "why" scene. The stage sticks (CSS) with its bottom on the viewport bottom, so the headline scrolls away
+   by itself. While the section scrolls in, the left ring turns 90°, grows 1.8× and becomes the bowl and the right ring
+   lifts out of the way; once the stage has locked the balls drop (physics in Balls) and the page holds one screen. */
 function why() {
   const sec = one("[data-why]");
   if (!sec) return;
   const u = unit();
-  gsap.timeline({
+  const lock = () => `top ${innerHeight - 1350 * u}px`; // section top where the sticky stage takes hold
+  const tl = gsap.timeline({
     defaults: { ease: "none" },
-    scrollTrigger: { trigger: sec, start: "top top", end: () => `+=${innerHeight * 0.5}`, pin: true, scrub: 1, anticipatePin: 1 },
-  })
-    .fromTo("[data-orbit-l]", { x: -260 * u, rotate: 0 }, { x: 0, rotate: -40 }, 0)
-    .fromTo("[data-orbit-r]", { x: 260 * u, rotate: 0 }, { x: 0, rotate: 40 }, 0)
-    .fromTo("[data-why-l]", { x: -420 * u, opacity: 0 }, { x: 0, opacity: 1 }, 0)
-    .fromTo("[data-why-r]", { x: 420 * u, opacity: 0 }, { x: 0, opacity: 1 }, 0)
-    .fromTo("[data-why-b]", { y: 60 * u, opacity: 0 }, { y: 0, opacity: 1 }, 0.25);
+    scrollTrigger: { trigger: sec, start: "top 75%", end: lock, scrub: 0.4, invalidateOnRefresh: true },
+  });
+  tl.fromTo("[data-orbit-l]", { x: 0, y: 0, scale: 1, rotate: 0 }, { x: 720 * u, y: -376 * u, scale: 1.8, rotate: 90, ease: "power2.inOut" }, 0)
+    .fromTo("[data-orbit-r]", { x: 0, y: 0, rotate: 0, opacity: 1 }, { x: -720 * u, y: -450 * u, rotate: 90, ease: "power2.inOut" }, 0)
+    .to("[data-orbit-r]", { opacity: 0, duration: 0.25 }, 0.75);
+  ScrollTrigger.create({
+    trigger: sec, start: () => `top ${innerHeight - 1350 * u + innerHeight * 0.35}px`,
+    onEnter: () => dispatchEvent(new Event("afiya:drop")),
+    onLeaveBack: () => dispatchEvent(new Event("afiya:undrop")),
+  });
 }
 
 /* C12 — headline halves slide in from the edges; the dark dome rises and the logo fades in */
@@ -236,12 +275,9 @@ function closing() {
   const sec = one("[data-close]");
   if (!sec) return;
   const u = unit();
-  gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: sec, start: "top 85%", end: "top top", scrub: 1 } })
+  gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: sec, start: "top 85%", end: "top top", scrub: 0.4 } })
     .fromTo("[data-close-l]", { x: -300 * u }, { x: 0 }, 0)
     .fromTo("[data-close-r]", { x: 300 * u }, { x: 0 }, 0);
-  gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: sec, start: "top top", end: "bottom top", scrub: 1 } })
-    .fromTo("[data-dome]", { y: 0 }, { y: -320 * u }, 0)
-    .fromTo("[data-dome-logo]", { y: 0, opacity: 0 }, { y: -320 * u, opacity: 1 }, 0);
 }
 
 /* reveals, parallax, letters, arc, index rows (all sizes) */
@@ -249,18 +285,14 @@ function common() {
   q("[data-parallax]").forEach((el) => {
     const f = parseFloat(el.dataset.parallax || "0");
     const sec = el.closest("section")!;
-    gsap.fromTo(el, { yPercent: -f * 50 }, { yPercent: f * 50, ease: "none", scrollTrigger: { trigger: sec, start: "top bottom", end: "bottom top", scrub: true } });
+    gsap.fromTo(el, { yPercent: -f * 50 }, { yPercent: f * 50, ease: "none", scrollTrigger: { trigger: sec, start: "top bottom", end: "bottom top", scrub: 0.4 } });
   });
   q("[data-letters]").forEach((h) => {
     const text = h.textContent || "";
     h.innerHTML = `<span class="mask" style="display:inline-block">${[...text].map((ch) => `<span style="display:inline-block">${ch === " " ? "&nbsp;" : ch}</span>`).join("")}</span>`;
     gsap.from(h.querySelectorAll(".mask > span"), { yPercent: 110, duration: 0.9, ease: EXPO, stagger: 0.025, scrollTrigger: { trigger: h, start: "top 80%", once: true } });
   });
-  const arc = document.querySelector<SVGCircleElement>("[data-arc]");
-  if (arc) {
-    const len = 2 * Math.PI * 859;
-    gsap.fromTo(arc, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 2.2, ease: "power2.inOut", scrollTrigger: { trigger: "[data-stories]", start: "top 70%", once: true } });
-  }
   const rows = q("[data-ix]");
   if (rows.length) gsap.from(rows, { opacity: 0, y: 16, duration: 0.6, ease: EXPO, stagger: 0.03, scrollTrigger: { trigger: rows[0], start: "top 85%", once: true } });
 }
+

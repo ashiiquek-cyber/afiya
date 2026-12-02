@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { at } from "@/lib/pos";
@@ -11,10 +11,10 @@ const TABS = [
   { id: "specialties", label: "Specialties", cat: "Specialty" },
   { id: "wellness", label: "Wellness", cat: "Wellness" },
   { id: "support", label: "Hospital support", cat: "Hospital support" },
+  { id: "dental", label: "Dental", slug: "dentistry" },
 ] as const;
 type TabId = (typeof TABS)[number]["id"];
 
-const useIso = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const desktop = () => typeof window !== "undefined" && window.matchMedia("(min-width: 1024px)").matches;
 
@@ -34,20 +34,14 @@ export function OverviewBody({ items }: { items: Specialty[] }) {
   return (
     <>
       <Header tab={tab} onTab={choose} />
-      <Orbit items={items} />
+      {tab === "all" && <Orbit items={items} />}
       <Grid items={items} tab={tab} />
     </>
   );
 }
 
-/* T01 — Header + filter tabs (underline slides to the active tab) */
+/* T01 — Header + specialty filters */
 function Header({ tab, onTab }: { tab: TabId; onTab: (t: TabId) => void }) {
-  const tabsRef = useRef<HTMLDivElement>(null);
-  const [bar, setBar] = useState({ left: 0, width: 0 });
-  useIso(() => {
-    const el = tabsRef.current?.querySelector<HTMLElement>(`[data-tab="${tab}"]`);
-    if (el) setBar({ left: el.offsetLeft, width: el.offsetWidth });
-  }, [tab]);
   return (
     <section className="sec ov-head flow" aria-labelledby="ov-h">
       <p className="abs lbl" style={{ ...at(80, 150), color: "var(--stone)", whiteSpace: "pre", lineHeight: 1.2 }}>
@@ -62,15 +56,13 @@ function Header({ tab, onTab }: { tab: TabId; onTab: (t: TabId) => void }) {
         coordinated end-to-end by Afiya.
       </p>
       <div className="abs" style={at(80, 480, 1280)}>
-        <div className="ov-tabs" role="tablist" aria-label="Filter specialties" ref={tabsRef}>
+        <div className="ov-tabs" role="group" aria-label="Filter specialties">
           {TABS.map((t) => (
-            <button key={t.id} role="tab" data-tab={t.id} aria-selected={tab === t.id} onClick={() => onTab(t.id)}>
+            <button key={t.id} type="button" aria-pressed={tab === t.id} aria-controls="specialty-results" onClick={() => onTab(t.id)}>
               {t.label}
             </button>
           ))}
-          <span className="ov-tabs__bar" style={{ left: bar.left, width: bar.width }} />
         </div>
-        <div style={{ height: 1, background: "var(--sand)", marginTop: -1 }} />
       </div>
     </section>
   );
@@ -201,45 +193,29 @@ function Orbit({ items }: { items: Specialty[] }) {
 /* T03 — All 26 specialties grid: rise-in, floating objects, 3D hover tilt, filter */
 function Grid({ items, tab }: { items: Specialty[]; tab: TabId }) {
   const root = useRef<HTMLDivElement>(null);
-  const first = useRef(true);
+  const filter = TABS.find((option) => option.id === tab);
+  const visible = items.filter((item) => {
+    if (filter && "cat" in filter) return item.category === filter.cat;
+    if (filter && "slug" in filter) return item.slug === filter.slug;
+    return true;
+  });
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
-    const cards = gsap.utils.toArray<HTMLElement>(".ov-card", root.current);
-    if (reduced()) return;
-    gsap.set(cards, { opacity: 0, y: 90, scale: 0.9 });
-    const bt = ScrollTrigger.batch(cards, {
-      start: "top 92%",
-      once: true,
-      onEnter: (els) =>
-        gsap.to(els, {
-          opacity: 1, y: 0, scale: 1, duration: 0.9, ease: "expo.out",
-          stagger: (i, el) => ((Number((el as HTMLElement).dataset.col) || 0) * 0.07 + Math.floor(i / 4) * 0.18),
+    const ctx = gsap.context(() => {
+      if (reduced() || tab !== "all") return;
+      const cards = gsap.utils.toArray<HTMLElement>(".ov-card", root.current);
+      ScrollTrigger.batch(cards, {
+        start: "top 92%",
+        once: true,
+        onEnter: (elements) => gsap.from(elements, {
+          opacity: 0, y: 28, duration: 0.65, ease: "expo.out", stagger: 0.06,
         }),
+      });
     });
-    return () => bt.forEach((t) => t.kill());
-  }, []);
-
-  // Filter: leaving cards fade/scale 0.96, entering fade up 16px with a 60ms stagger
-  useEffect(() => {
-    if (first.current) {
-      first.current = false;
-      return;
-    }
-    const cat = TABS.find((t) => t.id === tab) as { cat?: string };
-    const cards = gsap.utils.toArray<HTMLElement>(".ov-card", root.current);
-    const keep = (c: HTMLElement) => !cat.cat || c.dataset.cat === cat.cat;
-    const leaving = cards.filter((c) => !c.classList.contains("is-out") && !keep(c));
-    gsap.to(leaving, {
-      opacity: 0, scale: 0.96, duration: reduced() ? 0 : 0.25,
-      onComplete: () => {
-        cards.forEach((c) => c.classList.toggle("is-out", !keep(c)));
-        const shown = cards.filter(keep);
-        gsap.fromTo(shown, { opacity: 0, y: 16, scale: 1 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out", stagger: 0.06 });
-        ScrollTrigger.refresh();
-      },
-    });
-  }, [tab]);
+    ScrollTrigger.refresh();
+    return () => ctx.revert();
+  }, [items, tab]);
 
   const tilt = (e: React.PointerEvent<HTMLAnchorElement>) => {
     if (reduced() || e.pointerType !== "mouse") return;
@@ -250,18 +226,16 @@ function Grid({ items, tab }: { items: Specialty[]; tab: TabId }) {
   const untilt = (e: React.PointerEvent<HTMLAnchorElement>) => (e.currentTarget.style.transform = "");
 
   return (
-    <section className="ov-grid-sec" aria-labelledby="grid-h">
+    <section id="specialty-results" className="ov-grid-sec" aria-labelledby="grid-h">
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 24, flexWrap: "wrap", marginBottom: "calc(var(--u) * 56)" }}>
         <h2 id="grid-h" className="r56" style={{ fontWeight: 500, letterSpacing: 0 }}>Choose your specialty</h2>
-        <p style={{ width: "min(100%, calc(var(--u) * 420))", fontSize: "max(15px, calc(var(--u) * 17))", lineHeight: 1.53, color: "rgba(11,26,26,.65)" }}>
-          25+ specialties · Wellness · Hospital support.
-          <br />
-          Every page opens with its own live 3D object.
+        <p role="status" style={{ fontSize: "max(15px, calc(var(--u) * 17))", lineHeight: 1.53, color: "rgba(11,26,26,.65)" }}>
+          {visible.length} {visible.length === 1 ? "result" : "results"}
         </p>
       </div>
       <div className="ov-grid" ref={root}>
-        {items.map((s, i) => (
-          <a key={s.slug} className="ov-card" href={`/treatments/${s.slug}`} data-cat={s.category} data-col={i % 4} onPointerMove={tilt} onPointerLeave={untilt} aria-label={s.cardTitle}>
+        {visible.map((s) => (
+          <a key={s.slug} className="ov-card" href={`/treatments/${s.slug}`} onPointerMove={tilt} onPointerLeave={untilt} aria-label={s.cardTitle}>
             <div className="ov-card__stage">
               <img className="ov-card__glow" src="/t/ui/90114.svg" alt="" />
               <div className="ov-card__obj">

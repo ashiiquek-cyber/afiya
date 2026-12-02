@@ -76,8 +76,14 @@ export function Stories({ tags, attribution }: { tags: string[]; attribution: st
       <div className="abs" style={at(820, 620, 560)} ref={quote} aria-live="polite">
         <p className="m24">“[Patient quote, collected with written consent: two to four sentences about the care, the team and the trip.]”</p>
         <p className="b14 w60" style={{ marginTop: U(20) }}>{`${base} ${tags[i]}`}</p>
-        <span className="verify" style={{ marginTop: U(22) }}>VERIFY — real patient story needed</span>
       </div>
+      <button className="abs story-dial" style={at(40, 540, 104, 104)} onClick={() => setI((x) => (x - 1 + tags.length) % tags.length)} aria-label="Previous patient story">
+        <svg viewBox="0 0 104 104" aria-hidden>
+          <circle cx="52" cy="52" r="51" className="story-dial__track" />
+          <circle key={i} cx="52" cy="52" r="51" className="story-dial__ring" pathLength={1} />
+        </svg>
+        <span aria-hidden>←</span>
+      </button>
       <p className="abs lbl w60" style={at(1359, 850)}>{`0${i + 1} / 0${tags.length}`}</p>
     </div>
   );

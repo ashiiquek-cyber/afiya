@@ -8,6 +8,7 @@ const EARTH_RADIUS = 1;
 const VIEW_LATITUDE = 17;
 const VIEW_LONGITUDE = 55;
 const MAP = "/assets/globe/earth-map.webp";
+const MAP_COLOR = "/assets/globe/earth-map-color.webp"; // natural colours, used on the treatment pages
 
 function geographicPoint(latitude: number, longitude: number) {
   const lat = THREE.MathUtils.degToRad(latitude);
@@ -116,13 +117,25 @@ export default function GlobeScene({
     const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 30);
     const keyLight = new THREE.DirectionalLight(0xfff8f3, 2.5);
     const rimLight = new THREE.DirectionalLight(0xfff8f3, 0.48);
-    scene.add(keyLight, rimLight, new THREE.AmbientLight(0xffffff, 0.7));
+    scene.add(keyLight, rimLight, new THREE.AmbientLight(0xffffff, host.closest(".tr") ? 1.5 : 0.7));
 
     // The Natural Earth map is equirectangular, with its seam at 180°.
     const globeGeometry = new THREE.SphereGeometry(EARTH_RADIUS, 96, 64);
     const globeMaterial = new THREE.MeshStandardMaterial({ roughness: 0.96 });
     const globe = new THREE.Mesh(globeGeometry, globeMaterial);
     scene.add(globe);
+    if (host.closest(".tr")) {
+      // soft teal atmosphere hugging the limb, so the earth sits in the page's green theme
+      const atmosphere = new THREE.Mesh(
+        new THREE.SphereGeometry(EARTH_RADIUS * 1.12, 64, 48),
+        new THREE.ShaderMaterial({
+          transparent: true, side: THREE.BackSide, depthWrite: false, blending: THREE.AdditiveBlending,
+          vertexShader: "varying vec3 n; varying vec3 v; void main(){ n = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position,1.0); v = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }",
+          fragmentShader: "varying vec3 n; varying vec3 v; void main(){ float f = pow(clamp(-dot(n, v) * 1.9, 0.0, 1.0), 2.5); gl_FragColor = vec4(0.30, 0.82, 0.76, 1.0) * f * 0.7; }",
+        }),
+      );
+      scene.add(atmosphere);
+    }
 
     const kochi = geographicPoint(KOCHI_AIRPORT.latitude, KOCHI_AIRPORT.longitude);
     const originPoints = CITIES.map(({ latitude, longitude }) => geographicPoint(latitude, longitude));
@@ -147,6 +160,44 @@ export default function GlobeScene({
 
     const planes = [buildPlane(), buildPlane()];
     scene.add(...planes);
+
+    // Treatment pages: no A→B routes — a fleet of planes circles the whole earth on tilted orbits
+    const orbitMode = !!host.closest(".tr");
+    type Orbit = { u: THREE.Vector3; v: THREE.Vector3; speed: number; phase: number; r: number; plane: THREE.Group };
+    const orbits: Orbit[] = [];
+    if (orbitMode) {
+      planes.forEach((p) => (p.visible = false));
+      routeMeshes.forEach((m) => (m.visible = false));
+      markers.forEach((m) => (m.visible = false));
+      const defs = [
+        // inclination°, node°, deg/s (sign = direction), altitude, phase
+        [62, 10, 9, 0.09, 0], [-48, 120, -7, 0.075, 1.4], [20, 250, 11, 0.105, 3.1],
+        [78, 200, -6, 0.085, 4.4], [-25, 60, 8, 0.095, 2.2], [48, 310, -10, 0.07, 5.3],
+      ];
+      for (const [incl, node, speed, alt, phase] of defs.slice(0, 0)) { // treatment pages show the bare earth — no planes or rings
+        const n = new THREE.Vector3(0, 1, 0)
+          .applyAxisAngle(new THREE.Vector3(1, 0, 0), THREE.MathUtils.degToRad(incl))
+          .applyAxisAngle(new THREE.Vector3(0, 1, 0), THREE.MathUtils.degToRad(node));
+        const u = new THREE.Vector3().crossVectors(n, new THREE.Vector3(0.3, 0.9, 0.2)).normalize();
+        const v = new THREE.Vector3().crossVectors(n, u).normalize();
+        const r = EARTH_RADIUS + alt;
+        const ring = new THREE.CatmullRomCurve3(
+          Array.from({ length: 96 }, (_, k) => {
+            const a = (k / 96) * Math.PI * 2;
+            return u.clone().multiplyScalar(Math.cos(a) * r).addScaledVector(v, Math.sin(a) * r);
+          }),
+          true,
+        );
+        const ringMesh = new THREE.Mesh(
+          new THREE.TubeGeometry(ring, 160, 0.0012, 4, true),
+          new THREE.MeshBasicMaterial({ color: 0xebe7e3, transparent: true, opacity: 0.2, depthWrite: false }),
+        );
+        scene.add(ringMesh);
+        const plane = buildPlane();
+        scene.add(plane);
+        orbits.push({ u, v, speed: THREE.MathUtils.degToRad(speed), phase, r, plane });
+      }
+    }
 
     let width = 1;
     let height = 1;
@@ -202,6 +253,25 @@ export default function GlobeScene({
       if (activeRoute.current !== selected) {
         selected = activeRoute.current;
         selectedSince = elapsed;
+      }
+
+      if (orbitMode) {
+        if (!drag) targetLongitude -= delta * 5;
+        orbits.forEach((o) => {
+          const a = o.phase + o.speed * elapsed;
+          const dir = Math.sign(o.speed);
+          o.plane.position.copy(o.u).multiplyScalar(Math.cos(a) * o.r).addScaledVector(o.v, Math.sin(a) * o.r);
+          forward.copy(o.u).multiplyScalar(-Math.sin(a)).addScaledVector(o.v, Math.cos(a)).multiplyScalar(dir).normalize();
+          radialUp.copy(o.plane.position).normalize();
+          planeRight.crossVectors(radialUp, forward).normalize();
+          planeUp.crossVectors(forward, planeRight);
+          o.plane.quaternion.setFromRotationMatrix(orientation.makeBasis(planeRight, planeUp, forward));
+          o.plane.scale.setScalar(0.045 * (width < 480 ? 1.25 : 1));
+        });
+        origin!.hidden = true;
+        destination!.hidden = true;
+        renderer.render(scene, camera);
+        return;
       }
 
       const secondary = selected === CITIES.length - 1 ? 4 : CITIES.length - 1;
@@ -326,11 +396,12 @@ export default function GlobeScene({
     host.addEventListener("lostpointercapture", endDrag);
     host.addEventListener("keydown", onKeyDown);
 
-    const texture = new THREE.TextureLoader().load(MAP, () => {
+    const texture = new THREE.TextureLoader().load(host.closest(".tr") ? MAP_COLOR : MAP, () => {
       if (disposed) return;
       texture.colorSpace = THREE.SRGBColorSpace;
       texture.anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 4);
       globeMaterial.map = texture;
+      if (host.closest(".tr")) globeMaterial.color.setScalar(1.3); // lift the photo to daylight
       globeMaterial.needsUpdate = true;
       loaded = true;
       if (lostContext) return;
