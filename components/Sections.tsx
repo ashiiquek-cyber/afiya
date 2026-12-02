@@ -713,7 +713,7 @@ export function GlobeFooter() {
           {EMAIL}
         </a>
         <br />
-        <a href="tel:" className="b12 bold ulink" style={{ display: "inline-block", marginTop: "calc(var(--u) * 2)" }}>
+        <a href="tel:+918606319909" className="b12 bold ulink" style={{ display: "inline-block", marginTop: "calc(var(--u) * 2)" }}>
           {PHONE_LABEL}
         </a>
         <p className="l10" style={{ marginTop: "calc(var(--u) * 14)" }}>

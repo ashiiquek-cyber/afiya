@@ -97,7 +97,7 @@ export function BookingForm({ specialty }: { specialty: string }) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     const text = `Hello Afiya — ${specialty}. For: ${who}. Name: ${f.get("name")}. WhatsApp: ${f.get("phone")}. ${f.get("msg") || ""}`;
-    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    window.open(`https://wa.me/918606319909?text=${encodeURIComponent(text)}`, "_blank", "noopener");
     setSent(true);
   };
   if (sent)

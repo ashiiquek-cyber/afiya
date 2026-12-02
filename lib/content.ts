@@ -1,10 +1,10 @@
 // Page copy, taken from Figma frame 608:434 (Homepage v13.1 — Flight) and its dev notes.
 // Items marked CONFIRM are not written out in the design and need sign-off from Afiya.
 
-export const WHATSAPP_NUMBER = ""; // CONFIRM: the dev notes say the number is still to be confirmed
+export const WHATSAPP_NUMBER = "918606319909";
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=Hello%20Afiya`;
 export const EMAIL = "care@afiyameditravels.com";
-export const PHONE_LABEL = "[Phone number]";
+export const PHONE_LABEL = "+91 86063 19909";
 
 export const NAV = [
   { label: "Plan your trip", href: "/plan-your-trip", x: 96 },

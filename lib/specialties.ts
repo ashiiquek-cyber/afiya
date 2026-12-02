@@ -74,6 +74,6 @@ export const INDEX_SUPPORT = SPECIALTIES.filter((s) => s.category === "Hospital 
 
 export const CONTACT = {
   email: "care@afiyameditravels.com",
-  phone: "+91 98765 43210", // ◆ unverified in the design
-  whatsapp: "https://wa.me/?text=Hello%20Afiya", // CONFIRM number
+  phone: "+91 86063 19909",
+  whatsapp: "https://wa.me/918606319909?text=Hello%20Afiya",
 };
