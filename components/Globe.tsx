@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { at } from "@/lib/pos";
 import { CITIES } from "@/lib/content";
+import { getCopy, type Lang } from "@/lib/copy";
 
 type Path = { d: string; viewBox: string };
 
@@ -16,11 +17,14 @@ export function GlobeRoller({
   routes,
   boxes,
   orbit,
+  lang = "en",
 }: {
   routes: Record<string, Path>;
   boxes: Record<string, [number, number, number, number]>;
   orbit: Path;
+  lang?: Lang;
 }) {
+  const { ui, cityNames } = getCopy(lang);
   const [active, setActive] = useState(3);
   const [loadScene, setLoadScene] = useState(false);
   const [sceneReady, setSceneReady] = useState(false);
@@ -68,14 +72,14 @@ export function GlobeRoller({
 
   return (
     <>
-      <p className="abs h24 desk" style={at(547, 330)}>Fly from</p>
+      <p className="abs h24 desk" style={at(547, 330)}>{ui.flyFrom}</p>
       <span className="abs desk" style={{ ...at(668, 342, 56, 1), background: "rgba(255,255,255,.4)" }} />
       <img className="abs desk" src="/assets/icons/plane-flyfrom.svg" alt="" style={at(732, 334, 16, 16)} />
       <div
         ref={picker}
         className="abs roller"
         role="group"
-        aria-label="Fly from"
+        aria-label={ui.flyFrom}
         onPointerEnter={() => { paused.current = true; }}
         onPointerLeave={(event) => { paused.current = event.currentTarget.contains(document.activeElement); }}
         onFocus={() => { paused.current = true; }}
@@ -105,20 +109,20 @@ export function GlobeRoller({
                 }}
               >
                 <button onClick={() => setActive(index)} tabIndex={index === active ? 0 : -1} aria-pressed={index === active}>
-                  {option.name}
+                  {cityNames[option.route]}
                 </button>
               </li>
             );
           })}
         </ul>
       </div>
-      <p className="abs l10" style={{ ...at(776, 470), color: "rgba(255,255,255,.6)" }}>to Kochi, Kerala</p>
+      <p className="abs l10" style={{ ...at(776, 470), color: "rgba(255,255,255,.6)" }}>{ui.flyFromTo}</p>
       <svg className="globe__orbit desk" viewBox="0 0 1440 2100" aria-hidden="true">
         <path d={orbit.d} transform="translate(70 1180)" fill="none" stroke="white" strokeOpacity="0.25" vectorEffect="non-scaling-stroke" />
       </svg>
       <div className="abs globe__frame" ref={frame}>
         {!sceneReady && (
-          <div className="globe__fallback" role="img" aria-label={`Globe showing routes from Gulf cities to Kochi, with ${city.name} highlighted`}>
+          <div className="globe__fallback" dir="ltr" role="img" aria-label={ui.globeAlt(cityNames[city.route])}>
             <Image src="/assets/globe/globe.png" alt="" fill sizes="(max-width: 1023px) 100vw, 60vw" className="contain" />
             <svg viewBox="290 1240 860 860" aria-hidden="true">
               {CITIES.map((option, index) => {
@@ -142,12 +146,12 @@ export function GlobeRoller({
                 <circle key={option.route} cx={option.dot[0]} cy={option.dot[1]} r={index === active ? 4 : 2.5} fill="white" />
               ))}
               <circle cx="860" cy="1655" r="5" fill="white" />
-              <text x={city.dot[0] - 8} y={city.dot[1]} textAnchor="end" dominantBaseline="central">{city.name}</text>
-              <text x="872" y="1655" dominantBaseline="central">Kochi · COK</text>
+              <text x={city.dot[0] - 8} y={city.dot[1]} textAnchor="end" dominantBaseline="central">{cityNames[city.route]}</text>
+              <text x="872" y="1655" dominantBaseline="central">{ui.kochi}</text>
             </svg>
           </div>
         )}
-        {loadScene && <GlobeScene active={active} ready={sceneReady} onReadyChange={setSceneReady} />}
+        {loadScene && <GlobeScene active={active} ready={sceneReady} onReadyChange={setSceneReady} originName={cityNames[city.route]} destinationName={ui.kochi} ariaLabel={ui.globeSceneAlt} />}
       </div>
     </>
   );

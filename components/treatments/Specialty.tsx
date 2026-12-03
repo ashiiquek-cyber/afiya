@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { at } from "@/lib/pos";
-import { CONTACT, INDEX_MAIN, INDEX_SUPPORT, INDEX_WELLNESS, type Specialty } from "@/lib/specialties";
+import { CONTACT, getSpecialties, indexGroups, type Specialty } from "@/lib/specialties";
+import { getT } from "@/lib/tcopy";
+import { lp, type Lang } from "@/lib/lang";
 import { BookingForm, Preloader, Stories } from "./SpecialtyClient";
 import { Balls } from "./Balls";
 
@@ -20,15 +22,17 @@ const Pic = ({ src, alt = "", sizes = "100vw", priority }: { src: string; alt?: 
 );
 
 /** Figma frame "<Specialty> — cinematic scroll (v2)", sections C01–C14 + footer. */
-export function SpecialtyPage({ s }: { s: Specialty }) {
+export function SpecialtyPage({ s, lang = "en" }: { s: Specialty; lang?: Lang }) {
+  const t = getT(lang);
+  const { main: INDEX_MAIN, wellness: INDEX_WELLNESS, support: INDEX_SUPPORT } = indexGroups(getSpecialties(lang));
   const beat = s.slug === "cardiology"; // only the heart beats
   const titleLines = lines(s.title).length;
   const titleTop = 450 - (titleLines * s.titleSize * 0.9) / 2;
   // Stat balls that drop into the arc — only figures already in the data
   const balls = [
     ...s.statement.facts.map((f) => ({ label: f.label, value: f.value })),
-    { label: "Areas of care", value: String(s.areas.length) },
-    { label: "Specialties", value: "25+" },
+    { label: t.areasOfCare, value: String(s.areas.length) },
+    { label: t.specialtiesWord, value: t.n25 },
   ];
   const words = (t: string, dim: boolean) =>
     t.split(/(\s+)/).map((w, i) => (/^\s+$/.test(w) ? w : <span key={`${dim}${i}`} className="word" data-dim={dim || undefined}>{w}</span>));
@@ -40,24 +44,24 @@ export function SpecialtyPage({ s }: { s: Specialty }) {
       {/* C01 — Split hero: the object is alive */}
       <section className="sec sp-hero" style={{ background: "var(--ink)" }} data-hero aria-labelledby="sp-h1">
         <div className="sp-hero__panel" data-hero-panel>
-          <p className="abs lbl desk" style={{ ...at(40, 796), color: "rgba(11,26,26,.6)" }}>Treated in:</p>
-          <p className="abs m15 desk" style={{ ...at(40, 818), whiteSpace: "pre" }}>{"Kochi, Kerala\nIndia"}</p>
+          <p className="abs lbl desk" style={{ ...at(40, 796), color: "rgba(11,26,26,.6)" }}>{t.treated}</p>
+          <p className="abs m15 desk" style={{ ...at(40, 818), whiteSpace: "pre" }}>{t.treatedAt}</p>
         </div>
         <img className="abs glow-pulse desk" src="/t/ui/b8c17.svg" alt="" style={at(576, 16, 868, 868)} data-hero-glow />
         <div className="obj" style={at(660, 100, 700, 700)} data-hero-obj>
           <div className={`obj__beat${beat ? " obj__beat--on" : ""}`}>
-            <Image src={s.object} alt={`${s.name} — 3D illustration`} fill sizes="(max-width:1023px) 80vw, 50vw" className="contain" priority />
+            <Image src={s.object} alt={`${s.name} — ${t.illustration}`} fill sizes="(max-width:1023px) 80vw, 50vw" className="contain" priority />
           </div>
         </div>
         <h1 id="sp-h1" className="sp-title sp-title--white" style={{ top: U(titleTop), fontSize: U(s.titleSize) }}>{s.title}</h1>
         <p className="sp-title sp-title--ink desk" aria-hidden style={{ top: U(titleTop), fontSize: U(s.titleSize) }}>{s.title}</p>
         <p className="abs m24 white hero-copy" style={{ ...at(600, 790), whiteSpace: "pre-line" }} data-hero-copy>{s.heroCaption}</p>
-        <p className="abs b15 desk" style={{ ...at(1140, 810, 260), textAlign: "right", color: "rgba(255,255,255,.85)", whiteSpace: "pre-line" }} data-hero-copy>{s.heroNote}</p>
+        <p className="abs b15 desk" style={{ ...at(1140, 810, 260), textAlign: "end", color: "rgba(255,255,255,.85)", whiteSpace: "pre-line" }} data-hero-copy>{s.heroNote}</p>
       </section>
 
       {/* C02 — Object scroll: callouts reveal */}
       <section className="sec sp-explore flow" data-explore aria-labelledby="explore-h">
-        <p className="abs lbl w60" style={at(40, 80)}>Explore</p>
+        <p className="abs lbl w60" style={at(40, 80)}>{t.exploreK}</p>
         <h2 id="explore-h" className="abs r56" style={{ ...at(40, 108, 760), whiteSpace: "pre-line" }}>{s.explore.headline}</h2>
         <img className="abs glow-pulse desk" src="/t/ui/92696.svg" alt="" style={at(328, 168, 784, 784)} />
         <div className="obj" style={at(440, 280, 560, 560)} data-explore-obj>
@@ -68,16 +72,16 @@ export function SpecialtyPage({ s }: { s: Specialty }) {
             const left = c.side === "left";
             return (
               <a key={c.title} href={`#area-${Math.min(i, 2)}`} className="callout" style={{ top: U(c.top) }} data-callout data-side={c.side}>
-                <span className="abs m24" style={{ left: U(left ? 40 : 1060), top: 0, width: U(340), textAlign: left ? "right" : "left" }} data-callout-text>{c.title}</span>
-                <span className="abs b15 w60" style={{ left: U(left ? 40 : 1060), top: U(34), width: U(340), textAlign: left ? "right" : "left" }} data-callout-text>{c.sub}</span>
-                <span className="callout__line" style={{ left: U(c.lineLeft), width: U(c.lineW), ["--from" as string]: left ? "left" : "right" }} data-callout-line />
-                <img className="callout__dot" src="/t/ui/1e708.svg" alt="" style={{ left: U(c.dot) }} />
-                <img className="callout__ring" src="/t/ui/524c4.svg" alt="" style={{ left: U(c.dot - 7.5) }} />
+                <span className="abs m24" style={{ insetInlineStart: U(left ? 40 : 1060), top: 0, width: U(340), textAlign: left ? "end" : "start" }} data-callout-text>{c.title}</span>
+                <span className="abs b15 w60" style={{ insetInlineStart: U(left ? 40 : 1060), top: U(34), width: U(340), textAlign: left ? "end" : "start" }} data-callout-text>{c.sub}</span>
+                <span className="callout__line" style={{ insetInlineStart: U(c.lineLeft), width: U(c.lineW), ["--from" as string]: left !== (lang === "ar") ? "left" : "right" }} data-callout-line />
+                <img className="callout__dot" src="/t/ui/1e708.svg" alt="" style={{ insetInlineStart: U(c.dot) }} />
+                <img className="callout__ring" src="/t/ui/524c4.svg" alt="" style={{ insetInlineStart: U(c.dot - 7.5) }} />
               </a>
             );
           })}
         </div>
-        <p className="abs lbl w60 desk" style={at(670, 920)}>Scroll to explore</p>
+        <p className="abs lbl w60 desk" style={at(670, 920)}>{t.scrollExplore}</p>
         <p className="abs lbl w60 desk" style={at(1359, 920)}>
           <span className="counter"><span data-explore-count>01</span></span> / 04
         </p>
@@ -96,14 +100,14 @@ export function SpecialtyPage({ s }: { s: Specialty }) {
         <p className="abs white seq-title" style={{ ...at(300, 330), fontSize: U(200), lineHeight: 0.96, letterSpacing: "-0.045em", whiteSpace: "nowrap" }} data-seq-title>
           {s.sequence.headline}
         </p>
-        <p className="abs b15 desk" style={{ ...at(1080, 810, 320), textAlign: "right", color: "rgba(255,255,255,.9)", whiteSpace: "pre-line" }}>{s.sequence.caption}</p>
+        <p className="abs b15 desk" style={{ ...at(1080, 810, 320), textAlign: "end", color: "rgba(255,255,255,.9)", whiteSpace: "pre-line" }}>{s.sequence.caption}</p>
         {[0, 1, 2, 3].map((i) => (
-          <span key={i} className={`sp-seq__tick${i === 0 ? " is-on" : ""}`} style={{ left: U(136 + i * 18) }} data-seq-tick />
+          <span key={i} className={`sp-seq__tick${i === 0 ? " is-on" : ""}`} style={{ insetInlineStart: U(136 + i * 18) }} data-seq-tick />
         ))}
       </section>
 
       {/* C04 — Statement: word-by-word fill */}
-      <section className="sec sp-statement flow" data-statement aria-label="Our goal">
+      <section className="sec sp-statement flow" data-statement aria-label={t.goalAria}>
         <p className="abs r64" style={at(40, 214)}>{s.statement.lead}</p>
         <div className="abs" style={{ ...at(400, 214, 300, 380), overflow: "hidden" }} data-portrait>
           <Pic src={s.statement.portrait} sizes="(max-width:1023px) 100vw, 22vw" />
@@ -113,13 +117,13 @@ export function SpecialtyPage({ s }: { s: Specialty }) {
             {words(s.statement.strong, false)}
             {words(s.statement.dim, true)}
           </p>
-          <a className="btn btn--deep" style={{ marginTop: U(48) }} href="/#about">About Afiya</a>
+          <a className="btn btn--deep" style={{ marginTop: U(48) }} href={lp(lang, "/") + "#about"}>{t.aboutAfiya}</a>
         </div>
         <div className="abs fl" style={{ ...at(40, 846), display: "flex", gap: U(20), flexWrap: "wrap" }} data-facts>
           {s.statement.facts.map((f, i) => (
             <div key={f.label} style={{ width: U(220) }}>
               <p className="lbl" style={{ color: "var(--stone)" }}>{f.label}</p>
-              <p style={i === 0 && f.label === "Pricing" ? { fontSize: U(16), fontWeight: 500, lineHeight: 1.3, marginTop: U(8) } : { fontSize: U(26), fontWeight: 500, lineHeight: 1.4, letterSpacing: "-0.01em", marginTop: U(8) }}>{f.value}</p>
+              <p style={i === 0 && (f.label === "Pricing" || f.label === "التكلفة") ? { fontSize: U(16), fontWeight: 500, lineHeight: 1.3, marginTop: U(8) } : { fontSize: U(26), fontWeight: 500, lineHeight: 1.4, letterSpacing: "-0.01em", marginTop: U(8) }}>{f.value}</p>
             </div>
           ))}
         </div>
@@ -138,7 +142,7 @@ export function SpecialtyPage({ s }: { s: Specialty }) {
               <Mask text={a.title} />
             </h3>
             <div className={`sp-area__col${i === 0 ? " is-on" : ""}`} data-area-col>
-              <p className="lbl w60">Our solutions:</p>
+              <p className="lbl w60">{t.solutions}</p>
               <p style={{ fontSize: U(22), fontWeight: 500, lineHeight: 1.3, letterSpacing: "-0.01em", marginTop: U(15) }}>{a.desc}</p>
               <div style={{ display: "flex", gap: U(16), marginTop: U(36) }}>
                 <div style={{ position: "relative", width: U(100), height: U(220), flex: "none" }}>
@@ -155,7 +159,7 @@ export function SpecialtyPage({ s }: { s: Specialty }) {
                   ))}
                 </ul>
               </div>
-              <a className="btn btn--glass" style={{ marginTop: U(208 - 0), float: "right" }} href="#book">{a.cta}</a>
+              <a className="btn btn--glass" style={{ marginTop: U(208 - 0), float: "inline-end" as never }} href="#book">{a.cta}</a>
             </div>
           </div>
         ))}
@@ -202,12 +206,12 @@ export function SpecialtyPage({ s }: { s: Specialty }) {
           <h2 id="tech-h" className="lbl tech-label" style={{ color: "var(--stone)" }}>{s.tech.label}</h2>
           <div className="tech-window" data-tech-window>
           <div className="tech-list" data-tech-list>
-          {s.tech.items.map((t, i) => (
-            <div key={t.title} className={`tech-item${i === 0 ? " is-on" : ""}`} style={{ position: "relative", left: 0 }} data-tech-item={i}>
-              <p className="tech-item__t">{t.title}</p>
-              <span className="tech-item__more">Learn more</span>
+          {s.tech.items.map((ti, i) => (
+            <div key={ti.title} className={`tech-item${i === 0 ? " is-on" : ""}`} style={{ position: "relative", insetInlineStart: 0 }} data-tech-item={i}>
+              <p className="tech-item__t">{ti.title}</p>
+              <span className="tech-item__more">{t.learnMore}</span>
               <div className="tech-item__d">
-                <p>{t.desc}</p>
+                <p>{ti.desc}</p>
               </div>
             </div>
           ))}
@@ -231,28 +235,28 @@ export function SpecialtyPage({ s }: { s: Specialty }) {
         {[0, 1, 2].map((i) => (
           <div key={i} className="abs" style={at(40 + i * 460, 980, 420)} data-t-up>
             <p className="serif" style={{ fontSize: U(32), fontWeight: 500, lineHeight: 1.4, letterSpacing: "-0.01em" }}>{i === 0 ? s.team.lead.name : s.team.otherName}</p>
-            <p className="b15 w60" style={{ marginTop: U(12) }}>{i === 0 ? s.team.lead.role : "[Specialty to confirm]"}</p>
-            <p className="b15" style={{ marginTop: U(22), color: "rgba(255,255,255,.8)", width: U(400) }}>[Two-line bio — training, years in practice and focus, written with the specialist.]</p>
+            <p className="b15 w60" style={{ marginTop: U(12) }}>{i === 0 ? s.team.lead.role : t.specConfirm}</p>
+            <p className="b15" style={{ marginTop: U(22), color: "rgba(255,255,255,.8)", width: U(400) }}>{t.bio}</p>
             <div style={{ height: 1, background: "rgba(255,255,255,.18)", marginTop: U(48), width: U(400) }} />
           </div>
         ))}
         <p className="abs serif" style={{ ...at(40, 1300), fontSize: U(32), fontWeight: 500, lineHeight: 1.2, letterSpacing: "-0.01em", whiteSpace: "pre-line" }} data-t-up>
-          {"Specialists who review your case\nbefore you book a flight."}
+          {t.teamLine}
         </p>
-        <a className="abs btn btn--glass" style={{ right: U(40), top: U(1316) }} href="/#doctors">Meet the specialists</a>
+        <a className="abs btn btn--glass" style={{ insetInlineEnd: U(40), top: U(1316) }} href={lp(lang, "/") + "#doctors"}>{t.meet}</a>
       </section>
 
       {/* C10 — Why Afiya: orbit lines */}
-      <section className="sec sp-why flow" data-why aria-label="Why Afiya">
+      <section className="sec sp-why flow" data-why aria-label={t.whyAria}>
         <div className="why-stage" data-why-stage>
           <img className="abs orbit-c" src="/t/ui/5df09.svg" alt="" style={at(-450, 450, 900, 900)} data-orbit-l />
           <img className="abs orbit-c" src="/t/ui/5df09.svg" alt="" style={at(990, 450, 900, 900)} data-orbit-r />
-          <p className="abs r104" style={at(40, 560)} data-why-l>We are <em>here</em></p>
-          <p className="abs r104" style={{ right: U(40), top: U(560) }} data-why-r>to <em>bring</em></p>
+          <p className="abs r104" style={at(40, 560)} data-why-l>{t.weAre[0]}<em>{t.weAre[1]}</em></p>
+          <p className="abs r104" style={{ insetInlineEnd: U(40), top: U(560) }} data-why-r>{t.toBring[0]}<em>{t.toBring[1]}</em></p>
           <p className="abs lbl desk" style={{ ...at(680, 596, 80), textAlign: "center", color: "rgba(255,255,255,.7)" }} data-why-c>
-            Why
+            {t.whyAfiya[0]}
             <br />
-            Afiya?
+            {t.whyAfiya[1]}
           </p>
           <p className="abs r104 nowrap" style={{ left: "50%", top: U(674), transform: "translateX(-50%)" }} data-why-b>{s.why}</p>
           <Balls items={balls} />
@@ -261,7 +265,7 @@ export function SpecialtyPage({ s }: { s: Specialty }) {
 
       {/* C11 — Patient stories: arc + quote */}
       <section className="sec sp-stories flow" data-stories aria-labelledby="stories-h">
-        <Stories tags={s.stories.tags} attribution={s.stories.attribution} />
+        <Stories tags={s.stories.tags} attribution={s.stories.attribution} lang={lang} />
       </section>
 
       {/* C12 — Closing: split headline, the dome rises */}
@@ -272,42 +276,42 @@ export function SpecialtyPage({ s }: { s: Specialty }) {
         <div className="abs" style={{ inset: 0, background: "linear-gradient(to bottom, rgba(11,26,26,.2), rgba(11,26,26,.6))" }} />
         <p className="abs lbl desk" style={{ ...at(600, 400, 240), textAlign: "center", color: "rgba(255,255,255,.8)", whiteSpace: "pre-line" }}>{s.closing.label}</p>
         <p className="abs r104 nowrap close-l" style={at(40, 470)} data-close-l>{s.closing.line1}</p>
-        <p className="abs r104 nowrap close-r" style={{ right: U(40), top: U(590), textAlign: "right" }} data-close-r>{s.closing.line2}</p>
+        <p className="abs r104 nowrap close-r" style={{ insetInlineEnd: U(40), top: U(590), textAlign: "end" }} data-close-r>{s.closing.line2}</p>
       </section>
 
       {/* C13 — All specialties (index) */}
       <section className="sec sp-index-sec flow" aria-labelledby="ix-h">
-        <h2 id="ix-h" className="abs r56" style={at(40, 96)}>Explore all specialties</h2>
-        <p className="abs b15 desk" style={{ right: U(40), top: U(124), color: "var(--stone)" }}>25+ specialties · Wellness · Hospital support</p>
+        <h2 id="ix-h" className="abs r56" style={at(40, 96)}>{t.allSpecialties}</h2>
+        <p className="abs b15 desk" style={{ insetInlineEnd: U(40), top: U(124), color: "var(--stone)" }}>{t.indexNote}</p>
         {INDEX_MAIN.map((x, i) => (
-          <IxRow key={x.slug} x={x} cur={x.slug === s.slug} left={40 + (i % 4) * 340} top={220 + Math.floor(i / 4) * 60} w={300} />
+          <IxRow key={x.slug} x={x} cur={x.slug === s.slug} left={40 + (i % 4) * 340} top={220 + Math.floor(i / 4) * 60} w={300} lang={lang} />
         ))}
-        <p className="abs lbl" style={{ ...at(40, 616), color: "var(--stone)" }}>Wellness</p>
-        {INDEX_WELLNESS.map((x) => <IxRow key={x.slug} x={x} cur={x.slug === s.slug} left={40} top={640} w={640} />)}
-        <p className="abs lbl" style={{ ...at(720, 616), color: "var(--stone)" }}>Hospital support</p>
-        {INDEX_SUPPORT.map((x) => <IxRow key={x.slug} x={x} cur={x.slug === s.slug} left={720} top={640} w={640} />)}
-        <a className="abs b15" style={{ ...at(40, 744), color: "var(--teal-ink)", fontWeight: 500 }} href="/treatments">← Back to all treatments</a>
+        <p className="abs lbl" style={{ ...at(40, 616), color: "var(--stone)" }}>{t.wellness}</p>
+        {INDEX_WELLNESS.map((x) => <IxRow key={x.slug} x={x} cur={x.slug === s.slug} left={40} top={640} w={640} lang={lang} />)}
+        <p className="abs lbl" style={{ ...at(720, 616), color: "var(--stone)" }}>{t.support}</p>
+        {INDEX_SUPPORT.map((x) => <IxRow key={x.slug} x={x} cur={x.slug === s.slug} left={720} top={640} w={640} lang={lang} />)}
+        <a className="abs b15" style={{ ...at(40, 744), color: "var(--teal-ink)", fontWeight: 500 }} href={lp(lang, "/treatments")}>{t.back}</a>
       </section>
 
       {/* C14 — Book a free consultation */}
       <section id="book" className="sec sp-book flow" aria-labelledby="book-h">
         <div className="abs" style={{ ...at(40, 80), display: "flex", gap: U(12) }}>
-          {[["IG", "Instagram"], ["in", "LinkedIn"], ["YT", "YouTube"]].map(([t, l]) => (
-            <a key={t} href="#" aria-label={`${l} (link to confirm)`} style={{ width: U(48), height: U(48), borderRadius: "50%", border: "1px solid rgba(255,255,255,.4)", display: "grid", placeItems: "center", fontSize: U(13), fontWeight: 500 }}>{t}</a>
+          {[["IG", "Instagram"], ["in", "LinkedIn"], ["YT", "YouTube"]].map(([abbr, l]) => (
+            <a key={abbr} href="#" aria-label={t.social(l)} style={{ width: U(48), height: U(48), borderRadius: "50%", border: "1px solid rgba(255,255,255,.4)", display: "grid", placeItems: "center", fontSize: U(13), fontWeight: 500 }}>{abbr}</a>
           ))}
         </div>
         <h2 id="book-h" className="abs serif" style={{ ...at(720, 80, 680), fontSize: U(52), lineHeight: 1.05, letterSpacing: "-0.03em", whiteSpace: "pre-line" }}>{s.cta}</h2>
-        <BookingForm specialty={s.name} />
-        <p className="abs lbl w60" style={at(40, 690)}>Or message us now</p>
-        <a className="abs btn btn--glass" style={at(40, 716)} href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>
+        <BookingForm specialty={s.name} lang={lang} />
+        <p className="abs lbl w60" style={at(40, 690)}>{t.orMessage}</p>
+        <a className="abs btn btn--glass" style={at(40, 716)} href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer">{t.whatsapp}</a>
       </section>
     </>
   );
 }
 
-function IxRow({ x, cur, left, top, w }: { x: Specialty; cur: boolean; left: number; top: number; w: number }) {
+function IxRow({ x, cur, left, top, w, lang }: { x: Specialty; cur: boolean; left: number; top: number; w: number; lang: Lang }) {
   return (
-    <a className={`ix-row${cur ? " is-current" : ""}`} style={at(left, top, w)} href={`/treatments/${x.slug}`} aria-current={cur ? "page" : undefined} data-ix>
+    <a className={`ix-row${cur ? " is-current" : ""}`} style={at(left, top, w)} href={lp(lang, `/treatments/${x.slug}`)} aria-current={cur ? "page" : undefined} data-ix>
       <span>{x.name}</span>
       <span aria-hidden>{cur ? "●" : "↗"}</span>
     </a>

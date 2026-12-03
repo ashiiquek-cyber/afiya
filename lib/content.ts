@@ -92,11 +92,14 @@ export const slugify = (s: string) =>
 export const HOSPITAL_CITIES = [
   { city: "Kochi", y: 376 },
   { city: "Kozhikode", y: 496 },
-  { city: "Thiruvananthapuram", y: 616 },
+  { city: "Kannur", y: 616 },
+  { city: "Thiruvananthapuram", y: 736 },
 ];
 
 // Positions on the 1440 canvas of the Kerala map section
 export const MAP_POINTS = [
+  { label: "Kannur", kind: "city", dot: [475, 357], line: [401, 363], text: [328, 357], side: "left" },
+  { label: "Wayanad", kind: "stay", dot: [578, 395], line: [590, 399], text: [668, 393], side: "right" },
   { label: "Kozhikode", kind: "city", dot: [535, 447], line: [461, 453], text: [388, 447], side: "left" },
   { label: "Kochi · COK", kind: "city", dot: [604, 639], line: [530, 645], text: [457, 639], side: "left" },
   { label: "Alappuzha", kind: "stay", dot: [616, 703.5], line: [542, 707.5], text: [466, 701.5], side: "left" },

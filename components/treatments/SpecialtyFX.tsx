@@ -13,6 +13,8 @@ import { CustomEase } from "gsap/CustomEase";
 // ADA's "default-ease" curve (cubic-bezier .24,1,.36,1) — used for every non-scrubbed motion
 const EXPO = "default-ease";
 const unit = () => Math.min(innerWidth, 1920) / 1440;
+// -1 on right-to-left pages: every horizontal move and turn mirrors
+const dir = () => (document.querySelector(".tr")?.getAttribute("dir") === "rtl" ? -1 : 1);
 const q = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => Array.from(r.querySelectorAll<T>(s));
 // Lenis owns scrolling; native smooth-scroll would fight it
 const goTo = (top: number) => {
@@ -69,6 +71,7 @@ export default function SpecialtyFX() {
 /* C01 — ivory panel 39% → 0, object turns −20°, scales to 0.8 and moves to centre */
 function hero() {
   const u = unit();
+  const d = dir();
   const sec = one("[data-hero]");
   if (!sec) return;
   const tl = gsap.timeline({
@@ -76,8 +79,8 @@ function hero() {
     scrollTrigger: { trigger: sec, start: "top top", end: () => `+=${innerHeight}`, pin: true, scrub: 0.15 },
   });
   tl.fromTo(sec, { "--panel": `${560 * u}px` }, { "--panel": "0px", duration: 1 }, 0)
-    .to("[data-hero-obj]", { rotate: -20, scale: 0.8, x: -290 * u, duration: 1 }, 0)
-    .to("[data-hero-glow]", { x: -290 * u, scale: 0.85, duration: 1 }, 0)
+    .to("[data-hero-obj]", { rotate: -20 * d, scale: 0.8, x: -290 * u * d, duration: 1 }, 0)
+    .to("[data-hero-glow]", { x: -290 * u * d, scale: 0.85, duration: 1 }, 0)
     .to("[data-hero-copy]", { opacity: 0, y: -20, duration: 0.4 }, 0.5);
 }
 
@@ -86,12 +89,13 @@ function explore() {
   const sec = one("[data-explore]");
   if (!sec) return;
   const u = unit();
+  const d = dir();
   const callouts = q("[data-callout]", sec);
   const count = one("[data-explore-count]");
   callouts.forEach((c) => {
     const left = c.dataset.side === "left";
     gsap.set(c.querySelector("[data-callout-line]"), { scaleX: 0 });
-    gsap.set(c.querySelectorAll("[data-callout-text]"), { opacity: 0, x: left ? -24 * u : 24 * u });
+    gsap.set(c.querySelectorAll("[data-callout-text]"), { opacity: 0, x: (left ? -24 * u : 24 * u) * d });
     gsap.set(c.querySelectorAll(".callout__dot, .callout__ring"), { opacity: 0 });
   });
   const tl = gsap.timeline({
@@ -101,7 +105,7 @@ function explore() {
       onUpdate: (self) => count && (count.textContent = `0${Math.min(4, Math.floor(self.progress * 4) + 1)}`),
     },
   });
-  tl.fromTo("[data-explore-obj]", { rotate: 8, scale: 0.86 }, { rotate: -8, scale: 1, duration: 4 }, 0);
+  tl.fromTo("[data-explore-obj]", { rotate: 8 * d, scale: 0.86 }, { rotate: -8 * d, scale: 1, duration: 4 }, 0);
   callouts.forEach((c, i) => {
     tl.to(c.querySelector("[data-callout-line]"), { scaleX: 1, duration: 0.45, ease: "power2.out" }, i + 0.1)
       .to(c.querySelectorAll(".callout__dot, .callout__ring"), { opacity: 1, duration: 0.2 }, i + 0.1)
@@ -123,7 +127,7 @@ function sequence() {
       onUpdate: (self) => ticks.forEach((t, i) => t.classList.toggle("is-on", i === Math.min(3, Math.floor(self.progress * 4)))),
     },
   });
-  tl.to(title, { x: () => -(title.scrollWidth - innerWidth * 0.6), duration: 1 }, 0);
+  tl.to(title, { x: () => -(title.scrollWidth - innerWidth * 0.6) * dir(), duration: 1 }, 0);
   photos.forEach((p, i) => {
     if (i === 0) tl.fromTo(p, { scale: 1.1 }, { scale: 1, duration: 0.25 }, 0);
     else tl.fromTo(p, { opacity: 0, scale: 1.1 }, { opacity: 1, scale: 1, duration: 0.12 }, i * 0.25 - 0.06).to(p, { scale: 1, duration: 0.2 }, ">");
@@ -213,7 +217,7 @@ function technology() {
     });
   }
   q("[data-drift] .mask").forEach((m, i) =>
-    gsap.fromTo(m, { x: (i % 2 ? 40 : -40) * u }, { x: (i % 2 ? -40 : 40) * u, ease: "none", scrollTrigger: { trigger: m, start: "top bottom", end: "bottom top", scrub: 0.15 } }),
+    gsap.fromTo(m, { x: (i % 2 ? 40 : -40) * u * dir() }, { x: (i % 2 ? -40 : 40) * u * dir(), ease: "none", scrollTrigger: { trigger: m, start: "top bottom", end: "bottom top", scrub: 0.15 } }),
   );
   const sec = one("[data-tech]");
   if (!sec) return;
@@ -255,13 +259,14 @@ function why() {
   const sec = one("[data-why]");
   if (!sec) return;
   const u = unit();
+  const d = dir();
   const lock = () => `top ${innerHeight - 1350 * u}px`; // section top where the sticky stage takes hold
   const tl = gsap.timeline({
     defaults: { ease: "none" },
     scrollTrigger: { trigger: sec, start: "top 75%", end: lock, scrub: 0.15, invalidateOnRefresh: true },
   });
-  tl.fromTo("[data-orbit-l]", { x: 0, y: 0, scale: 1, rotate: 0 }, { x: 720 * u, y: -376 * u, scale: 1.8, rotate: 90, ease: "power2.inOut" }, 0)
-    .fromTo("[data-orbit-r]", { x: 0, y: 0, rotate: 0, opacity: 1 }, { x: -720 * u, y: -450 * u, rotate: 90, ease: "power2.inOut" }, 0)
+  tl.fromTo("[data-orbit-l]", { x: 0, y: 0, scale: 1, rotate: 0 }, { x: 720 * u * d, y: -376 * u, scale: 1.8, rotate: 90 * d, ease: "power2.inOut" }, 0)
+    .fromTo("[data-orbit-r]", { x: 0, y: 0, rotate: 0, opacity: 1 }, { x: -720 * u * d, y: -450 * u, rotate: 90 * d, ease: "power2.inOut" }, 0)
     .to("[data-orbit-r]", { opacity: 0, duration: 0.25 }, 0.75);
   ScrollTrigger.create({
     trigger: sec, start: () => `top ${innerHeight - 1350 * u + innerHeight * 0.35}px`,
@@ -275,9 +280,10 @@ function closing() {
   const sec = one("[data-close]");
   if (!sec) return;
   const u = unit();
+  const d = dir();
   gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: sec, start: "top 85%", end: "top top", scrub: 0.15 } })
-    .fromTo("[data-close-l]", { x: -300 * u }, { x: 0 }, 0)
-    .fromTo("[data-close-r]", { x: 300 * u }, { x: 0 }, 0);
+    .fromTo("[data-close-l]", { x: -300 * u * d }, { x: 0 }, 0)
+    .fromTo("[data-close-r]", { x: 300 * u * d }, { x: 0 }, 0);
 }
 
 /* reveals, parallax, letters, arc, index rows (all sizes) */

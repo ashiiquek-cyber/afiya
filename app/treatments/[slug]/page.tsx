@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${s.name} in Kerala | Afiya Medi-Travels`,
     description: s.short,
-    alternates: { canonical: `/treatments/${s.slug}` },
+    alternates: { canonical: `/treatments/${s.slug}`, languages: { en: `/treatments/${s.slug}`, ar: `/ar/treatments/${s.slug}`, "x-default": `/treatments/${s.slug}` } },
   };
 }
 

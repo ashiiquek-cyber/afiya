@@ -3,7 +3,8 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { at } from "@/lib/pos";
-import { NAV } from "@/lib/content";
+import { getCopy } from "@/lib/copy";
+import { lp } from "@/lib/lang";
 
 /** Relative luminance (0–1) of an rgb()/rgba() string, or null when transparent. */
 function luminance(color: string): number | null {
@@ -20,11 +21,16 @@ function luminance(color: string): number | null {
  */
 export function Nav() {
   const pathname = usePathname();
-  const isHome = pathname === "/";
+  const isArabic = pathname === "/ar" || pathname.startsWith("/ar/");
+  const copy = getCopy(isArabic ? "ar" : "en");
+  const isHome = pathname === "/" || pathname === "/ar" || pathname === "/ar/";
   // Journey pages carry their own navigation (Figma "Plan your trip" frames).
-  const hidden = pathname.startsWith("/plan-your-trip");
+  const bare = isArabic ? pathname.replace(/^\/ar/, "") || "/" : pathname;
+  const hidden = bare.startsWith("/plan-your-trip");
   const ref = useRef<HTMLElement>(null);
-  const base = isHome ? "" : "/";
+  const base = isHome ? "" : lp(isArabic ? "ar" : "en", "/");
+  // The language switch opens the same page in the other language.
+  const other = isArabic ? bare : lp("ar", bare);
 
   useEffect(() => {
     const nav = ref.current;
@@ -97,33 +103,39 @@ export function Nav() {
   if (hidden) return null;
 
   return (
-    <header ref={ref} className="nav" data-theme={isHome ? "ink" : "light"} data-mark="on" data-care-hero={isHome}>
+    <header ref={ref} className="nav" lang={copy.lang} dir={copy.dir} data-theme={isHome ? "ink" : "light"} data-mark="on" data-care-hero={isHome}>
       <nav aria-label="Primary">
-        {NAV.map((n) => (
-          <a key={n.href} href={n.href.startsWith("/") ? n.href : base + n.href} className="abs ulink" style={at(n.x, 28)}>
+        {copy.nav.map((n) => (
+          <a key={n.href} href={n.href.startsWith("/") ? lp(copy.lang, n.href) : base + n.href} className="abs ulink" style={at(n.x, 28)}>
             {n.label}
           </a>
         ))}
       </nav>
       <a
-        href={isHome ? "#top" : "/"}
+        href={isHome ? "#top" : lp(copy.lang, "/")}
         className="abs nav__mark d18"
         style={at(720, 24)}
-        aria-label={isHome ? "Afiya Medi-Travels, back to top" : "Afiya Medi-Travels home"}
+        aria-label={isHome ? `${copy.ui.brand}${isArabic ? " — " : ", "}${isArabic ? "أعلى الصفحة" : "back to top"}` : `${copy.ui.brand}${isArabic ? "" : " home"}`}
       >
         {/* The white emblem is used as a mask over currentColor, so it flips white/ink with the link tone. */}
         <span className="nav__logo" aria-hidden="true" />
         Afiya
       </a>
-      <a href="/ar/" className="abs ulink" style={at(973, 28)} lang="ar" dir="rtl" hrefLang="ar">
-        العربية
-      </a>
+      {isArabic ? (
+        <a href={other} className="abs ulink" style={at(973, 28)} lang="en" hrefLang="en">
+          English
+        </a>
+      ) : (
+        <a href={other} className="abs ulink" style={at(973, 28)} lang="ar" hrefLang="ar">
+          العربية
+        </a>
+      )}
       {/* Phones hide the section links, so the journey pages get their own link beside Menu. */}
-      <a href="/plan-your-trip" className="nav__trip l10">
-        Plan your trip
+      <a href={lp(copy.lang, "/plan-your-trip")} className="nav__trip l10">
+        {copy.nav[0].label}
       </a>
       <a href={`${base}#questions`} className="nav__burger l10">
-        Menu
+        {isArabic ? "القائمة" : "Menu"}
       </a>
     </header>
   );

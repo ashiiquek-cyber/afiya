@@ -3,6 +3,8 @@
 // "Treatments — Desktop 1440" overview). Copy is verbatim from the design, including the
 // bracketed placeholders and VERIFY notes that Afiya still has to confirm.
 import data from "./specialties.json";
+import arData from "./specialties.ar.json";
+import type { Lang } from "./lang";
 
 export type Callout = {
   title: string;
@@ -66,6 +68,16 @@ export type Specialty = {
 
 export const SPECIALTIES = data as Specialty[];
 export const bySlug = (slug: string) => SPECIALTIES.find((s) => s.slug === slug);
+
+/** Arabic copy, same shape and order as the English data. Slugs, categories, images and numbers are unchanged. */
+export const SPECIALTIES_AR = arData as Specialty[];
+export const getSpecialties = (lang: Lang) => (lang === "ar" ? SPECIALTIES_AR : SPECIALTIES);
+export const bySlugIn = (lang: Lang, slug: string) => getSpecialties(lang).find((s) => s.slug === slug);
+export const indexGroups = (list: Specialty[]) => ({
+  main: list.filter((s) => s.category === "Specialty"),
+  wellness: list.filter((s) => s.category === "Wellness"),
+  support: list.filter((s) => s.category === "Hospital support"),
+});
 
 /** Index layout used by "Explore all specialties": four columns of specialties, then wellness and support. */
 export const INDEX_MAIN = SPECIALTIES.filter((s) => s.category === "Specialty");

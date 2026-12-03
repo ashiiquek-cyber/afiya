@@ -20,6 +20,8 @@ const EASE = "expo.out"; // ≈ cubic-bezier(.16,1,.3,1)
 const FLAP_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ&";
 
 const unit = () => Math.min(window.innerWidth, 1920) / 1440;
+/** +1 in left-to-right pages, -1 in right-to-left ones: every horizontal motion flips with the layout. */
+const flip = (el: Element) => (getComputedStyle(el).direction === "rtl" ? -1 : 1);
 
 export default function ScrollFX() {
   useEffect(() => {
@@ -41,9 +43,10 @@ export default function ScrollFX() {
       sizes.add("(min-height: 440px)", heroTransition);
       sizes.add("(min-width: 1024px)", () => {
         const resetFlight = flightScene(nav);
+        const resetWords = paragraphToHeadline();
         splitHeadlines();
         parallax();
-        return resetFlight;
+        return () => { resetWords?.(); resetFlight?.(); };
       });
 
       reveals();
@@ -84,26 +87,393 @@ function heroTransition() {
   const actions = hero?.querySelector<HTMLElement>(".care-hero__actions");
   if (!opening || !hero || !photo || !sky || !actions) return;
   opening.classList.add("care-opening--motion");
-  const image = photo.querySelector("img");
+  const figure = hero.querySelector<HTMLElement>(".care-hero__figure");
+  const canvas = hero.querySelector<HTMLCanvasElement>(".care-hero__morph");
+  const morph = !!figure && !!canvas && window.matchMedia("(min-width: 851px)").matches;
+  const nav = document.querySelector<HTMLElement>(".nav");
+  const image = morph ? figure : hero.querySelector(".care-hero__particles");
+
+  // The figure morphs on its own clock (body, lungs, heart, brain, knee, then round again); scroll is not involved.
+  let auto: gsap.core.Timeline | undefined;
+  if (morph) {
+    loadMorphFrames();
+    const state = { f: 0 };
+    const render = () => drawMorph(hero, canvas, state.f);
+    const callouts = hero.querySelectorAll(".care-hero__callout");
+    auto = gsap.timeline({ repeat: -1, delay: 1.8 });
+    auto.to(callouts, { opacity: 0, duration: .4 }, 0);
+    HOLDS.slice(1).forEach((frame, k) => {
+      auto!.to(state, { f: frame, duration: 1.6, ease: "power1.inOut", onUpdate: render }, k * 3.4); // morph, then hold 1.8s
+    });
+    const back = (HOLDS.length - 1) * 3.4;
+    auto.to(canvas, { opacity: 0, duration: .6 }, back)
+      .call(() => { state.f = 0; render(); }, undefined, back + .6)
+      .to(canvas, { opacity: 1, duration: .6 }, back + .6)
+      .to(callouts, { opacity: 1, duration: .5 }, back + 1)
+      .to({}, { duration: 2 }, back + 1.2); // rest on the body before the next round
+    // Draw frame 0 as soon as it has loaded, so the poster hands over without a jump.
+    frameCache[0]?.decode?.().then(render).catch(() => {});
+  }
+
+  // On wide screens the organ breaks into particles that regroup as the About paragraph (background untouched).
+  const lead = morph ? document.querySelector<HTMLElement>(".about > .lead") : null;
+  const dust = morph && lead ? document.createElement("canvas") : null;
+  let dustData: DustData | null = null;
+  let armed = false;
+  const state = { s: 0, f: 0, a: 0 };
+  const arm = () => {
+    if (armed || !dust || !lead || !canvas) return;
+    const st = timeline.scrollTrigger;
+    if (!st || st.progress <= 0.001) return; // sample only once the user has actually started scrolling
+    dustData = buildDust(hero, canvas, lead, dust, st.end);
+    armed = !!dustData; // a failed sample is retried on the next frame
+  };
+  const paint = () => { arm(); if (dust && dustData) drawDust(dust, dustData, state.s, state.f, state.a); };
 
   const timeline = gsap.timeline({
     scrollTrigger: {
-      trigger: hero, start: "bottom bottom", end: () => "+=" + Math.round(sky.offsetHeight * .95),
+      trigger: hero, start: "bottom bottom",
+      end: () => "+=" + (dust ? Math.round(window.innerHeight * 3) : Math.round(sky.offsetHeight * .95)),
       pin: true, scrub: true, invalidateOnRefresh: true, anticipatePin: 1,
-      onUpdate: ({ progress }) => { actions.inert = progress > .45; },
+      onUpdate: ({ progress }) => {
+        actions.inert = progress > (dust ? .05 : .45);
+        if (dust) {
+          if (progress > .001) auto?.pause();
+          else { auto?.resume(); armed = false; dustData = null; } // back at rest: forget the sample
+        }
+      },
+      onRefresh: () => { armed = false; dustData = null; },
+      // The nav sheet is only drawn once the hero is behind us.
+      onLeave: () => { nav?.setAttribute("data-past-hero", "true"); auto?.pause(); },
+      onEnterBack: () => { nav?.removeAttribute("data-past-hero"); if (!dust) auto?.resume(); },
     },
   });
-  // The room drifts back as the window light takes over: copy lifts away, then the sky dissolves in.
-  timeline.to(".care-hero__copy, .care-hero__support", { y: -24, autoAlpha: 0, duration: .4, ease: "sine.in" }, 0)
-    .fromTo(image, { scale: 1 }, { scale: 1.08, duration: 1, ease: "none" }, 0)
+
+  if (dust && lead) {
+    opening.classList.add("care-opening--dust");
+    dust.className = "care-hero__dust";
+    dust.setAttribute("aria-hidden", "true");
+    hero.appendChild(dust);
+    // The particles write the paragraph, so its word-by-word reveal is not used.
+    const revealMode = lead.getAttribute("data-reveal");
+    lead.removeAttribute("data-reveal");
+    timeline
+      .fromTo(".care-hero__copy", { y: 0, autoAlpha: 1 }, { y: -24, autoAlpha: 0, duration: .12, ease: "sine.in" }, 0)
+      .to(state, { a: 1, duration: .08, ease: "none", onUpdate: paint }, 0)
+      .to(figure, { opacity: 0, duration: .1, ease: "none" }, 0)
+      .to(state, { s: 1, duration: .42, ease: "none", onUpdate: paint }, 0)
+      .to(state, { f: 1, duration: .66, ease: "none", onUpdate: paint }, .24)
+      .fromTo(lead, { opacity: 0 }, { opacity: 1, duration: .1, ease: "none" }, .9)
+      .to(state, { a: 0, duration: .1, ease: "none", onUpdate: paint }, .9)
+      .set(hero, { visibility: "hidden" }, 1);
+    return () => {
+      auto?.kill();
+      dust.remove();
+      if (revealMode) lead.setAttribute("data-reveal", revealMode);
+      nav?.removeAttribute("data-past-hero");
+      opening.classList.remove("care-opening--motion", "care-opening--dust");
+      hero.classList.remove("is-morph");
+      actions.inert = false;
+    };
+  }
+
+  // The photograph drifts back as the window light takes over: copy lifts away, then the sky dissolves in.
+  // Explicit start values: the entrance animation may still be mid-flight when this timeline is built.
+  timeline.fromTo(morph ? ".care-hero__copy" : ".care-hero__copy, .care-hero__callout", { y: 0, autoAlpha: 1 }, { y: -24, autoAlpha: 0, duration: .4, ease: "sine.in" }, 0)
+    .to(image, { scale: 1.08, autoAlpha: 0, duration: .8, ease: "none" }, 0)
     .fromTo(sky, { opacity: 0 }, { opacity: 1, duration: .7, ease: "sine.inOut" }, .25)
     // Both skies now occupy the same pixels. Let About scroll across the stationary backdrop.
     .set(hero, { visibility: "hidden" }, 1);
 
   return () => {
+    auto?.kill();
+    nav?.removeAttribute("data-past-hero");
     opening.classList.remove("care-opening--motion");
+    hero.classList.remove("is-morph");
     actions.inert = false;
   };
+}
+
+/* Particle hand-off: sample the organ on screen as starting points and the About paragraph (laid out where it
+   will stand when the hero lets go) as end points. Everything is in viewport pixels. */
+const DUST_N = 14000;
+type DustData = { sx: Float32Array; sy: Float32Array; ax: Float32Array; ay: Float32Array; tx: Float32Array; ty: Float32Array; d: Float32Array };
+
+function buildDust(hero: HTMLElement, morph: HTMLCanvasElement, lead: HTMLElement, dust: HTMLCanvasElement, endScroll: number): DustData | null {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const hr = hero.getBoundingClientRect();
+  dust.width = Math.round(hr.width * dpr);
+  dust.height = Math.round(hr.height * dpr);
+
+  // Start points: bright pixels of the figure as it is drawn right now.
+  const S = 360;
+  const sc = document.createElement("canvas");
+  sc.width = sc.height = S;
+  const sctx = sc.getContext("2d", { willReadFrequently: true });
+  if (!sctx) return null;
+  sctx.drawImage(morph, 0, 0, S, S);
+  const sd = sctx.getImageData(0, 0, S, S).data;
+  const src: number[] = [];
+  for (let i = 0; i < S * S; i++) if (sd[i * 4 + 3] > 60) src.push(i);
+  if (src.length < 200) return null;
+  const mr = morph.getBoundingClientRect();
+
+  // End points: the paragraph, wrapped to the same width, at the spot it will occupy when the pin ends.
+  const W = document.documentElement.clientWidth;
+  const H = window.innerHeight;
+  const cs = getComputedStyle(lead);
+  const lr = lead.getBoundingClientRect();
+  const fs = parseFloat(cs.fontSize);
+  const lh = parseFloat(cs.lineHeight) || fs * 1.3;
+  const top = lr.top + window.scrollY - endScroll;
+  const tc = document.createElement("canvas");
+  tc.width = W;
+  tc.height = H;
+  const t = tc.getContext("2d", { willReadFrequently: true }) as (CanvasRenderingContext2D & { letterSpacing?: string }) | null;
+  if (!t) return null;
+  const rtl = setType(t, cs);
+  t.textBaseline = "top";
+  const lines = wrapText(t, lead.textContent || "", lr.width);
+  const x0 = rtl ? lr.right : lr.left;
+  lines.forEach((l, i) => t.fillText(l, x0, top + i * lh + (lh - fs) / 2));
+  const td = t.getImageData(0, 0, W, H).data;
+  const tgt: number[] = [];
+  for (let i = 0; i < W * H; i++) if (td[i * 4 + 3] > 128) tgt.push(i);
+  if (tgt.length < 200) return null;
+
+  const D: DustData = {
+    sx: new Float32Array(DUST_N), sy: new Float32Array(DUST_N), ax: new Float32Array(DUST_N),
+    ay: new Float32Array(DUST_N), tx: new Float32Array(DUST_N), ty: new Float32Array(DUST_N), d: new Float32Array(DUST_N),
+  };
+  for (let k = 0; k < DUST_N; k++) {
+    const si = src[(Math.random() * src.length) | 0];
+    const ti = tgt[Math.floor(((k + Math.random() * .5) / DUST_N) * tgt.length)];
+    const x = mr.left + (((si % S) + Math.random()) / S) * mr.width;
+    const y = mr.top + ((Math.floor(si / S) + Math.random()) / S) * mr.height;
+    const ang = Math.random() * Math.PI * 2;
+    const rad = 40 + Math.pow(Math.random(), 1.6) * 210; // most stay close, a few drift further
+    D.sx[k] = x; D.sy[k] = y;
+    D.ax[k] = x + Math.cos(ang) * rad * 1.1;
+    D.ay[k] = y + Math.sin(ang) * rad * 0.8 - Math.random() * 30;
+    D.tx[k] = (ti % W) + (Math.random() - .5) * .5;
+    D.ty[k] = Math.floor(ti / W) + (Math.random() - .5) * .5;
+    D.d[k] = Math.random() * .28;
+  }
+  return D;
+}
+
+/* s: 0 to 1 scatter outward, f: 0 to 1 regroup into the text, a: overall opacity. */
+function drawDust(c: HTMLCanvasElement, D: DustData, s: number, f: number, a: number) {
+  const ctx = c.getContext("2d");
+  if (!ctx) return;
+  const r = c.getBoundingClientRect();
+  const dpr = c.width / r.width;
+  const loose = 1.5 * dpr, landed = 1.1 * dpr;
+  ctx.clearRect(0, 0, c.width, c.height);
+  if (a <= 0.001) return;
+  ctx.fillStyle = `rgba(255,255,255,${(0.9 * a).toFixed(3)})`;
+  const es = 1 - Math.pow(1 - s, 3);
+  const g = f * 1.28;
+  for (let i = 0; i < DUST_N; i++) {
+    const q = Math.min(1, Math.max(0, g - D.d[i]));
+    const ef = q * q * q * (q * (q * 6 - 15) + 10); // smootherstep: no snap at either end
+    const x1 = D.sx[i] + (D.ax[i] - D.sx[i]) * es;
+    const y1 = D.sy[i] + (D.ay[i] - D.sy[i]) * es;
+    const x = x1 + (D.tx[i] - x1) * ef;
+    const y = y1 + (D.ty[i] - y1) * ef;
+    const size = loose + (landed - loose) * ef;
+    ctx.fillRect((x - r.left) * dpr, (y - r.top) * dpr, size, size);
+  }
+}
+
+type TypeCtx = CanvasRenderingContext2D & { letterSpacing?: string };
+
+/* Give a canvas the same type as an element, so its glyphs land where the page's do. */
+function setType(t: TypeCtx, cs: CSSStyleDeclaration) {
+  const rtl = cs.direction === "rtl";
+  t.font = `${cs.fontStyle} ${cs.fontWeight} ${parseFloat(cs.fontSize)}px ${cs.fontFamily}`;
+  t.letterSpacing = cs.letterSpacing === "normal" ? "0px" : cs.letterSpacing;
+  t.direction = rtl ? "rtl" : "ltr";
+  t.textAlign = rtl ? "right" : "left";
+  t.fillStyle = "#fff";
+  return rtl;
+}
+
+function wrapText(t: TypeCtx, text: string, width: number) {
+  const lines: string[] = [];
+  let line = "";
+  for (const w of text.trim().split(/\s+/)) {
+    const next = line ? line + " " + w : w;
+    if (line && t.measureText(next).width > width) { lines.push(line); line = w; } else line = next;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+/* Pixels covered by whatever `paint` draws, as x/y pairs. */
+function inkPoints(w: number, h: number, paint: (t: TypeCtx) => void): number[] {
+  const c = document.createElement("canvas");
+  c.width = Math.ceil(w);
+  c.height = Math.ceil(h);
+  const t = c.getContext("2d", { willReadFrequently: true }) as TypeCtx | null;
+  if (!t) return [];
+  paint(t);
+  const d = t.getImageData(0, 0, c.width, c.height).data;
+  const pts: number[] = [];
+  for (let i = 0; i < c.width * c.height; i++) if (d[i * 4 + 3] > 128) pts.push(i % c.width, Math.floor(i / c.width));
+  return pts;
+}
+
+/* Second hand-off: the About paragraph breaks up as it leaves and regroups as the "Fly to Kerala" headline.
+   No pin: starting points ride with the page, end points are where the headline sits when the flight scene sticks. */
+function paragraphToHeadline() {
+  const lead = document.querySelector<HTMLElement>(".about > .lead");
+  const flyto = document.querySelector<HTMLElement>(".flyto");
+  const title = flyto?.querySelector<HTMLElement>(".flyto__title");
+  const track = document.querySelector<HTMLElement>(".flight__track");
+  if (!lead || !flyto || !title || !track) return;
+
+  const c = document.createElement("canvas");
+  c.setAttribute("aria-hidden", "true");
+  c.className = "text-dust";
+  document.body.appendChild(c);
+
+  type Cloud = { sx: Float32Array; sy: Float32Array; ox: Float32Array; oy: Float32Array; tx: Float32Array; ty: Float32Array; d: Float32Array };
+  let cloud: Cloud | null = null;
+
+  const build = (): Cloud | null => {
+    const W = document.documentElement.clientWidth;
+    const H = window.innerHeight;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    c.width = Math.round(W * dpr);
+    c.height = Math.round(H * dpr);
+    c.style.width = W + "px";
+    c.style.height = H + "px";
+
+    const cs = getComputedStyle(lead);
+    const lr = lead.getBoundingClientRect();
+    const fs = parseFloat(cs.fontSize);
+    const lh = parseFloat(cs.lineHeight) || fs * 1.3;
+    const leadTop = lr.top + window.scrollY;
+    const from = inkPoints(W, lr.height + lh, (t) => {
+      const rtl = setType(t, cs);
+      t.textBaseline = "top";
+      wrapText(t, lead.textContent || "", lr.width)
+        .forEach((l, i) => t.fillText(l, rtl ? lr.right : lr.left, i * lh + (lh - fs) / 2));
+    });
+
+    const fr = flyto.getBoundingClientRect();
+    const to = inkPoints(W, H, (t) => {
+      title.querySelectorAll<HTMLElement>(":scope > span").forEach((span) => {
+        const rtl = setType(t, getComputedStyle(span));
+        t.textBaseline = "middle";
+        const r = span.getBoundingClientRect();
+        t.fillText(span.textContent || "", rtl ? r.right : r.left, r.top - fr.top + r.height / 2);
+      });
+    });
+    if (from.length < 400 || to.length < 400) return null;
+
+    const N = DUST_N;
+    const D: Cloud = {
+      sx: new Float32Array(N), sy: new Float32Array(N), ox: new Float32Array(N), oy: new Float32Array(N),
+      tx: new Float32Array(N), ty: new Float32Array(N), d: new Float32Array(N),
+    };
+    const nf = from.length / 2, nt = to.length / 2;
+    for (let k = 0; k < N; k++) {
+      // Both ends are covered evenly; the stride through the headline is shuffled so paths cross.
+      const i = Math.floor(((k + Math.random() * .5) / N) * nf) * 2;
+      const j = (((k * 7919) % N) / N * nt | 0) * 2;
+      D.sx[k] = from[i] + Math.random() - .5;
+      D.sy[k] = leadTop + from[i + 1] + Math.random() - .5;
+      D.tx[k] = to[j] + Math.random() - .5;
+      D.ty[k] = to[j + 1] + Math.random() - .5;
+      const ang = Math.random() * Math.PI * 2;
+      const rad = 40 + Math.pow(Math.random(), 1.6) * 210;
+      D.ox[k] = Math.cos(ang) * rad * 1.1;
+      D.oy[k] = Math.sin(ang) * rad * .8;
+      D.d[k] = Math.random() * .28;
+    }
+    return D;
+  };
+
+  const clamp = (v: number) => Math.min(1, Math.max(0, v));
+  const draw = (p: number) => {
+    const live = p > 0 && p < 1;
+    const landed = clamp((p - .93) / .07);
+    lead.style.visibility = p > .03 && live ? "hidden" : "";
+    title.style.opacity = String(p >= 1 ? 1 : landed);
+    const ctx = c.getContext("2d");
+    if (!ctx) return;
+    if (live && !cloud) cloud = build();
+    ctx.clearRect(0, 0, c.width, c.height);
+    if (!live || !cloud) return;
+    const dpr = c.width / c.clientWidth;
+    const es = 1 - Math.pow(1 - clamp(p / .45), 3);
+    const g = clamp((p - .3) / .65) * 1.28;
+    // White on the teal, turning to ink as the page turns ivory.
+    const k = clamp((p - .62) / .28);
+    const mix = (v: number) => Math.round(255 + (v - 255) * k);
+    ctx.fillStyle = `rgba(${mix(49)},${mix(39)},${mix(38)},${(.92 * clamp(p / .03) * (1 - landed)).toFixed(3)})`;
+    // The words ride with the page as they start to break, then hang on screen while they travel.
+    const held = st.start + (window.scrollY - st.start) * (1 - clamp(p / .18));
+    for (let i = 0; i < DUST_N; i++) {
+      const q = clamp(g - cloud.d[i]);
+      const ef = q * q * q * (q * (q * 6 - 15) + 10);
+      const x1 = cloud.sx[i] + cloud.ox[i] * es;
+      const y1 = cloud.sy[i] - held + cloud.oy[i] * es;
+      const size = (1.1 + .7 * Math.sin(Math.PI * ef)) * dpr;
+      ctx.fillRect((x1 + (cloud.tx[i] - x1) * ef) * dpr, (y1 + (cloud.ty[i] - y1) * ef) * dpr, size, size);
+    }
+  };
+
+  const st = ScrollTrigger.create({
+    start: () => lead.getBoundingClientRect().top + window.scrollY - window.innerHeight * .2,
+    end: () => track.getBoundingClientRect().top + window.scrollY,
+    refreshPriority: -1, // measured after the hero pin has added its space
+    invalidateOnRefresh: true,
+    onUpdate: (self) => draw(self.progress),
+    onRefresh: (self) => { cloud = null; draw(self.progress); },
+  });
+
+  return () => {
+    st.kill();
+    c.remove();
+    lead.style.visibility = "";
+    title.style.opacity = "";
+  };
+}
+
+/* Hero morph: 56 particle frames (Figma 594:*), held at body, lungs, heart, brain and knee. */
+const MORPH_FRAMES = 56;
+const HOLDS = [0, 11, 22, 33, 44];
+const frameCache: HTMLImageElement[] = [];
+
+function loadMorphFrames() {
+  if (frameCache.length) return;
+  for (let i = 0; i < MORPH_FRAMES; i++) {
+    const img = new Image();
+    img.decoding = "async";
+    img.src = `/assets/hero/morph/f${String(i).padStart(2, "0")}.webp`;
+    frameCache.push(img);
+  }
+}
+
+function drawMorph(hero: HTMLElement, canvas: HTMLCanvasElement, f: number) {
+  const ctx = canvas.getContext("2d");
+  const ready = (i: number) => !!frameCache[i] && frameCache[i].complete && frameCache[i].naturalWidth > 0;
+  const lo = Math.min(MORPH_FRAMES - 1, Math.floor(f));
+  if (!ctx || !ready(lo)) return;
+  const hi = Math.min(MORPH_FRAMES - 1, lo + 1);
+  const a = f - lo;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.globalAlpha = 1;
+  ctx.drawImage(frameCache[lo], 0, 0, canvas.width, canvas.height);
+  if (a > .01 && ready(hi)) {
+    ctx.globalAlpha = a;
+    ctx.drawImage(frameCache[hi], 0, 0, canvas.width, canvas.height);
+    ctx.globalAlpha = 1;
+  }
+  hero.classList.add("is-morph");
 }
 
 /* 04 → 05 · The screen and jet stick independently. The jet's initial ascent is
@@ -149,7 +519,7 @@ function flightScene(nav: HTMLElement | null) {
 function splitHeadlines() {
   const u = unit();
   gsap.utils.toArray<HTMLElement>(".recover [data-split-left], .recover [data-split-right]").forEach((el) => {
-    const dir = el.hasAttribute("data-split-left") ? -1 : 1;
+    const dir = (el.hasAttribute("data-split-left") ? -1 : 1) * flip(el);
     gsap.from(el, {
       x: dir * 90 * u,
       opacity: 0.2,
@@ -226,7 +596,7 @@ function reveals() {
   batch("[data-reveal='cwin']", { opacity: 0, y: 70 * u }, { opacity: 1, y: 0, duration: 1, ease: EASE }, 0.1);
   batch(
     "[data-reveal='pass']",
-    { opacity: 0, x: window.innerWidth >= 1024 ? 260 * u : 0, y: window.innerWidth >= 1024 ? 0 : 30 },
+    { opacity: 0, x: window.innerWidth >= 1024 ? 260 * u * flip(document.body.querySelector("[data-reveal='pass']") ?? document.body) : 0, y: window.innerWidth >= 1024 ? 0 : 30 },
     { opacity: 1, x: 0, y: 0, duration: 1, ease: EASE },
     0.12,
     "top 92%",
@@ -243,7 +613,7 @@ function reveals() {
 
   // Hairlines draw left → right
   gsap.utils.toArray<HTMLElement>("[data-rule]").forEach((el) => {
-    gsap.from(el, { scaleX: 0, transformOrigin: "left center", duration: 1.1, ease: "power3.inOut", scrollTrigger: once(el, "top 92%") });
+    gsap.from(el, { scaleX: 0, transformOrigin: flip(el) < 0 ? "right center" : "left center", duration: 1.1, ease: "power3.inOut", scrollTrigger: once(el, "top 92%") });
   });
 
   // About lead: words light up with scroll
@@ -253,8 +623,8 @@ function reveals() {
     gsap.set(el, { opacity: 1 });
     gsap.fromTo(
       el.children,
-      { opacity: 0.18 },
-      { opacity: 1, stagger: 0.05, ease: "none", scrollTrigger: { trigger: el, start: "top 80%", end: "bottom 35%", scrub: true } },
+      { opacity: 0.12, filter: "blur(9px)" },
+      { opacity: 1, filter: "blur(0px)", stagger: 0.12, duration: 0.5, ease: "none", scrollTrigger: { trigger: el, start: "top 80%", end: "bottom 35%", scrub: true } },
     );
   });
 }

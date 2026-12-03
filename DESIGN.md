@@ -58,6 +58,26 @@ typography:
     fontWeight: 400
     lineHeight: 1.6
     letterSpacing: "0.04em"
+  home-display:
+    fontFamily: "Krona One, sans-serif"
+    fontWeight: 400
+  home-headline:
+    fontFamily: "Flight Expanded, Krona One, sans-serif"
+    fontSize: "clamp(56px, 6.1vw, 104px)"
+    fontWeight: 500
+    lineHeight: 0.9
+    letterSpacing: "-0.07em"
+  home-body:
+    fontFamily: "Flight Extended, Encode Sans Expanded, sans-serif"
+    fontSize: "15px"
+    fontWeight: 500
+    lineHeight: 1.6
+  home-text:
+    fontFamily: "Encode Sans Expanded, sans-serif"
+    fontWeight: 500
+  home-arabic:
+    fontFamily: "Noto Sans Arabic, Geeza Pro, Tahoma, sans-serif"
+    fontWeight: 400
 rounded:
   none: "0px"
 spacing:
@@ -104,7 +124,7 @@ components:
 
 # Design System: Afiya Medi-Travels, Calicut journeys
 
-> **Surface scope.** This file documents one visual world: the Calicut-to-Calicut journey pages (`/plan-your-trip/wayanad-mysuru/{7,9,11}-days`), built in `components/trip/calicut/` with every token scoped under the `.cj` root in `calicut.scss`. It does not describe or override the rest of the site. Two older, separate systems stay where they are as out-of-scope incumbents: the homepage (`components/Sections.tsx` and `app/globals.scss`) and the Kerala journey pages built from Figma frames (`components/trip/frames/*` and `app/plan-your-trip/trip*.scss`). Use this system for new Calicut journey surfaces, or for a new surface only when it is deliberately joining this world.
+> **Surface scope.** This file documents one visual world: the Calicut-to-Calicut journey pages (`/plan-your-trip/wayanad-mysuru/{7,9,11}-days`), built in `components/trip/calicut/` with every token scoped under the `.cj` root in `calicut.scss`. It does not describe or override the rest of the site. Two older, separate systems stay where they are as out-of-scope incumbents: the homepage (`components/Sections.tsx` and `app/globals.scss`) and the Kerala journey pages built from Figma frames (`components/trip/frames/*` and `app/plan-your-trip/trip*.scss`). Use this system for new Calicut journey surfaces, or for a new surface only when it is deliberately joining this world. The homepage's type is recorded under "Homepage typography" at the end of this file so the fonts it ships are declared, but its layout and colour are not specified here.
 
 ## Overview
 
@@ -250,3 +270,12 @@ Sand ground, ink text, serif column headings, the stroked logo mark, a collapsib
 - **Don't** go lighter than Mist Grey (#5e676e) for any text: at 5.8:1 on white and 4.7:1 on sand it is the floor that still passes AA. Keep it for metadata (coordinates, legal lines), never for sentences people need to read.
 - **Don't** add box-shadows beyond the single glass lift.
 - **Don't** apply this system to the homepage or the Kerala journey pages. They keep their own incumbent styles.
+
+## Homepage typography (reference only)
+
+The homepage (`app/globals.scss`, `components/Sections.tsx`) is a separate, older system. Its type is declared here so the fonts it ships are on record; it is not part of the Calicut world above and does not follow the Three Voices Rule.
+
+- **Headline** (`home-headline`): Flight Expanded 500, self-hosted from `/assets/flight/expanded-medium.woff2`, set large with tight negative tracking (about -0.07 to -0.08em). Used for the hero ("Treat in Kerala."), the "Fly to Kerala" title and the journey titles. Falls back to Krona One.
+- **Body and labels** (`home-body`): Flight Extended 500 and 700, self-hosted from `/assets/flight/extended-*.woff2`. Used for the hero paragraph, buttons, callout labels, the Flight section and the floating pill. Falls back to Encode Sans Expanded.
+- **Display and text** (`home-display`, `home-text`): Krona One (`--display`) and Encode Sans Expanded 500/700 (`--text`), loaded through next/font in `app/layout.tsx`. These are the defaults across the rest of the homepage.
+- **Arabic** (`home-arabic`): `/ar` swaps every voice above for Noto Sans Arabic with tracking reset to zero, since none of the Latin faces have Arabic glyphs and tracking breaks joined letters.

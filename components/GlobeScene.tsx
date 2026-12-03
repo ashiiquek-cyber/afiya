@@ -86,10 +86,16 @@ export default function GlobeScene({
   active,
   ready,
   onReadyChange,
+  originName,
+  destinationName = "Kochi · COK",
+  ariaLabel = "Interactive globe with flight routes to Kochi. Drag or use the arrow keys to rotate. Press Home to reset.",
 }: {
   active: number;
   ready: boolean;
   onReadyChange: (ready: boolean) => void;
+  originName?: string;
+  destinationName?: string;
+  ariaLabel?: string;
 }) {
   const hostRef = useRef<HTMLDivElement>(null);
   const originLabel = useRef<HTMLSpanElement>(null);
@@ -443,14 +449,15 @@ export default function GlobeScene({
   return (
     <div
       className="globe__scene"
+      dir="ltr"
       ref={hostRef}
       style={{ visibility: ready ? "visible" : "hidden" }}
       role="group"
       tabIndex={ready ? 0 : -1}
-      aria-label="Interactive globe with flight routes to Kochi. Drag or use the arrow keys to rotate. Press Home to reset."
+      aria-label={ariaLabel}
     >
-      <span className="globe__label globe__label--origin" ref={originLabel} aria-hidden="true" hidden>{CITIES[active].name}</span>
-      <span className="globe__label globe__label--destination" ref={destinationLabel} aria-hidden="true" hidden>Kochi · COK</span>
+      <span className="globe__label globe__label--origin" ref={originLabel} aria-hidden="true" hidden>{originName ?? CITIES[active].name}</span>
+      <span className="globe__label globe__label--destination" ref={destinationLabel} aria-hidden="true" hidden>{destinationName}</span>
     </div>
   );
 }

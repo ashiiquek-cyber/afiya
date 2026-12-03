@@ -5,20 +5,22 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { at } from "@/lib/pos";
 import type { Specialty } from "@/lib/specialties";
+import { getT } from "@/lib/tcopy";
+import { lp, type Lang } from "@/lib/lang";
 
 const TABS = [
-  { id: "all", label: "All 26" },
-  { id: "specialties", label: "Specialties", cat: "Specialty" },
-  { id: "wellness", label: "Wellness", cat: "Wellness" },
-  { id: "support", label: "Hospital support", cat: "Hospital support" },
-  { id: "dental", label: "Dental", slug: "dentistry" },
+  { id: "all" },
+  { id: "specialties", cat: "Specialty" },
+  { id: "wellness", cat: "Wellness" },
+  { id: "support", cat: "Hospital support" },
+  { id: "dental", slug: "dentistry" },
 ] as const;
 type TabId = (typeof TABS)[number]["id"];
 
 const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const desktop = () => typeof window !== "undefined" && window.matchMedia("(min-width: 1024px)").matches;
 
-export function OverviewBody({ items }: { items: Specialty[] }) {
+export function OverviewBody({ items, lang = "en" }: { items: Specialty[]; lang?: Lang }) {
   const [tab, setTab] = useState<TabId>("all");
   useEffect(() => {
     const t = new URLSearchParams(location.search).get("type") as TabId | null;
@@ -33,33 +35,33 @@ export function OverviewBody({ items }: { items: Specialty[] }) {
   };
   return (
     <>
-      <Header tab={tab} onTab={choose} />
-      {tab === "all" && <Orbit items={items} />}
-      <Grid items={items} tab={tab} />
+      <Header tab={tab} onTab={choose} lang={lang} />
+      {tab === "all" && <Orbit items={items} lang={lang} />}
+      <Grid items={items} tab={tab} lang={lang} />
     </>
   );
 }
 
 /* T01 — Header + specialty filters */
-function Header({ tab, onTab }: { tab: TabId; onTab: (t: TabId) => void }) {
+function Header({ tab, onTab, lang }: { tab: TabId; onTab: (t: TabId) => void; lang: Lang }) {
+  const t = getT(lang);
   return (
     <section className="sec ov-head flow" aria-labelledby="ov-h">
       <p className="abs lbl" style={{ ...at(80, 150), color: "var(--stone)", whiteSpace: "pre", lineHeight: 1.2 }}>
-        <a href="/">Home</a>
-        {"  /  treatments"}
+        <a href={lp(lang, "/")}>{t.home}</a>
+        {`  /  ${t.crumb}`}
       </p>
       <h1 id="ov-h" className="abs ov-h1" style={{ ...at(80, 190), fontSize: "calc(var(--u) * 72)", fontWeight: 500, lineHeight: 1.1, letterSpacing: "-0.02em", color: "var(--teal-deep)" }}>
-        Treatments
+        {t.title}
       </h1>
       <p className="abs" style={{ ...at(880, 250, 480), fontSize: "calc(var(--u) * 20)", lineHeight: 1.55, opacity: 0.8, color: "var(--charcoal)" }}>
-        25+ specialties delivered by accredited hospitals and internationally trained specialists in Kochi — each
-        coordinated end-to-end by Afiya.
+        {t.intro}
       </p>
       <div className="abs" style={at(80, 480, 1280)}>
-        <div className="ov-tabs" role="group" aria-label="Filter specialties">
-          {TABS.map((t) => (
-            <button key={t.id} type="button" aria-pressed={tab === t.id} aria-controls="specialty-results" onClick={() => onTab(t.id)}>
-              {t.label}
+        <div className="ov-tabs" role="group" aria-label={t.filterAria}>
+          {TABS.map((o) => (
+            <button key={o.id} type="button" aria-pressed={tab === o.id} aria-controls="specialty-results" onClick={() => onTab(o.id)}>
+              {t.tabs[o.id]}
             </button>
           ))}
         </div>
@@ -70,29 +72,32 @@ function Header({ tab, onTab }: { tab: TabId; onTab: (t: TabId) => void }) {
 
 /* T02 — 3D specialty orbit: pinned 600vh, one slot per scroll step */
 const CX = 1010, CY = 500, RX = 360, RY = 330;
-function Orbit({ items }: { items: Specialty[] }) {
+function Orbit({ items, lang }: { items: Specialty[]; lang: Lang }) {
+  const t = getT(lang);
   const root = useRef<HTMLElement>(null);
   const [step, setStep] = useState(0);
   const pos = useRef({ v: 0 });
   const n = items.length;
+  const rtl = lang === "ar"; // the orbit sits on the other side of the page, and turns the other way
 
   const render = useCallback(() => {
     const el = root.current;
     if (!el) return;
     const u = desktop() ? Math.min(innerWidth, 1920) / 1440 : 0.36;
-    const ox = desktop() ? 0 : -CX * u + el.clientWidth / 2;
+    const ox = desktop() ? 0 : -(rtl ? 1440 - CX : CX) * u + el.clientWidth / 2;
     const oy = desktop() ? 0 : -CY * u + 180;
     el.querySelectorAll<HTMLElement>(".ov-chip").forEach((chip, i) => {
       const th = ((i - pos.current.v) * 2 * Math.PI) / n;
       const d = (1 + Math.cos(th)) / 2;
       const size = 42 + 46 * d;
-      const x = CX - RX * Math.sin(th);
+      const x0 = CX - RX * Math.sin(th);
+      const x = rtl ? 1440 - x0 : x0;
       const y = CY + RY * Math.cos(th);
       chip.style.transform = `translate(${(x - 44) * u + ox}px, ${(y - 44) * u + oy}px) scale(${size / 88})`;
       chip.style.opacity = String(0.16 + 0.84 * d);
       chip.style.zIndex = String(Math.round(d * 100));
     });
-  }, [n]);
+  }, [n, rtl]);
 
   // step → ring + spotlight + name + progress
   useEffect(() => {
@@ -147,9 +152,9 @@ function Orbit({ items }: { items: Specialty[] }) {
   const active = items[step];
   return (
     <section ref={root} className="sec ov-orbit flow" aria-labelledby="orbit-h">
-      <p className="abs m15 w60" style={at(96, 120)}>All 25+ specialties</p>
+      <p className="abs m15 w60" style={at(96, 120)}>{t.orbitKicker}</p>
       <h2 id="orbit-h" className="abs" style={{ ...at(96, 152, 500), fontSize: "calc(var(--u) * 52)", fontWeight: 500, lineHeight: 1.08 }}>
-        25+ specialties, one coordinated journey.
+        {t.orbitTitle}
       </h2>
       <div className="abs ov-orbit-stage" style={{ ...at(0, 0, 1440, 1000), pointerEvents: "none" }} aria-hidden>
         <img className="abs desk" src="/t/ui/552b2.svg" alt="" style={{ ...at(650, 140, 720, 720), animation: "breathe 8s ease-in-out infinite" }} />
@@ -172,16 +177,16 @@ function Orbit({ items }: { items: Specialty[] }) {
       <div className="abs" style={at(96, 430, 500, 230)} aria-live="polite">
         {items.map((s, i) => (
           <div key={s.slug} className="ov-name" aria-hidden={i !== step}>
-            <p className="m15" style={{ color: "rgba(255,255,255,.55)", whiteSpace: "pre" }}>{`${s.n}  ·  ${s.category}`}</p>
+            <p className="m15" style={{ color: "rgba(255,255,255,.55)", whiteSpace: "pre" }}>{`${s.n}  ·  ${t.categories[s.category] ?? s.category}`}</p>
             <p style={{ fontSize: "calc(var(--u) * 40)", fontWeight: 500, lineHeight: 1.15, width: "calc(var(--u) * 480)" }}>{s.cardTitle}</p>
             <p style={{ fontSize: "calc(var(--u) * 18)", lineHeight: 1.5, color: "rgba(255,255,255,.7)", width: "calc(var(--u) * 430)" }}>{s.short}</p>
           </div>
         ))}
       </div>
-      <a className="abs btn btn--clay" style={at(96, 668)} href={`/treatments/${active.slug}`}>
-        Explore this specialty
+      <a className="abs btn btn--clay" style={at(96, 668)} href={lp(lang, `/treatments/${active.slug}`)}>
+        {t.explore}
       </a>
-      <p className="abs lbl desk" style={{ ...at(96, 858), color: "rgba(255,255,255,.5)" }}>Scroll to turn the orbit</p>
+      <p className="abs lbl desk" style={{ ...at(96, 858), color: "rgba(255,255,255,.5)" }}>{t.orbitHint}</p>
       <div className="abs desk" style={{ ...at(96, 886, 430, 2), background: "rgba(255,255,255,.14)", borderRadius: 1 }}>
         <div style={{ height: "100%", width: `${((step + 1) / n) * 100}%`, background: "var(--teal)", borderRadius: 1, transition: "width .45s var(--inout)" }} />
       </div>
@@ -191,7 +196,8 @@ function Orbit({ items }: { items: Specialty[] }) {
 }
 
 /* T03 — All 26 specialties grid: rise-in, floating objects, 3D hover tilt, filter */
-function Grid({ items, tab }: { items: Specialty[]; tab: TabId }) {
+function Grid({ items, tab, lang }: { items: Specialty[]; tab: TabId; lang: Lang }) {
+  const t = getT(lang);
   const root = useRef<HTMLDivElement>(null);
   const filter = TABS.find((option) => option.id === tab);
   const visible = items.filter((item) => {
@@ -228,24 +234,24 @@ function Grid({ items, tab }: { items: Specialty[]; tab: TabId }) {
   return (
     <section id="specialty-results" className="ov-grid-sec" aria-labelledby="grid-h">
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 24, flexWrap: "wrap", marginBottom: "calc(var(--u) * 56)" }}>
-        <h2 id="grid-h" className="r56" style={{ fontWeight: 500, letterSpacing: 0 }}>Choose your specialty</h2>
+        <h2 id="grid-h" className="r56" style={{ fontWeight: 500, letterSpacing: 0 }}>{t.choose}</h2>
         <p role="status" style={{ fontSize: "max(15px, calc(var(--u) * 17))", lineHeight: 1.53, color: "rgba(11,26,26,.65)" }}>
-          {visible.length} {visible.length === 1 ? "result" : "results"}
+          {visible.length} {visible.length === 1 ? t.result : t.results}
         </p>
       </div>
       <div className="ov-grid" ref={root}>
         {visible.map((s) => (
-          <a key={s.slug} className="ov-card" href={`/treatments/${s.slug}`} onPointerMove={tilt} onPointerLeave={untilt} aria-label={s.cardTitle}>
+          <a key={s.slug} className="ov-card" href={lp(lang, `/treatments/${s.slug}`)} onPointerMove={tilt} onPointerLeave={untilt} aria-label={s.cardTitle}>
             <div className="ov-card__stage">
               <img className="ov-card__glow" src="/t/ui/90114.svg" alt="" />
               <div className="ov-card__obj">
                 <img className="contain" src={s.cardImg} alt="" style={{ WebkitMaskImage: "radial-gradient(closest-side,#000 64%,transparent)", maskImage: "radial-gradient(closest-side,#000 64%,transparent)" }} />
               </div>
-              <span className="abs lbl" style={{ left: "max(14px, calc(var(--u) * 24))", top: "max(12px, calc(var(--u) * 20))", color: "rgba(255,255,255,.45)" }}>{s.n}</span>
-              <span className="abs ov-card__arrow" style={{ right: "max(14px, calc(var(--u) * 28))", top: "max(10px, calc(var(--u) * 16))", fontSize: "max(16px, calc(var(--u) * 18))", color: "rgba(255,255,255,.7)" }}>↗</span>
+              <span className="abs lbl" style={{ insetInlineStart: "max(14px, calc(var(--u) * 24))", top: "max(12px, calc(var(--u) * 20))", color: "rgba(255,255,255,.45)" }}>{s.n}</span>
+              <span className="abs ov-card__arrow" style={{ insetInlineEnd: "max(14px, calc(var(--u) * 28))", top: "max(10px, calc(var(--u) * 16))", fontSize: "max(16px, calc(var(--u) * 18))", color: "rgba(255,255,255,.7)" }}>↗</span>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: "max(6px, calc(var(--u) * 8))", padding: "calc(var(--u) * 4) max(14px, calc(var(--u) * 24)) max(14px, calc(var(--u) * 26))" }}>
-              <span className="lbl" style={{ color: "var(--teal)", fontSize: "max(12px, calc(var(--u) * 13))" }}>{s.category}</span>
+              <span className="lbl" style={{ color: "var(--teal)", fontSize: "max(12px, calc(var(--u) * 13))" }}>{t.categories[s.category] ?? s.category}</span>
               <span style={{ fontSize: "max(17px, calc(var(--u) * 22))", fontWeight: 500, lineHeight: 1.27 }}>{s.cardTitle}</span>
               <span style={{ fontSize: "max(13px, calc(var(--u) * 15))", lineHeight: 1.47, color: "rgba(255,255,255,.62)" }}>{s.short}</span>
             </div>
