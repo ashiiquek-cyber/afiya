@@ -185,15 +185,21 @@ img { display: block; max-width: none; }
 .pill:hover .pill__icon { transform: rotate(45deg); }
 .pill:hover .pill__label { background: #f6efe4; }
 
-/* The hero opens onto the same teal field that carries the About section. */
+/* The hero opens onto the same scanner room, softened, which stays behind the About section. */
 .care-opening {
   --gutter: clamp(24px, 5vw, 96px);
-  position: relative; isolation: isolate; background: #17605f;
+  position: relative; isolation: isolate; background: #0a1c1b;
 }
 .care-opening__sky, .care-hero__window {
   height: 100svh;
-  /* The same teal field as the hero, so the two sections read as one. */
-  background: #17605f radial-gradient(ellipse 55% 62% at 75% 50%, #3aaaab 0%, #298f91 45%, #17605f 100%);
+  /* The hero's room, already blurred (no live filter to slow the scroll), dimmed so the words read over it. */
+  background: #0a1c1b;
+  background-image:
+    radial-gradient(ellipse 75% 65% at 50% 48%, rgba(7, 24, 23, .56), rgba(7, 24, 23, .3) 60%, rgba(7, 24, 23, .66)),
+    url("/assets/hero/hero-scanner-soft.webp");
+  background-repeat: no-repeat;
+  background-size: auto, cover;
+  background-position: 0 0, center;
 }
 .care-opening__sky { position: sticky; top: 0; margin-bottom: -100svh; pointer-events: none; }
 
@@ -217,13 +223,6 @@ img { display: block; max-width: none; }
 .care-hero__morph { position: absolute; inset: 0; display: block; width: 100%; height: 100%; transform-origin: 50% 50%; visibility: hidden; }
 .care-hero.is-morph .care-hero__morph { visibility: visible; }
 .care-hero.is-morph .care-hero__particles { visibility: hidden; }
-.care-hero__callout { position: absolute; inset: 0; }
-.care-hero__callout > img { position: absolute; width: u(7); height: u(7); }
-.care-hero__leader { position: absolute; height: 1px; background: rgba(255, 255, 255, .55); }
-.care-hero__label {
-  position: absolute; white-space: nowrap; font: 500 u(10)/normal var(--mono);
-  letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .9);
-}
 .care-hero__main { position: absolute; inset-inline-start: u(120); top: u(220); width: u(560); }
 .care-hero__copy h1 { font: 500 u(88)/.92 var(--serif); letter-spacing: -.07em; margin: 0; white-space: nowrap; font-feature-settings: "dlig", "salt"; }
 .care-hero__copy em { display: block; font-style: normal; color: var(--mint); }
@@ -253,6 +252,76 @@ img { display: block; max-width: none; }
 /* Hide the floating pill while the hero is visible (the hero has its own WhatsApp button). */
 .nav[data-care-hero="true"] ~ .pill-wrap, .nav[data-care-hero="true"] ~ .rtl-page .pill-wrap { visibility: hidden; }
 
+/* Wide screens: the whole body stands in the middle, head to toe. The square picture is sized from the screen's
+   height (the body is 51% of it) and the canvas covers CROP in ScrollFX. */
+@media (min-width: 851px) {
+  .care-hero__figure {
+    --fig: 160svh;
+    inset-inline-start: calc(50% - var(--fig) / 2); top: calc(54svh - var(--fig) * .502);
+    width: var(--fig); height: var(--fig);
+  }
+  .care-hero__morph { inset: auto; left: 31.667%; top: 18.75%; width: 36.667%; height: 62.917%; }
+}
+/* Squarer screens have no room beside the headline for a centred figure, so it steps to the far side. */
+@media (min-width: 851px) and (max-aspect-ratio: 7/5) {
+  .care-hero__figure { inset-inline-start: calc(70% - var(--fig) / 2); }
+}
+
+/* Wide screens: the body stands in a scanner room. The picture is sized and placed by the screen's height, like the
+   figure, so the ring of light stays round its chest; --cx is where the figure's centre falls. On very wide screens
+   the width takes over so the room still reaches both edges. */
+@media (min-width: 851px) {
+  .care-opening {
+    --cx: 50vw;
+    --w: max(204.4svh, 118.8vw);
+    --h: calc(var(--w) * .5625);
+  }
+  /* The soft room lines up with the sharp one, so nothing shifts as one gives way to the other. */
+  .care-opening__sky, .care-hero__window {
+    background-size: auto, var(--w) var(--h);
+    background-position: 0 0, calc(var(--cx) - var(--w) * .5788) calc(37.2svh - var(--h) * .372);
+  }
+  .care-hero__photo {
+    background: #0a1c1b;
+    background-image:
+      linear-gradient(90deg, rgba(5, 22, 22, .7), rgba(5, 22, 22, .2) 36%, transparent 52%),
+      linear-gradient(rgba(5, 22, 22, .45), transparent 18%, transparent 78%, rgba(5, 22, 22, .55)),
+      radial-gradient(ellipse 28svh 48svh at var(--cx) 58svh, rgba(4, 22, 22, .72), rgba(4, 22, 22, .4) 55%, transparent),
+      linear-gradient(rgba(4, 18, 18, .14), rgba(4, 18, 18, .14)),
+      url("/assets/hero/hero-scanner.webp");
+    background-repeat: no-repeat;
+    background-size: auto, auto, auto, auto, var(--w) var(--h);
+    background-position: 0 0, 0 0, 0 0, 0 0, calc(var(--cx) - var(--w) * .5788) calc(37.2svh - var(--h) * .372);
+  }
+  /* Arabic reads from the right: the room is mirrored, so its dark side stays behind the words. */
+  [dir="rtl"] .care-hero__photo, [dir="rtl"] .care-opening__sky, [dir="rtl"] .care-hero__window { transform: scaleX(-1); }
+  .care-hero__copy { text-shadow: 0 1px 18px rgba(3, 20, 20, .75); }
+}
+@media (min-width: 851px) and (max-aspect-ratio: 7/5) {
+  .care-opening { --cx: 70vw; --w: max(204.4svh, 121vw); }
+}
+
+/* Phones and tablets: the hero is a dark room and the scanner sits round the figure, which flows under the words.
+   The picture is sized from the figure's box and fades into the same dark on every side. */
+@media (max-width: 850px) {
+  .care-hero__photo { background: #0a1c1b; }
+  .care-hero__figure::before {
+    content: ""; position: absolute; z-index: -1; pointer-events: none;
+    inset-inline-start: -40.6%; top: 6.9%; width: 156.6%; aspect-ratio: 16 / 9;
+    box-shadow: inset 0 0 0 2px #0a1c1b, 0 0 0 1px #0a1c1b; /* hides the hairline a fractional width leaves */
+    background:
+      radial-gradient(ellipse 17% 52% at 57.9% 56%, rgba(4, 22, 22, .66), rgba(4, 22, 22, .36) 55%, transparent),
+      linear-gradient(90deg, #0a1c1b 1%, transparent 16%, transparent 84%, #0a1c1b 99%),
+      linear-gradient(#0a1c1b, transparent 30%, transparent 62%, #0a1c1b),
+      url("/assets/hero/hero-scanner.webp") center / 100% 100%;
+  }
+  [dir="rtl"] .care-hero__figure::before { transform: scaleX(-1); }
+}
+/* Without the scroll transition (reduced motion), the dark room still has to meet the teal below it softly. */
+.care-opening:not(.care-opening--motion) .care-hero__photo::after {
+  content: ""; position: absolute; inset: auto 0 0; height: 18%; background: linear-gradient(transparent, #0a1c1b);
+}
+
 /* Arrival: the figure breathes, the words rise in. */
 @media (prefers-reduced-motion: no-preference) {
   .care-hero__particles, .care-hero__morph { animation: care-breathe 3.2s ease-in-out infinite alternate; }
@@ -266,11 +335,12 @@ img { display: block; max-width: none; }
 
 /* Phones and tablets: copy, then the figure, then the stats in a 2 x 2 grid. */
 @media (max-width: 850px) {
-  .care-hero { height: auto; min-height: 0; display: flex; flex-direction: column; padding: 108px var(--gutter) 28px; }
+  .care-hero { height: auto; min-height: 100svh; display: flex; flex-direction: column; padding: 108px var(--gutter) 28px; }
   .care-hero__main, .care-hero__figure { position: relative; inset: auto; width: auto; }
   .care-hero__main { order: 1; }
-  .care-hero__figure { order: 2; z-index: 0; width: min(100%, 420px); height: auto; aspect-ratio: 1; align-self: center; margin: 8px 0 -8px; }
-  .care-hero__callout, .care-hero__morph { display: none; }
+  .care-hero__figure { order: 2; z-index: 0; width: min(100%, 420px); height: auto; aspect-ratio: 1; align-self: center; margin: auto 0; }
+  .care-hero__morph { display: none; }
+  .care-hero__window { z-index: 1; } /* `order` above would otherwise paint the room over the incoming teal */
   .care-hero__copy h1 { font-size: clamp(56px, 15vw, 96px); white-space: normal; }
   .care-hero__summary { width: auto; max-width: 46ch; margin-top: 20px; font-size: 16px; }
   .care-hero__actions { flex-wrap: wrap; gap: 14px 22px; margin-top: 24px; }
@@ -279,12 +349,18 @@ img { display: block; max-width: none; }
 /* ---------- 03 About ---------- */
 .about {
   height: u(1250);
-  /* Teal like the hero all the way down; the sky of the next section blends in from this teal. */
-  background: linear-gradient(180deg, transparent 35%, #17605f 52%, #17605f 78%, #2f7774 88%, #5f9f9a 100%);
+  /* Clear over the soft room, which deepens and then lifts into the teal the next section's sky starts from. */
+  --fall: linear-gradient(180deg, transparent 56%, rgba(10, 28, 27, .85) 72%, #0a1c1b 78%, #16403e 86%, #356f6b 93%, #5f9f9a 100%);
+  background: var(--fall);
   color: #fff;
 }
+/* Without the scroll transition the hero simply scrolls off in solid dark, so the room fades in below it. */
+.care-opening:not(.care-opening--motion) .about { background: linear-gradient(#0a1c1b, transparent 22%), var(--fall); }
 .about .h24, .about .b12, .about .l10 { color: #fff; }
 .about > img.sp { filter: brightness(0) invert(1); }
+/* The opening statement is set larger than other leads. Phones keep the shared size. */
+@media (min-width: 1024px) { .about > .lead { font-size: u(40); } }
+@media (min-width: 851px) and (max-width: 1023px) { .about > .lead { font-size: 28px; } }
 
 /* ---------- 04/05 Flight ---------- */
 @font-face {
@@ -345,10 +421,6 @@ img { display: block; max-width: none; }
 }
 .journey__services { margin-top: 1.667vw; white-space: normal; }
 .journey__services dl { display: grid; grid-template-columns: 1fr 1fr; gap: .14vw .833vw; margin-top: .833vw; }
-.journey__cabin {
-  position: absolute; top: 6.667vw; left: 50%; transform: translateX(-50%);
-  width: 36vw; height: calc(100% - 9.167vw); object-fit: contain;
-}
 
 @media (min-width: 1024px) {
   .flight .h24 { font-size: 1.667vw; }
@@ -376,9 +448,6 @@ img { display: block; max-width: none; }
     .flight__jet {
       display: block; width: 100%; height: auto; transform: translateY(-50%);
       mask: url("/assets/flight/jet-mask.webp") center top / 100% 150% no-repeat;
-    }
-    .journey__cabin {
-      mask: url("/assets/flight/cabin-mask.webp") 50% 200% / 100% 0% no-repeat;
     }
   }
 
@@ -602,14 +671,14 @@ img { display: block; max-width: none; }
   .pill__label { font-size: 13px; padding: 13px 20px; }
   .pill__icon { width: 40px; height: 40px; }
 
-  .about { background: linear-gradient(transparent, transparent 30%, #17605f 48%, #17605f 78%, #2f7774 88%, #5f9f9a 100%); }
+  .about { --fall: linear-gradient(transparent 56%, rgba(10, 28, 27, .85) 72%, #0a1c1b 80%, #16403e 87%, #356f6b 94%, #5f9f9a 100%); }
   .about > .lead { color: #fff; }
   .flyto, .journey {
     display: flex; flex-direction: column; gap: 32px; height: auto; min-height: 0;
     padding: 72px 20px 48px;
   }
   .flyto__title, .flyto__subtitle, .flyto__description, .journey__title,
-  .journey__description, .journey__facts, .journey__cabin {
+  .journey__description, .journey__facts {
     position: static; width: 100%; transform: none;
   }
   .flight__track { display: flex; flex-direction: column; }
@@ -625,7 +694,6 @@ img { display: block; max-width: none; }
   .journey::before { display: none; }
   .journey__title .d72 { font-size: 44px; }
   .journey__description > .l10 { margin-top: 24px; }
-  .journey__cabin { order: -1; height: min(64svh, 500px); }
   .journey__stages, .journey__services { padding-top: 12px; }
   .journey__stages { gap: 16px; }
   .journey__services { margin-top: 24px; }

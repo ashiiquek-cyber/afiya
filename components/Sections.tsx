@@ -7,16 +7,6 @@ import { lp } from "@/lib/lang";
 import { Accordion, KochiClock } from "./Interactive";
 import { GlobeRoller } from "./Globe";
 
-
-// Hero callouts, in px on the 1440 canvas relative to the particle figure's top-left (Figma 606:422).
-// `x`/`y` is the dot; the leader line runs right (`ltr`) or left from it; the label sits at its far end.
-const HERO_CALLOUTS = [
-  { x: 406.5, y: 218.5, line: [414, 176], text: 600 },
-  { x: 419.5, y: 304.5, line: [427, 163], text: 600 },
-  { x: 392.5, y: 288.5, line: [300, 92], text: 148 },
-  { x: 392.5, y: 516.5, line: [300, 92], text: 148 },
-] as const;
-
 /** Masked lines that rise into place (headline reveal). */
 function Lines({ lines, className }: { lines: string[]; className: string }) {
   return (
@@ -70,7 +60,6 @@ export function FloatingPill({ lang = "en" }: P) {
 /* ------------------------------------------------------------- 01 Hero */
 export function Intro({ lang = "en" }: P) {
   const { ui } = getCopy(lang);
-  const cu = (n: number) => `calc(var(--u) * ${n})`;
   return (
     <section id="top" className="care-hero" data-nav="light" aria-labelledby="care-title">
       <div className="care-hero__photo" aria-hidden="true" />
@@ -81,17 +70,6 @@ export function Intro({ lang = "en" }: P) {
           fetchPriority="high" decoding="async" alt="" />
         {/* Scroll-driven morph (body to lungs, heart, brain, joints): the frames are drawn here once loaded. */}
         <canvas className="care-hero__morph" width={1200} height={1200} aria-hidden="true" />
-        {HERO_CALLOUTS.map((c, i) => {
-          return (
-            <div key={i} className="care-hero__callout" aria-hidden="true">
-              <img src="/assets/hero/callout-dot.svg" alt="" style={{ left: cu(c.x), top: cu(c.y) }} />
-              <span className="care-hero__leader" style={{ left: cu(c.line[0]), top: cu(c.y + 3.5), width: cu(c.line[1]) }} />
-              <span className="care-hero__label" style={{ left: cu(c.text), top: cu(c.y - 3.5) }}>
-                <bdi dir={lang === "ar" ? "rtl" : "ltr"}>{ui.heroCallouts[i]}</bdi>
-              </span>
-            </div>
-          );
-        })}
        </div>
       </div>
       <div className="care-hero__main">
@@ -118,10 +96,10 @@ export function About({ lang = "en" }: P) {
       <h2 id="about-h" className="sr-only">
         {ui.aboutH}
       </h2>
-      <p className="abs lead white" style={at(361, 163, 744)} data-reveal="words">
+      <p className="abs lead white" style={at(160, 100, 1120)} data-reveal="words">
         {ui.aboutLead}
       </p>
-      <img className="abs sp" src="/assets/icons/logo-mark.svg" alt="" style={at(96, 720, 40, 40)} data-reveal="up" />
+      <img className="abs sp" src="/t/ui/afiya-mark.png" alt="" style={at(96, 720, 40, 40)} data-reveal="up" />
       <p className="abs l10" style={at(276, 722)} data-reveal="up">
         {ui.brand}
         <br />
@@ -189,9 +167,6 @@ export function Flight({ lang = "en" }: P) {
                 </dl>
               </div>
             </div>
-            <Image className="journey__cabin" src="/assets/scenes/flight-cabin.avif"
-              alt={ui.cabinAlt}
-              width={1056} height={1416} sizes="32vw" />
           </section>
         </div>
         <div className="flight__aircraft" aria-hidden="true">

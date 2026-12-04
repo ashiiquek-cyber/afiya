@@ -31,7 +31,7 @@ export default function ScrollFX() {
     media.add("(prefers-reduced-motion: no-preference)", () => {
       const lenis = window.matchMedia("(pointer: coarse)").matches
         ? null
-        : new Lenis({ lerp: 0.14, anchors: { offset: 0 } });
+        : new Lenis({ lerp: 0.1, anchors: { offset: 0 } });
       const raf = (time: number) => lenis?.raf(time * 1000);
       if (lenis) {
         lenis.on("scroll", ScrollTrigger.update);
@@ -40,7 +40,9 @@ export default function ScrollFX() {
       }
 
       const sizes = gsap.matchMedia();
-      sizes.add("(min-height: 440px)", heroTransition);
+      // The hero is built differently either side of 850px, so it is rebuilt when a window crosses that width.
+      sizes.add("(min-height: 440px) and (min-width: 851px)", heroTransition);
+      sizes.add("(min-height: 440px) and (max-width: 850.98px)", heroTransition);
       sizes.add("(min-width: 1024px)", () => {
         const resetFlight = flightScene(nav);
         const resetWords = paragraphToHeadline();
@@ -93,29 +95,27 @@ function heroTransition() {
   const nav = document.querySelector<HTMLElement>(".nav");
   const image = morph ? figure : hero.querySelector(".care-hero__particles");
 
-  // The figure morphs on its own clock (body, lungs, heart, brain, knee, then round again); scroll is not involved.
-  let auto: gsap.core.Timeline | undefined;
+  // On wide screens the whole body stands in the middle of the hero, drawn as dots sharp enough for that size.
+  let body: HTMLImageElement | undefined;
+  const render = () => {
+    if (!morph || !body?.complete || !body.naturalWidth) return;
+    drawBody(canvas, body);
+    hero.classList.add("is-morph");
+  };
   if (morph) {
-    loadMorphFrames();
-    const state = { f: 0 };
-    const render = () => drawMorph(hero, canvas, state.f);
-    const callouts = hero.querySelectorAll(".care-hero__callout");
-    auto = gsap.timeline({ repeat: -1, delay: 1.8 });
-    auto.to(callouts, { opacity: 0, duration: .4 }, 0);
-    HOLDS.slice(1).forEach((frame, k) => {
-      auto!.to(state, { f: frame, duration: 1.6, ease: "power1.inOut", onUpdate: render }, k * 3.4); // morph, then hold 1.8s
-    });
-    const back = (HOLDS.length - 1) * 3.4;
-    auto.to(canvas, { opacity: 0, duration: .6 }, back)
-      .call(() => { state.f = 0; render(); }, undefined, back + .6)
-      .to(canvas, { opacity: 1, duration: .6 }, back + .6)
-      .to(callouts, { opacity: 1, duration: .5 }, back + 1)
-      .to({}, { duration: 2 }, back + 1.2); // rest on the body before the next round
-    // Draw frame 0 as soon as it has loaded, so the poster hands over without a jump.
-    frameCache[0]?.decode?.().then(render).catch(() => {});
+    body = new Image();
+    body.src = BODY_SRC;
+    // Draw as soon as it has loaded, so the poster hands over without a jump.
+    body.decode().then(() => { if (opening.isConnected && opening.classList.contains("care-opening--motion")) render(); }).catch(() => {});
   }
 
-  // On wide screens the organ breaks into particles that regroup as the About paragraph (background untouched).
+  // With a mouse, the figure's particles part around the cursor.
+  const touch = morph && window.matchMedia("(hover: hover) and (pointer: fine)").matches
+    ? figureTouch(hero, canvas, () => (timeline.scrollTrigger?.progress ?? 0) > .001)
+    : undefined;
+
+  // On wide screens the organ breaks into particles that regroup as the About paragraph, one line at a time
+  // (background untouched).
   const lead = morph ? document.querySelector<HTMLElement>(".about > .lead") : null;
   const dust = morph && lead ? document.createElement("canvas") : null;
   let dustData: DustData | null = null;
@@ -125,27 +125,27 @@ function heroTransition() {
     if (armed || !dust || !lead || !canvas) return;
     const st = timeline.scrollTrigger;
     if (!st || st.progress <= 0.001) return; // sample only once the user has actually started scrolling
+    touch?.reset(); // sample the figure whole
     dustData = buildDust(hero, canvas, lead, dust, st.end);
     armed = !!dustData; // a failed sample is retried on the next frame
   };
   const paint = () => { arm(); if (dust && dustData) drawDust(dust, dustData, state.s, state.f, state.a); };
 
   const timeline = gsap.timeline({
+    // Drawn once per update, however many of the dust's values moved in it.
+    onUpdate: () => { if (dust) paint(); },
     scrollTrigger: {
       trigger: hero, start: "bottom bottom",
-      end: () => "+=" + (dust ? Math.round(window.innerHeight * 3) : Math.round(sky.offsetHeight * .95)),
+      end: () => "+=" + (dust ? Math.round(window.innerHeight * DUST_SCREENS) : Math.round(sky.offsetHeight * .95)),
       pin: true, scrub: true, invalidateOnRefresh: true, anticipatePin: 1,
       onUpdate: ({ progress }) => {
         actions.inert = progress > (dust ? .05 : .45);
-        if (dust) {
-          if (progress > .001) auto?.pause();
-          else { auto?.resume(); armed = false; dustData = null; } // back at rest: forget the sample
-        }
+        if (dust && progress <= .001) { armed = false; dustData = null; } // back at rest: forget the sample
       },
-      onRefresh: () => { armed = false; dustData = null; },
+      onRefresh: () => { armed = false; dustData = null; touch?.reset(); render(); }, // redrawn for the new size
       // The nav sheet is only drawn once the hero is behind us.
-      onLeave: () => { nav?.setAttribute("data-past-hero", "true"); auto?.pause(); },
-      onEnterBack: () => { nav?.removeAttribute("data-past-hero"); if (!dust) auto?.resume(); },
+      onLeave: () => { nav?.setAttribute("data-past-hero", "true"); },
+      onEnterBack: () => { nav?.removeAttribute("data-past-hero"); },
     },
   });
 
@@ -158,16 +158,19 @@ function heroTransition() {
     const revealMode = lead.getAttribute("data-reveal");
     lead.removeAttribute("data-reveal");
     timeline
-      .fromTo(".care-hero__copy", { y: 0, autoAlpha: 1 }, { y: -24, autoAlpha: 0, duration: .12, ease: "sine.in" }, 0)
-      .to(state, { a: 1, duration: .08, ease: "none", onUpdate: paint }, 0)
-      .to(figure, { opacity: 0, duration: .1, ease: "none" }, 0)
-      .to(state, { s: 1, duration: .42, ease: "none", onUpdate: paint }, 0)
-      .to(state, { f: 1, duration: .66, ease: "none", onUpdate: paint }, .24)
-      .fromTo(lead, { opacity: 0 }, { opacity: 1, duration: .1, ease: "none" }, .9)
-      .to(state, { a: 0, duration: .1, ease: "none", onUpdate: paint }, .9)
+      .fromTo(".care-hero__copy", { y: 0, autoAlpha: 1 }, { y: -24, autoAlpha: 0, duration: screens(.48), ease: "sine.in" }, 0)
+      .to(state, { a: 1, duration: screens(.32), ease: "none" }, 0)
+      .to(figure, { opacity: 0, duration: screens(.4), ease: "none" }, 0)
+      // The sharp room softens into the blurred copy behind it before the first line forms.
+      .fromTo(photo, { opacity: 1 }, { opacity: 0, duration: screens(.64), ease: "sine.inOut" }, 0)
+      .to(state, { s: 1, duration: screens(.88), ease: "none" }, 0)
+      .to(state, { f: 1, duration: screens(LINES_TO - LINES_FROM), ease: "none" }, screens(LINES_FROM))
+      // The canvas carries the sharp lines until the pin ends. Only there does the real paragraph sit exactly
+      // beneath them, so that is where the two swap.
+      .fromTo(lead, { opacity: 0 }, { opacity: 1, duration: .001, ease: "none" }, .999)
       .set(hero, { visibility: "hidden" }, 1);
     return () => {
-      auto?.kill();
+      touch?.destroy();
       dust.remove();
       if (revealMode) lead.setAttribute("data-reveal", revealMode);
       nav?.removeAttribute("data-past-hero");
@@ -179,14 +182,16 @@ function heroTransition() {
 
   // The photograph drifts back as the window light takes over: copy lifts away, then the sky dissolves in.
   // Explicit start values: the entrance animation may still be mid-flight when this timeline is built.
-  timeline.fromTo(morph ? ".care-hero__copy" : ".care-hero__copy, .care-hero__callout", { y: 0, autoAlpha: 1 }, { y: -24, autoAlpha: 0, duration: .4, ease: "sine.in" }, 0)
-    .to(image, { scale: 1.08, autoAlpha: 0, duration: .8, ease: "none" }, 0)
-    .fromTo(sky, { opacity: 0 }, { opacity: 1, duration: .7, ease: "sine.inOut" }, .25)
+  timeline.fromTo(".care-hero__copy", { y: 0, autoAlpha: 1 }, { y: -24, autoAlpha: 0, duration: .4, ease: "sine.in" }, 0)
+    .to(image, { scale: 1.08, autoAlpha: 0, duration: .45, ease: "none" }, 0)
+    // The sharp room goes dark before the soft one rises: they sit differently, so they are never both on screen.
+    .fromTo(figure, { opacity: 1 }, { opacity: 0, duration: .45, ease: "sine.in" }, 0)
+    .fromTo(sky, { opacity: 0 }, { opacity: 1, duration: .55, ease: "sine.inOut" }, .45)
     // Both skies now occupy the same pixels. Let About scroll across the stationary backdrop.
     .set(hero, { visibility: "hidden" }, 1);
 
   return () => {
-    auto?.kill();
+    touch?.destroy();
     nav?.removeAttribute("data-past-hero");
     opening.classList.remove("care-opening--motion");
     hero.classList.remove("is-morph");
@@ -195,9 +200,53 @@ function heroTransition() {
 }
 
 /* Particle hand-off: sample the organ on screen as starting points and the About paragraph (laid out where it
-   will stand when the hero lets go) as end points. Everything is in viewport pixels. */
+   will stand when the hero lets go) as end points. The paragraph forms line by line. Everything is in viewport
+   pixels. */
 const DUST_N = 14000;
-type DustData = { sx: Float32Array; sy: Float32Array; ax: Float32Array; ay: Float32Array; tx: Float32Array; ty: Float32Array; d: Float32Array };
+const DUST_SCREENS = 2.3; // how long the hero stays pinned, in screen heights
+// Lines arrive in pairs. The first pair takes its time; the rest follow more quickly. Screen heights of scrolling.
+const LINES_FROM = .64, LINES_TO = 2.14, FIRST_STEP = .533, LINES_PER_STEP = 2, STEP_OVERLAP = .6;
+const screens = (n: number) => n / DUST_SCREENS; // a position on the pinned timeline
+type DustLine = { text: string; left: number; width: number; baseline: number };
+type DustData = {
+  sx: Float32Array; sy: Float32Array; ax: Float32Array; ay: Float32Array; tx: Float32Array; ty: Float32Array;
+  d: Float32Array; line: Uint8Array; lines: DustLine[]; type: CSSStyleDeclaration;
+};
+
+/* The lines exactly as the browser wrapped them, so the dust can't disagree with the real paragraph. */
+function domLines(el: HTMLElement) {
+  const lines: { words: string[]; top: number; left: number; right: number }[] = [];
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const range = document.createRange();
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    for (const match of (node.textContent || "").matchAll(/\S+/g)) {
+      range.setStart(node, match.index);
+      range.setEnd(node, match.index + match[0].length);
+      const r = range.getBoundingClientRect();
+      const line = lines[lines.length - 1];
+      if (line && Math.abs(r.top - line.top) < r.height / 2) {
+        line.words.push(match[0]);
+        line.left = Math.min(line.left, r.left);
+        line.right = Math.max(line.right, r.right);
+      } else lines.push({ words: [match[0]], top: r.top, left: r.left, right: r.right });
+    }
+  }
+  return lines;
+}
+
+/* One paragraph line, stretched to the width the page gave it (covers canvases without letterSpacing). */
+function fillLine(t: TypeCtx, line: DustLine) {
+  const rtl = t.direction === "rtl";
+  t.textAlign = "left";
+  const measured = t.measureText(line.text).width;
+  if (!measured) return;
+  t.save();
+  t.translate(line.left, line.baseline);
+  t.scale(line.width / measured, 1);
+  t.direction = rtl ? "rtl" : "ltr";
+  t.fillText(line.text, 0, 0);
+  t.restore();
+}
 
 function buildDust(hero: HTMLElement, morph: HTMLCanvasElement, lead: HTMLElement, dust: HTMLCanvasElement, endScroll: number): DustData | null {
   const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -206,50 +255,70 @@ function buildDust(hero: HTMLElement, morph: HTMLCanvasElement, lead: HTMLElemen
   dust.height = Math.round(hr.height * dpr);
 
   // Start points: bright pixels of the figure as it is drawn right now.
-  const S = 360;
+  const S = 360, SH = Math.round(S * morph.height / morph.width);
   const sc = document.createElement("canvas");
-  sc.width = sc.height = S;
+  sc.width = S;
+  sc.height = SH;
   const sctx = sc.getContext("2d", { willReadFrequently: true });
   if (!sctx) return null;
-  sctx.drawImage(morph, 0, 0, S, S);
-  const sd = sctx.getImageData(0, 0, S, S).data;
+  sctx.drawImage(morph, 0, 0, S, SH);
+  const sd = sctx.getImageData(0, 0, S, SH).data;
   const src: number[] = [];
-  for (let i = 0; i < S * S; i++) if (sd[i * 4 + 3] > 60) src.push(i);
+  for (let i = 0; i < S * SH; i++) if (sd[i * 4 + 3] > 50) src.push(i);
   if (src.length < 200) return null;
-  const mr = morph.getBoundingClientRect();
+  const live = morph.getBoundingClientRect();
+  const corner = pinnedCorner(hero);
+  const mr = {
+    left: corner.left + (live.left - hr.left), top: corner.top + (live.top - hr.top), width: live.width, height: live.height,
+  };
 
-  // End points: the paragraph, wrapped to the same width, at the spot it will occupy when the pin ends.
+  // End points: each line of the paragraph, at the spot it will occupy when the pin ends.
   const W = document.documentElement.clientWidth;
   const H = window.innerHeight;
   const cs = getComputedStyle(lead);
-  const lr = lead.getBoundingClientRect();
-  const fs = parseFloat(cs.fontSize);
-  const lh = parseFloat(cs.lineHeight) || fs * 1.3;
-  const top = lr.top + window.scrollY - endScroll;
   const tc = document.createElement("canvas");
   tc.width = W;
   tc.height = H;
-  const t = tc.getContext("2d", { willReadFrequently: true }) as (CanvasRenderingContext2D & { letterSpacing?: string }) | null;
+  const t = tc.getContext("2d", { willReadFrequently: true }) as TypeCtx | null;
   if (!t) return null;
   const rtl = setType(t, cs);
-  t.textBaseline = "top";
-  const lines = wrapText(t, lead.textContent || "", lr.width);
-  const x0 = rtl ? lr.right : lr.left;
-  lines.forEach((l, i) => t.fillText(l, x0, top + i * lh + (lh - fs) / 2));
-  const td = t.getImageData(0, 0, W, H).data;
+  t.textBaseline = "alphabetic";
+  const ascent = t.measureText("Hg").fontBoundingBoxAscent;
+  const shift = window.scrollY - endScroll;
+  const lines: DustLine[] = domLines(lead).map((l) => ({
+    text: l.words.join(" "), left: l.left, width: l.right - l.left, baseline: l.top + shift + ascent,
+  }));
+
+  // Sample line by line, so every particle knows which line it belongs to.
   const tgt: number[] = [];
-  for (let i = 0; i < W * H; i++) if (td[i * 4 + 3] > 128) tgt.push(i);
+  const owner: number[] = [];
+  const size = parseFloat(cs.fontSize);
+  lines.forEach((l, n) => {
+    // Only the strip this line occupies: reading back the whole screen for every line stalls the first scroll.
+    const x0 = Math.max(0, Math.floor(l.left - size / 2)), x1 = Math.min(W, Math.ceil(l.left + l.width + size / 2));
+    const y0 = Math.max(0, Math.floor(l.baseline - size * 1.3)), y1 = Math.min(H, Math.ceil(l.baseline + size * .6));
+    if (x1 <= x0 || y1 <= y0) return;
+    t.clearRect(0, 0, W, H);
+    fillLine(t, l);
+    const bw = x1 - x0;
+    const td = t.getImageData(x0, y0, bw, y1 - y0).data;
+    for (let i = 0; i < bw * (y1 - y0); i++) {
+      if (td[i * 4 + 3] > 128) { tgt.push((y0 + Math.floor(i / bw)) * W + x0 + (i % bw)); owner.push(n); }
+    }
+  });
   if (tgt.length < 200) return null;
 
   const D: DustData = {
     sx: new Float32Array(DUST_N), sy: new Float32Array(DUST_N), ax: new Float32Array(DUST_N),
     ay: new Float32Array(DUST_N), tx: new Float32Array(DUST_N), ty: new Float32Array(DUST_N), d: new Float32Array(DUST_N),
+    line: new Uint8Array(DUST_N), lines, type: cs,
   };
   for (let k = 0; k < DUST_N; k++) {
     const si = src[(Math.random() * src.length) | 0];
-    const ti = tgt[Math.floor(((k + Math.random() * .5) / DUST_N) * tgt.length)];
+    const j = Math.floor(((k + Math.random() * .5) / DUST_N) * tgt.length);
+    const ti = tgt[j];
     const x = mr.left + (((si % S) + Math.random()) / S) * mr.width;
-    const y = mr.top + ((Math.floor(si / S) + Math.random()) / S) * mr.height;
+    const y = mr.top + ((Math.floor(si / S) + Math.random()) / SH) * mr.height;
     const ang = Math.random() * Math.PI * 2;
     const rad = 40 + Math.pow(Math.random(), 1.6) * 210; // most stay close, a few drift further
     D.sx[k] = x; D.sy[k] = y;
@@ -257,33 +326,74 @@ function buildDust(hero: HTMLElement, morph: HTMLCanvasElement, lead: HTMLElemen
     D.ay[k] = y + Math.sin(ang) * rad * 0.8 - Math.random() * 30;
     D.tx[k] = (ti % W) + (Math.random() - .5) * .5;
     D.ty[k] = Math.floor(ti / W) + (Math.random() - .5) * .5;
-    D.d[k] = Math.random() * .28;
+    // Within a line, dots arrive in reading order.
+    const l = lines[owner[j]];
+    const along = Math.min(1, Math.max(0, (D.tx[k] - l.left) / l.width));
+    D.line[k] = owner[j];
+    D.d[k] = (rtl ? 1 - along : along) * .2 + Math.random() * .1;
   }
   return D;
 }
 
-/* s: 0 to 1 scatter outward, f: 0 to 1 regroup into the text, a: overall opacity. */
+/* Where the hero's corner sits while it is pinned by its bottom edge. Worked out rather than measured: after a
+   fast jump the dust can be drawn a tick before the pin is applied. */
+function pinnedCorner(hero: HTMLElement) {
+  return { left: hero.parentElement!.getBoundingClientRect().left, top: window.innerHeight - hero.offsetHeight };
+}
+
+/* s: 0 to 1 scatter outward, f: 0 to 1 form the paragraph one line after another, a: overall opacity. */
 function drawDust(c: HTMLCanvasElement, D: DustData, s: number, f: number, a: number) {
-  const ctx = c.getContext("2d");
+  const ctx = c.getContext("2d") as TypeCtx | null;
   if (!ctx) return;
-  const r = c.getBoundingClientRect();
-  const dpr = c.width / r.width;
+  const r = pinnedCorner(c.parentElement!);
+  const dpr = c.width / c.offsetWidth;
   const loose = 1.5 * dpr, landed = 1.1 * dpr;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha = 1;
   ctx.clearRect(0, 0, c.width, c.height);
   if (a <= 0.001) return;
-  ctx.fillStyle = `rgba(255,255,255,${(0.9 * a).toFixed(3)})`;
+  ctx.fillStyle = "#fff";
   const es = 1 - Math.pow(1 - s, 3);
-  const g = f * 1.28;
+  const first = FIRST_STEP / (LINES_TO - LINES_FROM); // the first pair's share of f
+  const steps = Math.ceil(D.lines.length / LINES_PER_STEP);
+  // Whole number part: steps finished; fraction: progress of the current one.
+  const g = f <= first ? f / first : 1 + ((f - first) / (1 - first)) * (steps - 1);
+  // Each pair sets off while the one ahead is still settling, so the writing never comes to a stop between them.
+  const share = (1 - first) / Math.max(1, steps - 1);
+  const progress = (line: number) => {
+    const step = Math.floor(line / LINES_PER_STEP);
+    const from = step ? first + (step - 1 - STEP_OVERLAP) * share : 0;
+    const to = first + step * share;
+    return Math.min(1, Math.max(0, (f - from) / (to - from)));
+  };
+  const ramp = (from: number, to: number, v: number) => Math.min(1, Math.max(0, (v - from) / (to - from)));
+  // Dots still waiting for their line hang back as a faint cloud, which thins as each line draws from it.
+  const waiting = .9 - .5 * ramp(0, .8, g);
   for (let i = 0; i < DUST_N; i++) {
-    const q = Math.min(1, Math.max(0, g - D.d[i]));
+    const p = progress(D.line[i]);
+    const sharp = ramp(.76, 1, p);
+    if (sharp >= 1) continue; // this line is solid type now
+    const q = ramp(0, .55, p - D.d[i]);
     const ef = q * q * q * (q * (q * 6 - 15) + 10); // smootherstep: no snap at either end
     const x1 = D.sx[i] + (D.ax[i] - D.sx[i]) * es;
     const y1 = D.sy[i] + (D.ay[i] - D.sy[i]) * es;
     const x = x1 + (D.tx[i] - x1) * ef;
     const y = y1 + (D.ty[i] - y1) * ef;
     const size = loose + (landed - loose) * ef;
+    ctx.globalAlpha = a * (waiting + (.92 - waiting) * ef) * (1 - sharp);
     ctx.fillRect((x - r.left) * dpr, (y - r.top) * dpr, size, size);
   }
+  setType(ctx, D.type);
+  ctx.textBaseline = "alphabetic";
+  ctx.fillStyle = D.type.color;
+  ctx.setTransform(dpr, 0, 0, dpr, -r.left * dpr, -r.top * dpr);
+  D.lines.forEach((line, n) => {
+    const sharp = ramp(.76, 1, progress(n));
+    if (sharp <= 0) return;
+    ctx.globalAlpha = a * sharp;
+    fillLine(ctx, line);
+  });
+  ctx.globalAlpha = 1;
 }
 
 type TypeCtx = CanvasRenderingContext2D & { letterSpacing?: string };
@@ -324,21 +434,32 @@ function inkPoints(w: number, h: number, paint: (t: TypeCtx) => void): number[] 
   return pts;
 }
 
-/* Second hand-off: the About paragraph breaks up as it leaves and regroups as the "Fly to Kerala" headline.
-   No pin: starting points ride with the page, end points are where the headline sits when the flight scene sticks. */
+/* Second hand-off: the About paragraph breaks up as it leaves and its particles build the small Afiya logo below
+   it, which then breaks up in turn and regroups as the "Fly to Kerala" headline. The logo is only there once the
+   particles have made it. No pin: starting points and the logo ride with the page, end points are where the
+   headline sits when the flight scene sticks. */
 function paragraphToHeadline() {
   const lead = document.querySelector<HTMLElement>(".about > .lead");
   const flyto = document.querySelector<HTMLElement>(".flyto");
   const title = flyto?.querySelector<HTMLElement>(".flyto__title");
   const track = document.querySelector<HTMLElement>(".flight__track");
-  if (!lead || !flyto || !title || !track) return;
+  const emblem = document.querySelector<HTMLImageElement>(".about > img.sp");
+  const about = emblem?.parentElement;
+  if (!lead || !flyto || !title || !track || !emblem || !about) return;
+  // Through the filter, so the logo's own reveal tween (which drives opacity) can't bring it back early.
+  const showLogo = (v: number) => { emblem.style.filter = `brightness(0) invert(1) opacity(${v.toFixed(3)})`; };
 
   const c = document.createElement("canvas");
   c.setAttribute("aria-hidden", "true");
   c.className = "text-dust";
   document.body.appendChild(c);
 
-  type Cloud = { sx: Float32Array; sy: Float32Array; ox: Float32Array; oy: Float32Array; tx: Float32Array; ty: Float32Array; d: Float32Array };
+  type Cloud = {
+    sx: Float32Array; sy: Float32Array; ox: Float32Array; oy: Float32Array; tx: Float32Array; ty: Float32Array; d: Float32Array;
+    heads: { line: DustLine; type: CSSStyleDeclaration }[];
+    mx: Float32Array; my: Float32Array; bow: Float32Array; md: Float32Array;
+    logo: { x: number; y: number }; // its centre, in page pixels
+  };
   let cloud: Cloud | null = null;
 
   const build = (): Cloud | null => {
@@ -362,21 +483,41 @@ function paragraphToHeadline() {
         .forEach((l, i) => t.fillText(l, rtl ? lr.right : lr.left, i * lh + (lh - fs) / 2));
     });
 
+    // The headline exactly where the page will set it once the flight scene sticks.
     const fr = flyto.getBoundingClientRect();
+    const heads: Cloud["heads"] = [];
     const to = inkPoints(W, H, (t) => {
       title.querySelectorAll<HTMLElement>(":scope > span").forEach((span) => {
-        const rtl = setType(t, getComputedStyle(span));
-        t.textBaseline = "middle";
-        const r = span.getBoundingClientRect();
-        t.fillText(span.textContent || "", rtl ? r.right : r.left, r.top - fr.top + r.height / 2);
+        const type = getComputedStyle(span);
+        setType(t, type);
+        t.textBaseline = "alphabetic";
+        const ascent = t.measureText("Hg").fontBoundingBoxAscent;
+        domLines(span).forEach((l) => {
+          const line = { text: l.words.join(" "), left: l.left, width: l.right - l.left, baseline: l.top - fr.top + ascent };
+          heads.push({ line, type });
+          fillLine(t, line);
+        });
       });
     });
     if (from.length < 400 || to.length < 400) return null;
 
+    // Layout offsets, so the logo's own reveal animation can't shift the spot.
+    const ar = about.getBoundingClientRect();
+    const logo = {
+      x: ar.left + emblem.offsetLeft + emblem.offsetWidth / 2,
+      y: ar.top + window.scrollY + emblem.offsetTop + emblem.offsetHeight / 2,
+    };
+    // Each dot's place in the logo, sampled finer than it is shown so the thin strokes hold their shape.
+    const side = emblem.offsetWidth, fine = 4;
+    const ink = emblem.complete && emblem.naturalWidth
+      ? inkPoints(side * fine, side * fine, (t) => t.drawImage(emblem, 0, 0, side * fine, side * fine))
+      : [];
+
     const N = DUST_N;
     const D: Cloud = {
       sx: new Float32Array(N), sy: new Float32Array(N), ox: new Float32Array(N), oy: new Float32Array(N),
-      tx: new Float32Array(N), ty: new Float32Array(N), d: new Float32Array(N),
+      tx: new Float32Array(N), ty: new Float32Array(N), d: new Float32Array(N), heads,
+      mx: new Float32Array(N), my: new Float32Array(N), bow: new Float32Array(N), md: new Float32Array(N), logo,
     };
     const nf = from.length / 2, nt = to.length / 2;
     for (let k = 0; k < N; k++) {
@@ -391,39 +532,106 @@ function paragraphToHeadline() {
       const rad = 40 + Math.pow(Math.random(), 1.6) * 210;
       D.ox[k] = Math.cos(ang) * rad * 1.1;
       D.oy[k] = Math.sin(ang) * rad * .8;
-      D.d[k] = Math.random() * .28;
+      D.d[k] = Math.random();
+      if (ink.length) {
+        const m = ((Math.random() * ink.length) / 2 | 0) * 2;
+        D.mx[k] = (ink[m] + Math.random()) / fine - side / 2;
+        D.my[k] = (ink[m + 1] + Math.random()) / fine - side / 2;
+      } else { // image not in yet: a disc stands in for it
+        const turn = Math.random() * Math.PI * 2, out = Math.sqrt(Math.random()) * side * .45;
+        D.mx[k] = Math.cos(turn) * out;
+        D.my[k] = Math.sin(turn) * out;
+      }
+      D.bow[k] = (Math.random() - .5) * 140; // widens the streams into and out of the logo
+      D.md[k] = Math.random();
     }
     return D;
   };
 
   const clamp = (v: number) => Math.min(1, Math.max(0, v));
-  const draw = (p: number) => {
+  // Takes the trigger itself: it can call this while it is still being created.
+  const draw = (st: ScrollTrigger) => {
+    const p = st.progress;
     const live = p > 0 && p < 1;
-    const landed = clamp((p - .93) / .07);
+    const landed = clamp((p - .9) / .09);
     lead.style.visibility = p > .03 && live ? "hidden" : "";
-    title.style.opacity = String(p >= 1 ? 1 : landed);
-    const ctx = c.getContext("2d");
+    // The real headline is still on its way up until the very end, so showing it early would double it.
+    // The canvas turns the dots solid in place, and the two swap once they coincide.
+    title.style.opacity = p >= 1 ? "1" : "0";
+    const ctx = c.getContext("2d") as TypeCtx | null;
     if (!ctx) return;
     if (live && !cloud) cloud = build();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
     ctx.clearRect(0, 0, c.width, c.height);
-    if (!live || !cloud) return;
+    if (!live || !cloud) { showLogo(0); return; }
     const dpr = c.width / c.clientWidth;
     const es = 1 - Math.pow(1 - clamp(p / .45), 3);
-    const g = clamp((p - .3) / .65) * 1.28;
     // White on the teal, turning to ink as the page turns ivory.
     const k = clamp((p - .62) / .28);
     const mix = (v: number) => Math.round(255 + (v - 255) * k);
-    ctx.fillStyle = `rgba(${mix(49)},${mix(39)},${mix(38)},${(.92 * clamp(p / .03) * (1 - landed)).toFixed(3)})`;
+    ctx.fillStyle = `rgb(${mix(49)},${mix(39)},${mix(38)})`;
+    const alpha = .92 * clamp(p / .03) * (1 - landed);
     // The words ride with the page as they start to break, then hang on screen while they travel.
     const held = st.start + (window.scrollY - st.start) * (1 - clamp(p / .18));
+    // The logo scrolls with the page, so both streams are timed to where it is on screen: it is complete a little
+    // above mid-screen, holds for a moment, and the last dot has left before it nears the top.
+    const span = st.end - st.start;
+    const { x: lx, y: ly } = cloud.logo;
+    const reaches = (share: number) => (ly - window.innerHeight * share - st.start) / span;
+    const full = Math.min(.45, Math.max(.2, reaches(.45)));
+    const last = Math.min(.62, Math.max(full + .18, reaches(.12)));
+    const intoFrom = .04, intoRun = full - intoFrom;
+    const outFrom = full + .08, outRun = .94 - last;
+    const formed = clamp((p - (full - .08)) / .08); // dots in place turn into the solid mark
+    const made = formed * (1 - clamp((p - outFrom) / (last - outFrom))); // which thins as they leave again
+    showLogo(made);
+    const smoother = (q: number) => q * q * q * (q * (q * 6 - 15) + 10);
+    const cy = ly - window.scrollY;
     for (let i = 0; i < DUST_N; i++) {
-      const q = clamp(g - cloud.d[i]);
-      const ef = q * q * q * (q * (q * 6 - 15) + 10);
-      const x1 = cloud.sx[i] + cloud.ox[i] * es;
-      const y1 = cloud.sy[i] - held + cloud.oy[i] * es;
-      const size = (1.1 + .7 * Math.sin(Math.PI * ef)) * dpr;
-      ctx.fillRect((x1 + (cloud.tx[i] - x1) * ef) * dpr, (y1 + (cloud.ty[i] - y1) * ef) * dpr, size, size);
+      const into = clamp((p - intoFrom - cloud.md[i] * intoRun * .4) / (intoRun * .6));
+      const leaves = outFrom + cloud.d[i] * (last - outFrom);
+      const q = clamp((p - leaves) / outRun);
+      // A dot resting in the logo gives way to the solid mark.
+      const shown = q > 0 || into < 1 ? 1 : 1 - made;
+      if (shown <= 0) continue;
+      let x: number, y: number, swell: number;
+      if (q > 0) {
+        // Out from where the logo was when this dot left it.
+        const e = smoother(q);
+        const x0 = lx + cloud.mx[i];
+        const y0 = ly - (st.start + leaves * span) + cloud.my[i];
+        swell = Math.sin(Math.PI * e);
+        x = x0 + (cloud.tx[i] - x0) * e + cloud.bow[i] * swell;
+        y = y0 + (cloud.ty[i] - y0) * e;
+      } else {
+        const e = smoother(into);
+        const x1 = cloud.sx[i] + cloud.ox[i] * es;
+        const y1 = cloud.sy[i] - held + cloud.oy[i] * es;
+        swell = Math.sin(Math.PI * e);
+        x = x1 + (lx + cloud.mx[i] - x1) * e + cloud.bow[i] * swell;
+        y = y1 + (cy + cloud.my[i] - y1) * e;
+      }
+      const size = (.9 + .8 * swell) * dpr;
+      ctx.globalAlpha = alpha * shown;
+      ctx.fillRect(x * dpr, y * dpr, size, size);
     }
+    if (landed <= 0) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalAlpha = landed;
+    cloud.heads.forEach(({ line, type }) => {
+      setType(ctx, type);
+      ctx.textBaseline = "alphabetic";
+      ctx.fillStyle = type.color;
+      fillLine(ctx, line);
+    });
+  };
+
+  // Sampling the type takes a moment, so it is done while the page is quiet rather than on the first frame.
+  let queued = 0;
+  const prepare = () => {
+    window.clearTimeout(queued);
+    queued = window.setTimeout(() => { cloud ??= build(); }, 250);
   };
 
   const st = ScrollTrigger.create({
@@ -431,49 +639,180 @@ function paragraphToHeadline() {
     end: () => track.getBoundingClientRect().top + window.scrollY,
     refreshPriority: -1, // measured after the hero pin has added its space
     invalidateOnRefresh: true,
-    onUpdate: (self) => draw(self.progress),
-    onRefresh: (self) => { cloud = null; draw(self.progress); },
+    onUpdate: draw,
+    onRefresh: (self) => { cloud = null; draw(self); prepare(); },
   });
 
   return () => {
+    window.clearTimeout(queued);
     st.kill();
     c.remove();
+    emblem.style.filter = "";
     lead.style.visibility = "";
     title.style.opacity = "";
   };
 }
 
 /* Hero morph: 56 particle frames (Figma 594:*), held at body, lungs, heart, brain and knee. */
-const MORPH_FRAMES = 56;
-const HOLDS = [0, 11, 22, 33, 44];
-const frameCache: HTMLImageElement[] = [];
+/* The figure parts around the cursor. The picture on the canvas is cut into tiny grains; each is pushed clear of
+   the pointer and eases home again, so at rest it is the original picture, pixel for pixel. */
+const GRAIN = 2;       // canvas pixels per grain side
+const PART_REACH = 85; // radius of the opening, in screen pixels
+function figureTouch(hero: HTMLElement, canvas: HTMLCanvasElement, locked: () => boolean) {
+  type Grains = {
+    whole: ImageData; src: Uint32Array; out: ImageData; px: Uint32Array;
+    at: Uint32Array; dx: Float32Array; dy: Float32Array; give: Float32Array; swirl: Float32Array;
+  };
+  let grains: Grains | null = null;
+  // Pointer in canvas pixels; `force` swells with quick movement and settles again.
+  const pointer = { x: 0, y: 0, over: false, reach: 0, force: 0 };
 
-function loadMorphFrames() {
-  if (frameCache.length) return;
-  for (let i = 0; i < MORPH_FRAMES; i++) {
-    const img = new Image();
-    img.decoding = "async";
-    img.src = `/assets/hero/morph/f${String(i).padStart(2, "0")}.webp`;
-    frameCache.push(img);
-  }
+  const cut = (ctx: CanvasRenderingContext2D): Grains => {
+    const { width: w, height: h } = canvas;
+    const whole = ctx.getImageData(0, 0, w, h);
+    const src = new Uint32Array(whole.data.buffer);
+    const found: number[] = [];
+    for (let y = 0; y + GRAIN <= h; y += GRAIN) {
+      for (let x = 0; x + GRAIN <= w; x += GRAIN) {
+        const i = y * w + x;
+        if (src[i] >>> 24 > 8 || src[i + 1] >>> 24 > 8 || src[i + w] >>> 24 > 8 || src[i + w + 1] >>> 24 > 8) found.push(i);
+      }
+    }
+    const n = found.length;
+    const out = ctx.createImageData(w, h);
+    const G: Grains = {
+      whole, src, out, px: new Uint32Array(out.data.buffer), at: Uint32Array.from(found),
+      dx: new Float32Array(n), dy: new Float32Array(n), give: new Float32Array(n), swirl: new Float32Array(n),
+    };
+    for (let k = 0; k < n; k++) {
+      G.give[k] = .45 + Math.random() * .85;     // some grains fly further than others
+      G.swirl[k] = (Math.random() - .5) * .9;    // and not all straight outward
+    }
+    return G;
+  };
+
+  const reset = () => {
+    if (!grains) return false;
+    gsap.ticker.remove(tick);
+    canvas.getContext("2d")?.putImageData(grains.whole, 0, 0);
+    grains = null;
+    return true;
+  };
+
+  const tick = (_time: number, delta: number) => {
+    const ctx = canvas.getContext("2d");
+    if (!grains || !ctx) return;
+    if (locked()) { reset(); return; }
+    const G = grains, w = canvas.width, h = canvas.height;
+    const ease = 1 - Math.pow(.86, Math.min(3, delta / 16.7)); // same drift at any frame rate
+    pointer.force *= .92;
+    const R = pointer.reach * (1 + pointer.force);
+    let moving = false;
+    G.px.fill(0);
+    for (let k = 0; k < G.at.length; k++) {
+      const i = G.at[k];
+      const hx = i % w, hy = (i / w) | 0;
+      let tx = 0, ty = 0;
+      if (pointer.over) {
+        const ox = hx - pointer.x, oy = hy - pointer.y;
+        const d2 = ox * ox + oy * oy;
+        if (d2 < R * R) {
+          const d = Math.sqrt(d2) || 1;
+          const push = (R - d) * G.give[k] / d;
+          tx = (ox - oy * G.swirl[k]) * push;
+          ty = (oy + ox * G.swirl[k]) * push;
+        }
+      }
+      const dx = G.dx[k] += (tx - G.dx[k]) * ease;
+      const dy = G.dy[k] += (ty - G.dy[k]) * ease;
+      if (dx * dx + dy * dy > .2) moving = true;
+      const x = (hx + dx + .5) | 0, y = (hy + dy + .5) | 0;
+      if (x < 0 || y < 0 || x > w - GRAIN || y > h - GRAIN) continue;
+      const j = y * w + x;
+      G.px[j] = G.src[i]; G.px[j + 1] = G.src[i + 1];
+      G.px[j + w] = G.src[i + w]; G.px[j + w + 1] = G.src[i + w + 1];
+    }
+    if (!pointer.over && !moving) { reset(); return; }
+    ctx.putImageData(G.out, 0, 0);
+  };
+
+  /* Is there any of the figure under (or right beside) the pointer? */
+  const onFigure = (ctx: CanvasRenderingContext2D, x: number, y: number) => {
+    const r = 18;
+    const d = ctx.getImageData(Math.round(x) - r, Math.round(y) - r, r * 2, r * 2).data;
+    for (let i = 3; i < d.length; i += 4) if (d[i] > 60) return true;
+    return false;
+  };
+
+  const move = (e: PointerEvent) => {
+    if (e.pointerType === "touch" || locked() || !hero.classList.contains("is-morph")) return;
+    const r = canvas.getBoundingClientRect();
+    if (!r.width) return;
+    const k = canvas.width / r.width;
+    const x = (e.clientX - r.left) * k, y = (e.clientY - r.top) * k;
+    if (grains) pointer.force = Math.min(.5, pointer.force + Math.hypot(x - pointer.x, y - pointer.y) / k / 600);
+    pointer.x = x; pointer.y = y; pointer.reach = PART_REACH * k;
+    const inside = x >= 0 && y >= 0 && x < canvas.width && y < canvas.height;
+    if (grains) {
+      // Stays engaged anywhere over the figure's box, so the opening doesn't snap shut in the gap it made.
+      pointer.over = inside;
+      return;
+    }
+    const ctx = canvas.getContext("2d");
+    if (!inside || !ctx || !onFigure(ctx, x, y)) return;
+    grains = cut(ctx);
+    pointer.over = true;
+    pointer.force = 0;
+    gsap.ticker.add(tick);
+  };
+  const leave = () => { pointer.over = false; };
+
+  hero.addEventListener("pointermove", move);
+  hero.addEventListener("pointerleave", leave);
+  return {
+    reset,
+    destroy: () => {
+      hero.removeEventListener("pointermove", move);
+      hero.removeEventListener("pointerleave", leave);
+      reset();
+    },
+  };
 }
 
-function drawMorph(hero: HTMLElement, canvas: HTMLCanvasElement, f: number) {
+/* The whole body. CROP is the part of the 1200px square picture the canvas covers: the figure plus room for its
+   grains to move. The same numbers place the canvas in globals.scss. */
+const BODY_SRC = "/assets/hero/morph/f00.webp";
+const CROP = { x: 380, y: 225, w: 440, h: 755 };
+
+/* The picture is small for the size it is shown at, so it is laid down faintly for its glow and then redrawn as
+   dots: one for each lit pixel, set at the screen's own resolution. */
+function drawBody(canvas: HTMLCanvasElement, img: HTMLImageElement) {
+  const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+  const w = Math.round(canvas.offsetWidth * dpr), h = Math.round(canvas.offsetHeight * dpr);
   const ctx = canvas.getContext("2d");
-  const ready = (i: number) => !!frameCache[i] && frameCache[i].complete && frameCache[i].naturalWidth > 0;
-  const lo = Math.min(MORPH_FRAMES - 1, Math.floor(f));
-  if (!ctx || !ready(lo)) return;
-  const hi = Math.min(MORPH_FRAMES - 1, lo + 1);
-  const a = f - lo;
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.globalAlpha = 1;
-  ctx.drawImage(frameCache[lo], 0, 0, canvas.width, canvas.height);
-  if (a > .01 && ready(hi)) {
-    ctx.globalAlpha = a;
-    ctx.drawImage(frameCache[hi], 0, 0, canvas.width, canvas.height);
-    ctx.globalAlpha = 1;
+  const probe = document.createElement("canvas");
+  probe.width = CROP.w;
+  probe.height = CROP.h;
+  const pctx = probe.getContext("2d", { willReadFrequently: true });
+  if (!ctx || !pctx || !w || !h) return;
+  pctx.drawImage(img, CROP.x, CROP.y, CROP.w, CROP.h, 0, 0, CROP.w, CROP.h);
+  const d = pctx.getImageData(0, 0, CROP.w, CROP.h).data;
+  canvas.width = w;
+  canvas.height = h;
+  ctx.globalAlpha = .4;
+  ctx.drawImage(probe, 0, 0, w, h);
+  ctx.fillStyle = "#fff";
+  const k = w / CROP.w;
+  let seed = 7; // the same scatter every time it is redrawn
+  const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < CROP.w * CROP.h; i++) {
+    const a = d[i * 4 + 3] / 255;
+    if (a < .06) continue;
+    const size = (.7 + random() * .9) * dpr;
+    ctx.globalAlpha = Math.min(1, a * (.55 + random() * .75));
+    ctx.fillRect((i % CROP.w + random()) * k - size / 2, (Math.floor(i / CROP.w) + random()) * k - size / 2, size, size);
   }
-  hero.classList.add("is-morph");
+  ctx.globalAlpha = 1;
 }
 
 /* 04 → 05 · The screen and jet stick independently. The jet's initial ascent is
@@ -498,12 +837,9 @@ function flightScene(nav: HTMLElement | null) {
     scale: 0.4, yPercent: -15, ease: CustomEase.create("flight-settle", "0.5,0,0.75,0"),
     scrollTrigger: trigger("25% center", "85% bottom", 1.2),
   });
-  const reveal = gsap.timeline({
-    defaults: { ease: "none" }, scrollTrigger: trigger("85% bottom", "bottom bottom", true),
+  gsap.fromTo(".flight__jet", { maskSize: "100% 150%" }, {
+    maskSize: "100% 0%", ease: "none", scrollTrigger: trigger("85% bottom", "bottom bottom", true),
   });
-  reveal.fromTo(".flight__jet", { maskSize: "100% 150%" }, { maskSize: "100% 0%" }, 0)
-    .fromTo(".journey__cabin", { maskSize: "100% 0%", maskPosition: "50% 200%" },
-      { maskSize: "100% 150%", maskPosition: "50% 50%" }, 0);
 
   ScrollTrigger.create({
     trigger: scene, start: "top top", end: "bottom top",
