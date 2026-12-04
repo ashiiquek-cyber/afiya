@@ -4,7 +4,7 @@ import { svgPath } from "@/lib/svg";
 import { CITIES, DOCTORS, EMAIL, PHONE_LABEL, ROUTE_BOXES, WHATSAPP_URL, slugify } from "@/lib/content";
 import { getCopy, type Lang } from "@/lib/copy";
 import { lp } from "@/lib/lang";
-import { Accordion, KochiClock } from "./Interactive";
+import { Accordion, LocalClock } from "./Interactive";
 import { GlobeRoller } from "./Globe";
 
 /** Masked lines that rise into place (headline reveal). */
@@ -179,6 +179,9 @@ export function Flight({ lang = "en" }: P) {
 }
 
 /* ------------------------------------------------------- 06 Arranged */
+// Where patients write from, in the order of ui.gulfPlaces: Muscat, the UAE, Saudi Arabia.
+const GULF_ZONES = ["Asia/Muscat", "Asia/Dubai", "Asia/Riyadh"] as const;
+
 export function Arranged({ lang = "en" }: P) {
   const { ui, arranged } = getCopy(lang);
   return (
@@ -213,7 +216,15 @@ export function Arranged({ lang = "en" }: P) {
         <p className="abs l10" style={at(996, 976)}>
           {ui.infoTime}
         </p>
-        <KochiClock className="abs d48" style={at(1183, 972)} />
+        <LocalClock timeZone="Asia/Kolkata" className="abs d48" style={at(1183, 972)} />
+        <ul className="abs gulf-times" style={at(996, 1038, 348)}>
+          {GULF_ZONES.map((zone, i) => (
+            <li key={zone}>
+              <span className="l10">{ui.gulfPlaces[i]}</span>
+              <LocalClock timeZone={zone} className="d18" />
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

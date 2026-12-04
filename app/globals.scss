@@ -464,7 +464,7 @@ img { display: block; max-width: none; }
 }
 
 /* ---------- 06 Arranged ---------- */
-.arranged { height: u(1100); background: var(--ivory); }
+.arranged { height: u(1190); background: var(--ivory); }
 .acc { inset-inline-start: u(96); top: u(316); width: u(504); }
 .acc__item { border-bottom: 1px solid rgba(49, 39, 38, 0.15); }
 .acc__item:first-child .acc__head { padding-top: u(14); }
@@ -484,6 +484,12 @@ img { display: block; max-width: none; }
 .acc__head img { transition: transform 0.3s var(--ease-move); }
 .acc__head:hover span { opacity: 0.7; }
 .arranged__photo { inset-inline-start: u(636); top: u(120); width: u(708); height: u(720); overflow: hidden; }
+/* The Gulf clocks, small, one under another below Kochi's: place on the left, time on the right. */
+.gulf-times {
+  margin: 0; padding: 0; list-style: none;
+  li { display: flex; justify-content: space-between; align-items: center; padding: u(10) 0; border-top: 1px solid rgba(49, 39, 38, 0.15); }
+  .d18 { font-size: u(20); }
+}
 
 /* ---------- 08 Treatments ---------- */
 .treat { height: u(1260); background: var(--ivory); }
@@ -704,6 +710,13 @@ img { display: block; max-width: none; }
   .arranged__photo { aspect-ratio: 1; height: auto !important; order: 2; }
   .acc__body p, .faq__list .acc__body p { width: auto; }
   .infobar { display: grid !important; grid-template-columns: 1fr 1fr; gap: 16px; position: relative !important; }
+  /* Without this the cells keep their desktop spots and land off the side of a phone. */
+  .infobar > .abs { position: static; width: auto; align-self: center; }
+  .infobar .gulf-times {
+    position: static; grid-column: 1 / -1; width: auto !important;
+    li { padding: 12px 0; }
+    .d18 { font-size: 22px; }
+  }
 
   .row-scroll {
     display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;

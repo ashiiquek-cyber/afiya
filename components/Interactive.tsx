@@ -50,16 +50,16 @@ export function Accordion({
   );
 }
 
-/** "Local time in Kochi" — live clock in Asia/Kolkata. */
-export function KochiClock({ className, style }: { className?: string; style?: React.CSSProperties }) {
-  const [t, setT] = useState("12:40");
+/** A live 24-hour clock for one place. */
+export function LocalClock({ timeZone, className, style }: { timeZone: string; className?: string; style?: React.CSSProperties }) {
+  const [t, setT] = useState("--:--");
   useEffect(() => {
-    const fmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kolkata" });
+    const fmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone });
     const tick = () => setT(fmt.format(new Date()));
     tick();
     const id = setInterval(tick, 15000);
     return () => clearInterval(id);
-  }, []);
+  }, [timeZone]);
   return (
     <time className={className} style={style} suppressHydrationWarning>
       {t}
