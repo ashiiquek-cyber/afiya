@@ -815,6 +815,114 @@ function drawBody(canvas: HTMLCanvasElement, img: HTMLImageElement) {
   ctx.globalAlpha = 1;
 }
 
+/* The jet blown into grains. WIPE_END is the share of the scroll in which the wipe passes from tail to nose; the
+   rest lets the last grains drift off. EDGE is where flight/jet-mask.webp is half faded, as a share of its height. */
+const WIPE_END = .72;
+const EDGE = .735;
+const GRAIN_LIFE = .3;
+
+type Grain = { u: number; v: number; born: number; dx: number; dy: number; swirl: number; phase: number; size: number };
+
+function jetDust(aircraft: HTMLElement, jet: HTMLImageElement) {
+  const canvas = document.createElement("canvas");
+  canvas.className = "flight__dust";
+  aircraft.appendChild(canvas);
+  const ctx = canvas.getContext("2d");
+  let shades: { colour: string; grains: Grain[] }[] | null = null;
+  let progress = 0;
+  let drawn = false;
+  let alive = true;
+
+  // One grain for each solid point of the photograph, gathered by shade so the colour is set once per group.
+  const sample = () => {
+    if (shades || !jet.complete || !jet.naturalWidth) return;
+    const w = 270, h = Math.round(w * jet.naturalHeight / jet.naturalWidth);
+    const probe = document.createElement("canvas");
+    probe.width = w;
+    probe.height = h;
+    const pctx = probe.getContext("2d", { willReadFrequently: true });
+    if (!pctx) return;
+    pctx.drawImage(jet, 0, 0, w, h);
+    const d = pctx.getImageData(0, 0, w, h).data;
+    let seed = 11; // the same scatter every time, so scrolling back retraces it
+    const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const groups = new Map<number, { r: number; g: number; b: number; grains: Grain[] }>();
+    for (let i = 0; i < w * h; i++) {
+      if (d[i * 4 + 3] < 215) continue; // the soft shadow under the jet stays behind
+      const r = d[i * 4], g = d[i * 4 + 1], b = d[i * 4 + 2];
+      const key = (r >> 6) * 16 + (g >> 6) * 4 + (b >> 6);
+      const group = groups.get(key) ?? { r: 0, g: 0, b: 0, grains: [] };
+      groups.set(key, group);
+      group.r += r; group.g += g; group.b += b;
+      const u = (i % w + .5) / w, v = (Math.floor(i / w) + .5) / h;
+      const side = u - .508 + (random() - .5) * .22; // away from the fuselage
+      group.grains.push({
+        u, v,
+        born: Math.max(0, WIPE_END * (1 - v / (EDGE * 1.5)) + (random() - .5) * .07),
+        dx: Math.sign(side) * (.04 + random() * random() * .42) + side * .2,
+        dy: .05 + random() * random() * .34,
+        swirl: .01 + random() * .035,
+        phase: random() * Math.PI * 2,
+        size: (.8 + random() * .7) / w,
+      });
+    }
+    // A touch darker than the photograph, so the pale grains still show against the ivory.
+    const tone = (sum: number, n: number) => Math.round(sum / n * .86);
+    shades = [...groups.values()].map((g) => ({
+      colour: `rgb(${tone(g.r, g.grains.length)},${tone(g.g, g.grains.length)},${tone(g.b, g.grains.length)})`,
+      grains: g.grains,
+    }));
+  };
+
+  const draw = (p: number) => {
+    progress = p;
+    if (!ctx) return;
+    if (p <= 0 || p >= 1) {
+      if (drawn) {
+        ctx.setTransform(1, 0, 0, 1, 0, 0); // the last frame left it scaled
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      drawn = false;
+      return;
+    }
+    sample();
+    const W = jet.offsetWidth, H = jet.offsetHeight;
+    if (!shades || !W) return;
+    // Laid over the jet with room around it. Its pixels follow the size it is seen at: the jet is scaled down here.
+    const cw = W * 2, ch = H * 1.7;
+    canvas.style.cssText = `left:${-W / 2}px;top:${-H * .6}px;width:${cw}px;height:${ch}px`;
+    const seen = canvas.getBoundingClientRect().width / cw;
+    const k = Math.min(1.5, window.devicePixelRatio || 1) * Math.ceil(Math.min(1, seen) * 10) / 10;
+    const bw = Math.round(cw * k), bh = Math.round(ch * k);
+    if (canvas.width !== bw || canvas.height !== bh) { canvas.width = bw; canvas.height = bh; }
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, bw, bh);
+    ctx.setTransform(k, 0, 0, k, 0, 0);
+    const left = W / 2, top = H * .1; // the jet's own corner inside the canvas
+    for (const shade of shades) {
+      ctx.fillStyle = shade.colour;
+      for (const g of shade.grains) {
+        const age = (p - g.born) / GRAIN_LIFE;
+        if (age <= 0 || age >= 1) continue;
+        const out = age * (.35 + .65 * age); // slow to leave, then carried off
+        const turn = age * 7 + g.phase;
+        const size = g.size * W * (1.25 - .75 * age);
+        ctx.globalAlpha = Math.min(1, age * 12) * (1 - age * age);
+        ctx.fillRect(
+          left + (g.u + g.dx * out + Math.sin(turn) * g.swirl * age) * W - size / 2,
+          top + (g.v + g.dy * out) * H + Math.cos(turn) * g.swirl * age * W - size / 2,
+          size, size,
+        );
+      }
+    }
+    ctx.globalAlpha = 1;
+    drawn = true;
+  };
+
+  jet.decode().then(() => { if (alive) { sample(); if (progress > 0) draw(progress); } }).catch(() => {});
+  return { draw, destroy: () => { alive = false; canvas.remove(); } };
+}
+
 /* 04 → 05 · The screen and jet stick independently. The jet's initial ascent is
    native scroll. Only its scale, the sliding panels and their masks are scrubbed. */
 function flightScene(nav: HTMLElement | null) {
@@ -837,8 +945,19 @@ function flightScene(nav: HTMLElement | null) {
     scale: 0.4, yPercent: -15, ease: CustomEase.create("flight-settle", "0.5,0,0.75,0"),
     scrollTrigger: trigger("25% center", "85% bottom", 1.2),
   });
-  gsap.fromTo(".flight__jet", { maskSize: "100% 150%" }, {
-    maskSize: "100% 0%", ease: "none", scrollTrigger: trigger("85% bottom", "bottom bottom", true),
+  // The jet is wiped away from the tail up, and what the wipe takes blows off as grains.
+  const jet = scene.querySelector<HTMLImageElement>(".flight__jet")!;
+  const grains = jetDust(scene.querySelector<HTMLElement>(".flight__aircraft")!, jet);
+  const wipe = { p: 0 };
+  gsap.fromTo(wipe, { p: 0 }, {
+    p: 1, ease: "none",
+    onUpdate: () => {
+      const size = `100% ${150 * Math.max(0, 1 - wipe.p / WIPE_END)}%`;
+      jet.style.setProperty("mask-size", size);
+      jet.style.setProperty("-webkit-mask-size", size);
+      grains.draw(wipe.p);
+    },
+    scrollTrigger: trigger("82% bottom", "bottom 65%", .4),
   });
 
   ScrollTrigger.create({
@@ -846,6 +965,9 @@ function flightScene(nav: HTMLElement | null) {
     onToggle: ({ isActive }) => nav?.toggleAttribute("data-flight", isActive),
   });
   return () => {
+    grains.destroy();
+    jet.style.removeProperty("mask-size");
+    jet.style.removeProperty("-webkit-mask-size");
     scene.classList.remove("flight--animated");
     nav?.removeAttribute("data-flight");
   };

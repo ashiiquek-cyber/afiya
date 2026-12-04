@@ -445,6 +445,7 @@ img { display: block; max-width: none; }
       display: block; position: sticky; top: 50vh; height: 50vh; margin-top: 100vh;
       pointer-events: none; will-change: transform;
     }
+    .flight__dust { position: absolute; pointer-events: none; }
     .flight__jet {
       display: block; width: 100%; height: auto; transform: translateY(-50%);
       mask: url("/assets/flight/jet-mask.webp") center top / 100% 150% no-repeat;
