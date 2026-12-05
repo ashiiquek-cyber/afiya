@@ -5,6 +5,7 @@ import { CITIES, DOCTORS, EMAIL, PHONE_LABEL, ROUTE_BOXES, WHATSAPP_URL, slugify
 import { getCopy, type Lang } from "@/lib/copy";
 import { Glass } from "@/components/Glass";
 import { lp } from "@/lib/lang";
+import { getAbout } from "@/lib/about";
 import { Accordion, LocalClock } from "./Interactive";
 import { GlobeRoller } from "./Globe";
 
@@ -589,11 +590,13 @@ export function PlanTrip({ lang = "en" }: P) {
   );
 }
 
-/* --------------------------------------------- 14 Founder + patient stories */
+/* --------------------------------------------- 14 Founder + patient promises */
 export function Founder({ lang = "en" }: P) {
   const { ui } = getCopy(lang);
+  // The founder's details and the promises are the About page's own wording.
+  const about = getAbout(lang);
   return (
-    <section className="stage founder" id="stories" data-nav="ink" aria-labelledby="stories-h">
+    <section className="stage founder" id="stories" data-nav="ink" aria-labelledby="promises-h">
       <p className="abs l10" style={at(96, 120)}>
         {ui.foundKicker}
       </p>
@@ -609,32 +612,34 @@ export function Founder({ lang = "en" }: P) {
       <p className="abs b12" style={at(96, 340, 340)} data-reveal="up">
         {ui.foundBody}
       </p>
-      <div className="abs" style={{ ...at(96, 410, 348, 420), borderRadius: "calc(var(--u) * 4)", overflow: "hidden" }} data-reveal="clip">
-        <Image src="/assets/photos/team.png" alt={ui.teamAlt} fill sizes="(max-width: 1023px) 100vw, 25vw" className="cover" data-inner />
+      <div className="abs" style={{ ...at(96, 410, 408, 444), borderRadius: "calc(var(--u) * 4)", overflow: "hidden" }} data-reveal="clip">
+        <Image src="/about/founder.webp" alt={about.founderAlt} fill sizes="(max-width: 1023px) 100vw, 29vw" className="cover" data-inner />
       </div>
       <div className="abs" style={at(636, 410, 708)} data-reveal="up">
-        <p className="h24">{ui.founderName}</p>
+        <p className="h24">{about.founderName}</p>
         <p className="l10 mute" style={{ marginTop: "calc(var(--u) * 12)" }}>
-          {ui.founderRole}
+          {about.founderRole}
         </p>
-        <blockquote className="d28" style={{ margin: "calc(var(--u) * 32) 0 0", width: "calc(var(--u) * 620)", maxWidth: "100%" }}>
-          {ui.founderQuote}
+        <blockquote className="d28" style={{ margin: "calc(var(--u) * 32) 0 0", width: "calc(var(--u) * 640)", maxWidth: "100%" }}>
+          {about.quote}
         </blockquote>
       </div>
-      <div className="rule" style={at(636, 650, 708)} data-rule />
-      <div className="abs" style={at(636, 676, 520)} data-reveal="up">
-        <h2 id="stories-h" className="l10">
-          {ui.storiesH}
+      <div className="rule" style={at(636, 626, 708)} data-rule />
+      <div className="abs" style={at(636, 654, 708)} data-reveal="up">
+        <h2 id="promises-h" className="h20">
+          {about.controlH}
         </h2>
-        <blockquote className="b16" style={{ margin: "calc(var(--u) * 16) 0 0" }}>
-          {ui.storiesQuote}
-        </blockquote>
-        <p className="l10 mute" style={{ marginTop: "calc(var(--u) * 32)" }}>
-          {ui.storiesBy}
-        </p>
-        <p className="l10" style={{ marginTop: "calc(var(--u) * 18)", color: "rgba(49,39,38,.45)" }}>
-          {ui.storiesNote}
-        </p>
+        <ul className="founder__promises">
+          {about.promises.map(([title, text]) => (
+            <li key={title}>
+              <h3 className="b16 bold">{title}</h3>
+              <p className="b12">{text}</p>
+            </li>
+          ))}
+        </ul>
+        <a className="ulink l10 founder__more" href={lp(lang, "/about")}>
+          {ui.foundMore}
+        </a>
       </div>
     </section>
   );

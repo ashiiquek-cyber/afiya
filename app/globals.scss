@@ -714,7 +714,11 @@ img { display: block; max-width: none; }
 .barcode i { display: block; width: 100%; background: var(--ink); }
 
 /* ---------- 14 About / founder ---------- */
-.founder { height: u(900); background: var(--ivory); }
+.founder { height: u(960); background: var(--ivory); }
+.founder__promises { display: grid; grid-template-columns: repeat(3, 1fr); gap: u(24); margin: u(24) 0 0; padding: 0; list-style: none; }
+.founder__promises h3 { margin: 0; line-height: 1.25; }
+.founder__promises p { margin: u(10) 0 0; color: var(--ink-60); }
+.founder__more { display: inline-block; margin-top: u(28); }
 
 /* ---------- 15 Questions ---------- */
 .faq { height: u(940); background: linear-gradient(to bottom, #fff8ed, #efe6d9); }
@@ -889,6 +893,8 @@ img { display: block; max-width: none; }
   .perf, .barcode { display: none !important; }
 
   .faq__list { order: 4; }
+  .founder__promises { grid-template-columns: 1fr; gap: 20px; margin-top: 20px; }
+  .founder__more { margin-top: 24px; padding-block: 8px; }
   .globe { padding-bottom: 120px; }
   .globe__word { order: -1; text-align: center; font-size: clamp(96px, 27vw, 240px); }
   .globe__frame { position: relative !important; width: 100% !important; height: auto !important; aspect-ratio: 1; margin-top: -16px; }
