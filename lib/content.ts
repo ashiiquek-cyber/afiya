@@ -90,21 +90,21 @@ export const slugify = (s: string) =>
   s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
 export const HOSPITAL_CITIES = [
-  { city: "Kochi", y: 376 },
-  { city: "Kozhikode", y: 496 },
-  { city: "Kannur", y: 616 },
-  { city: "Thiruvananthapuram", y: 736 },
+  { id: "kochi", city: "Kochi", y: 376 },
+  { id: "kozhikode", city: "Kozhikode", y: 496 },
+  { id: "kannur", city: "Kannur", y: 616 },
+  { id: "trivandrum", city: "Thiruvananthapuram", y: 736 },
 ];
 
 // Positions on the 1440 canvas of the Kerala map section
 export const MAP_POINTS = [
-  { label: "Kannur", kind: "city", dot: [475, 357], line: [401, 363], text: [328, 357], side: "left" },
+  { id: "kannur", label: "Kannur", kind: "city", dot: [475, 357], line: [401, 363], text: [328, 357], side: "left" },
   { label: "Wayanad", kind: "stay", dot: [578, 395], line: [590, 399], text: [668, 393], side: "right" },
-  { label: "Kozhikode", kind: "city", dot: [535, 447], line: [461, 453], text: [388, 447], side: "left" },
-  { label: "Kochi · COK", kind: "city", dot: [604, 639], line: [530, 645], text: [457, 639], side: "left" },
+  { id: "kozhikode", label: "Kozhikode", kind: "city", dot: [535, 447], line: [461, 453], text: [388, 447], side: "left" },
+  { id: "kochi", label: "Kochi · COK", kind: "city", dot: [604, 639], line: [530, 645], text: [457, 639], side: "left" },
   { label: "Alappuzha", kind: "stay", dot: [616, 703.5], line: [542, 707.5], text: [466, 701.5], side: "left" },
   { label: "Munnar", kind: "stay", dot: [719, 618], line: [731, 622], text: [809, 616], side: "right" },
-  { label: "Thiruvananthapuram", kind: "city", dot: [699, 842.5], line: [715, 848.5], text: [793, 842.5], side: "right" },
+  { id: "trivandrum", label: "Thiruvananthapuram", kind: "city", dot: [699, 842.5], line: [715, 848.5], text: [793, 842.5], side: "right" },
 ] as const;
 
 export const DOCTORS = [

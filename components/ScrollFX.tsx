@@ -53,12 +53,13 @@ export default function ScrollFX() {
 
       reveals();
       departuresBoard();
-      keralaMap();
+      const resetMap = keralaMap();
       navThemes(nav);
       magnetic();
       ScrollTrigger.sort();
       return () => {
         sizes.revert();
+        resetMap?.();
         gsap.ticker.remove(raf);
         lenis?.destroy();
       };
@@ -1129,14 +1130,123 @@ function departuresBoard() {
 /* 10 · Kerala map — outline draws, cities drop in, leader lines extend */
 function keralaMap() {
   const outline = document.querySelector<SVGPathElement>("[data-map-outline]");
-  if (!outline) return;
+  const map = outline?.closest<HTMLElement>("[data-map]");
+  if (!outline || !map) return;
+  const flights = hospitalFlights(map);
   const len = outline.getTotalLength();
-  const tl = gsap.timeline({ scrollTrigger: { trigger: "[data-map]", start: "top 75%", once: true } });
+  gsap.set('[data-map-point][data-kind="city"] .lead-line', { scaleX: 0 }); // not there until a plane draws it
+  const tl = gsap.timeline({ scrollTrigger: { trigger: map, start: "top 75%", once: true }, onComplete: flights.begin });
   tl.fromTo(outline, { strokeDasharray: len, strokeDashoffset: len, fillOpacity: 0 }, { strokeDashoffset: 0, duration: 1.6, ease: "power2.inOut" })
     .to(outline, { fillOpacity: 1, duration: 0.8, ease: "power1.out" }, 1)
     .from("[data-map-point] .dot", { scale: 0, duration: 0.5, stagger: 0.1, ease: "back.out(2)" }, 1.1)
-    .from("[data-map-point] .lead-line", { scaleX: 0, duration: 0.5, stagger: 0.1, ease: "power2.out" }, 1.25)
+    // The city lines are drawn by the planes instead, as their trails.
+    .from('[data-map-point][data-kind="stay"] .lead-line', { scaleX: 0, duration: 0.5, stagger: 0.1, ease: "power2.out" }, 1.25)
     .from("[data-map-point] .maplabel", { opacity: 0, duration: 0.4, stagger: 0.1 }, 1.4);
+  // Called, not nested, so each flight is measured at the moment it sets off.
+  tl.call(flights.all, undefined, 1.5);
+  return flights.destroy;
+}
+
+/* A small plane drifts in along each hospital city's leader line, drawing it as a trail, and lands on the black
+   dot, which sends out a ring. All four fly together, again and again while the map is on screen, and pointing
+   at a city in the list calls its plane again. The map is geography, so nothing here mirrors. */
+const FLIGHT = 4.5; // seconds from the end of the line to the dot
+const ROUND = 7; // seconds from one set of departures to the next
+function hospitalFlights(map: HTMLElement) {
+  const cities = gsap.utils.toArray<HTMLElement>('[data-map-point][data-kind="city"]', map).map((point) => {
+    const dot = point.querySelector<HTMLElement>(".dot")!;
+    const line = point.querySelector<HTMLElement>(".lead-line")!;
+    const hop = document.createElement("span");
+    hop.className = "hop";
+    hop.setAttribute("aria-hidden", "true");
+    hop.innerHTML = '<span class="hop__trail"></span><span class="hop__ring"></span><span class="hop__plane"></span>';
+    point.appendChild(hop);
+    const [trail, ring, plane] = Array.from(hop.children) as HTMLElement[];
+    // +1 when the line, and so the flight, comes in from the west; -1 when it comes from the east.
+    const east = line.classList.contains("ltr") ? -1 : 1;
+    let current: gsap.core.Timeline | undefined;
+    let landed = false;
+
+    const arrive = () => {
+      current?.progress(1).kill();
+      // Measured as the flight is made: the map has its own scale on phones, where the lines are hidden.
+      const x = dot.offsetLeft + dot.offsetWidth / 2;
+      const y = dot.offsetTop + dot.offsetHeight / 2;
+      const drawn = line.offsetWidth > 0;
+      const start = drawn ? (east > 0 ? line.offsetLeft : line.offsetLeft + line.offsetWidth) : x - east * 44;
+      const run = x - start;
+      hop.style.left = `${x}px`;
+      hop.style.top = `${y}px`;
+      trail.style.display = drawn ? "none" : "block";
+      trail.style.width = `${Math.abs(run)}px`;
+      trail.style.left = `${Math.min(-run, 0)}px`;
+      // The trail grows from where the plane set out.
+      const path = drawn ? line : trail;
+      gsap.set(path, { transformOrigin: east > 0 ? "left center" : "right center" });
+      current = gsap.timeline()
+        .set(plane, { x: -run, scale: 1, autoAlpha: 0, rotation: east * 90 })
+        // Only the first arrival draws the line; later ones fly along it, so it never blinks out.
+        .set(path, { scaleX: landed ? 1 : 0 })
+        .to(plane, { autoAlpha: 1, duration: 0.8, ease: "none" })
+        .to(plane, { x: 0, duration: FLIGHT, ease: "sine.inOut" }, 0)
+        .to(path, { scaleX: 1, duration: FLIGHT, ease: "sine.inOut" }, 0)
+        // It shrinks into the dot as it touches down.
+        .to(plane, { scale: 0.2, autoAlpha: 0, duration: 0.8, ease: "sine.in" }, FLIGHT - 0.7)
+        .fromTo(ring, { scale: 1, autoAlpha: 0.9 }, { scale: 3.6, autoAlpha: 0, duration: 1.6, ease: "sine.out", immediateRender: false }, FLIGHT - 0.1)
+        .fromTo(ring, { borderWidth: 2 }, { borderWidth: 0.5, duration: 1.6, immediateRender: false }, FLIGHT - 0.1);
+      landed = true;
+      return current;
+    };
+    return { id: point.dataset.city, hop, line, arrive, stop: () => current?.kill() };
+  });
+
+  const all = () => cities.forEach((c) => c.arrive());
+  let timer: gsap.core.Tween | undefined;
+  let begun = false;
+  let seen = false;
+  const queue = (wait = ROUND) => {
+    timer?.kill();
+    if (!begun || !seen) return;
+    timer = gsap.delayedCall(wait, () => {
+      all();
+      queue();
+    });
+  };
+  const watch = new IntersectionObserver(([entry]) => {
+    seen = entry.isIntersecting;
+    queue(1); // coming back to the map, the planes set off again almost at once
+  });
+  watch.observe(map);
+
+  const unbind: (() => void)[] = [];
+  cities.forEach((city) => {
+    const entry = map.closest("section")?.querySelector<HTMLElement>(`div.abs[data-city="${city.id}"]`);
+    if (!entry) return;
+    const call = () => {
+      city.arrive();
+      queue(); // the round waits its turn again
+    };
+    entry.addEventListener("pointerenter", call);
+    unbind.push(() => entry.removeEventListener("pointerenter", call));
+  });
+
+  return {
+    all,
+    begin: () => {
+      begun = true;
+      queue();
+    },
+    destroy: () => {
+      watch.disconnect();
+      timer?.kill();
+      unbind.forEach((off) => off());
+      cities.forEach((c) => {
+        c.stop();
+        c.hop.remove();
+        gsap.set(c.line, { clearProps: "transform,transformOrigin" });
+      });
+    },
+  };
 }
 
 /* 07 · Routes from Gulf cities draw toward Kochi, orbit line sweeps */

@@ -3,6 +3,7 @@ import { at } from "@/lib/pos";
 import { svgPath } from "@/lib/svg";
 import { CITIES, DOCTORS, EMAIL, PHONE_LABEL, ROUTE_BOXES, WHATSAPP_URL, slugify } from "@/lib/content";
 import { getCopy, type Lang } from "@/lib/copy";
+import { Glass } from "@/components/Glass";
 import { lp } from "@/lib/lang";
 import { Accordion, LocalClock } from "./Interactive";
 import { GlobeRoller } from "./Globe";
@@ -48,10 +49,10 @@ export function FloatingPill({ lang = "en" }: P) {
   return (
     <div className="pill-wrap">
     <a className="pill" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" data-magnetic>
-      <span className="pill__label">{ui.pill}</span>
-      <span className="pill__icon">
+      <Glass className="pill__label">{ui.pill}</Glass>
+      <Glass className="pill__icon">
         <img src="/assets/icons/arrow-up-right.svg" alt="" />
-      </span>
+      </Glass>
     </a>
     </div>
   );
@@ -370,7 +371,7 @@ export function Hospitals({ lang = "en" }: P) {
           <path d={kerala.d} fill="#dccbb2" stroke="rgba(49,39,38,.38)" strokeWidth="1.2" data-map-outline />
         </svg>
         {mapPoints.map((p) => (
-          <div key={p.label} data-map-point>
+          <div key={p.label} data-map-point data-kind={p.kind} data-city={"id" in p ? p.id : undefined}>
             <span
               className={`dot ${p.kind === "city" ? "dot--city" : "dot--stay"}`}
               style={at(p.dot[0] - 409, p.dot[1] - 215)}
@@ -400,7 +401,7 @@ export function Hospitals({ lang = "en" }: P) {
       </p>
       <div className="rule" style={at(996, 356, 348)} data-rule />
       {hospitalCities.map((h) => (
-        <div key={h.city} className="abs" style={at(996, h.y, 348, 120)} data-reveal="up">
+        <div key={h.city} className="abs" style={at(996, h.y, 348, 120)} data-reveal="up" data-city={h.id}>
           <h3 className="h24">{h.city}</h3>
           <p className="l10 mute" style={{ marginTop: "calc(var(--u) * 16)" }}>
             {ui.hospName}
