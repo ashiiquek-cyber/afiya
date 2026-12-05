@@ -358,6 +358,8 @@ textarea.field { border-radius: u(28); padding: u(18) u(24); resize: none; }
 /* the shared home footer has no ScrollFX on these pages, so show its reveals */
 .tr [data-reveal] { opacity: 1; }
 .tr .globe { background: var(--ink); }
+/* On the overview the footer starts in the same night the last screen ends in. */
+.tr main:has(.tc-ask) ~ .globe { background: linear-gradient(to bottom, #04110f, var(--ink) 45%); }
 .tr .globe__word { letter-spacing: 0.015em; }
 
 /* ---------- right-to-left (the Arabic treatment pages, /ar/treatments) ----------
@@ -380,6 +382,18 @@ textarea.field { border-radius: u(28); padding: u(18) u(24); resize: none; }
 .tr[dir="rtl"] .svc span:last-child, .tr[dir="rtl"] .ix-row span:last-child { transform: scaleX(-1); }
 .tr[dir="rtl"] .svc:hover span:last-child, .tr[dir="rtl"] .ix-row:hover span:last-child { transform: scaleX(-1) rotate(45deg); }
 .tr[dir="rtl"] .story-dial svg { transform: scaleX(-1) rotate(-90deg); }
+
+/* ---------- overview: one continuous ground from the opening into the grid ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .ov-flow { --ov-bg: #04110f; background: var(--ov-bg); }
+  .ov-flow .ov-hero { background: transparent; }
+  .ov-flow .ov-hero__pin { background: var(--ov-bg); }
+  /* The grid rises into the opening's last, emptied screen. */
+  .ov-flow .ov-grid-sec { position: relative; z-index: 1; margin-top: -45vh; background: transparent; }
+  .ov-flow #grid-h { color: #fff; transition: color 0.35s ease-out; }
+  .ov-flow[data-light="true"] #grid-h { color: var(--ink); }
+  .ov-flow:not([data-light="true"]) .ov-card { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); }
+}
 
 /* ---------- overview closing: the steps, then one large way to ask ---------- */
 .tc-steps, .tc-ask { font: 500 max(15px, u(16)) / 1.65 "Flight Extended", var(--text); }
@@ -415,6 +429,17 @@ textarea.field { border-radius: u(28); padding: u(18) u(24); resize: none; }
 .tc-ask dd { margin: 2px 0 0; font-size: max(13px, u(15)); white-space: pre-wrap; }
 .tr[dir="rtl"] .tc-steps, .tr[dir="rtl"] .tc-ask { font-family: var(--font-arabic), sans-serif; line-height: 1.85; }
 .tr[dir="rtl"] .tc-steps h2, .tr[dir="rtl"] .tc-ask h2, .tr[dir="rtl"] .tc-step h3 { font-family: var(--font-arabic), sans-serif; font-weight: 700; letter-spacing: 0; line-height: 1.35; }
+/* One ground from the steps into the last screen, turning from ivory to night on the way. */
+@media (prefers-reduced-motion: no-preference) {
+  .tc-flow { --tc-bg: #fff8ed; --tc-glow: 0; background: var(--tc-bg); }
+  .tc-flow .tc-steps { background: transparent; transition: color 0.35s ease-out; }
+  .tc-flow .tc-step::before { background: var(--tc-bg); }
+  .tc-flow .tc-ask { position: relative; isolation: isolate; background: transparent; }
+  .tc-flow .tc-ask::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: var(--tc-glow); background: radial-gradient(ellipse 70% 60% at 50% 55%, #1b4744, rgba(4, 17, 15, 0) 75%); }
+  .tc-flow[data-dark="true"] .tc-steps { color: #fff; }
+  .tc-flow[data-dark="true"] .tc-pill { background: #fff; color: #0a1c1b; }
+  .tc-flow[data-dark="true"] .tc-line { background: rgba(255, 255, 255, 0.18); }
+}
 @media (max-width: 1023px) {
   .tc-steps { grid-template-columns: 1fr; gap: 36px; padding: 96px 24px 40px; }
   .tc-steps__intro { position: static; }

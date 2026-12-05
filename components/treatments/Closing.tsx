@@ -13,14 +13,20 @@ export function Closing({ lang = "en" }: { lang?: Lang }) {
   const rows = t.bandRows.map(([k, v]) => [k, v || CONTACT.email]);
   const mail = `mailto:${CONTACT.email}?subject=${t.consultSubject}`;
   const list = useRef<HTMLOListElement>(null);
+  const flow = useRef<HTMLDivElement>(null);
 
-  // The line beside the steps fills as they are read.
+  // The line beside the steps fills as they are read, then their ivory ground turns to night as the last screen arrives.
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const el = flow.current!;
+    const tone = (self: ScrollTrigger) => (el.dataset.dark = String(self.progress > 0.5));
     const ctx = gsap.context(() => {
       gsap.fromTo(".tc-line i", { scaleY: 0 }, { scaleY: 1, ease: "none", scrollTrigger: { trigger: list.current, start: "top 65%", end: "bottom 65%", scrub: true } });
-    }, list);
+      gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: ".tc-ask", start: "top 92%", end: "top 40%", scrub: true, onUpdate: tone, onRefresh: tone } })
+        .fromTo(el, { "--tc-bg": "#fff8ed", "--tc-glow": 0 }, { "--tc-bg": "#4f8680", "--tc-glow": 0.4 })
+        .to(el, { "--tc-bg": "#04110f", "--tc-glow": 1 });
+    }, el);
     return () => ctx.revert();
   }, []);
 
@@ -32,7 +38,7 @@ export function Closing({ lang = "en" }: { lang?: Lang }) {
   };
 
   return (
-    <>
+    <div ref={flow} className="tc-flow">
       <section className="tc-steps" aria-labelledby="unsure-h">
         <div className="tc-steps__intro">
           <h2 id="unsure-h" data-t-up>{t.unsureH}</h2>
@@ -64,6 +70,6 @@ export function Closing({ lang = "en" }: { lang?: Lang }) {
           ))}
         </dl>
       </section>
-    </>
+    </div>
   );
 }

@@ -11,11 +11,28 @@ import { lp, type Lang } from "@/lib/lang";
 const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function OverviewBody({ items, lang = "en" }: { items: Specialty[]; lang?: Lang }) {
+  const flow = useRef<HTMLDivElement>(null);
+
+  // The opening and the grid share one ground, which turns from night to ivory once the objects have gone.
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+    const el = flow.current;
+    if (!el || reduced()) return;
+    const tone = (self: ScrollTrigger) => (el.dataset.light = String(self.progress > 0.5));
+    const ctx = gsap.context(() => {
+      // Through a soft teal on the way, so the middle never turns a flat grey.
+      gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: ".ov-grid-sec", start: "top 55%", end: "top 5%", scrub: true, onUpdate: tone, onRefresh: tone } })
+        .fromTo(el, { "--ov-bg": "#04110f" }, { "--ov-bg": "#4f8680" })
+        .to(el, { "--ov-bg": "#fff8ed" });
+    }, el);
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <>
+    <div ref={flow} className="ov-flow">
       <OpenHero items={items} title={getT(lang).title} intro={getT(lang).intro} />
       <Grid items={items} lang={lang} />
-    </>
+    </div>
   );
 }
 
