@@ -221,10 +221,13 @@ export function Nav() {
       <a href={other} className="nav__lang" lang={isArabic ? "en" : "ar"} hrefLang={isArabic ? "en" : "ar"}>
         {isArabic ? "English" : "العربية"}
       </a>
-      {/* Phones hide the section links, so the journey pages get their own link beside Menu. */}
+      {/* Phones hide the section links, so the journey and About pages get their own links beside Menu. */}
       <div className="nav__actions">
         <a href={lp(copy.lang, "/plan-your-trip")} className="nav__trip l10">
           {copy.nav[0].label}
+        </a>
+        <a href={lp(copy.lang, "/about")} className="nav__about l10">
+          {copy.nav.find((n) => n.href === "/about")?.label}
         </a>
         <a href={`${base}#questions`} className="nav__burger l10">
           {isArabic ? "القائمة" : "Menu"}

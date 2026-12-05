@@ -274,7 +274,7 @@ img { display: block; max-width: none; }
 .nav[data-care-hero="true"]:not([data-past-hero="true"]) .nav__glass { opacity: 0; scale: 0.96; pointer-events: none; }
 .nav[data-care-hero="true"]:not([data-past-hero="true"]) .nav__drop { visibility: hidden; }
 .nav a, .nav button { pointer-events: auto; }
-.nav__trip, .nav__burger { transition: color 0.35s var(--ease-move); }
+.nav__trip, .nav__about, .nav__burger { transition: color 0.35s var(--ease-move); }
 .nav a[data-tone="light"] { color: #fff; }
 .nav a[data-tone="ink"] { color: var(--ink); }
 
@@ -802,7 +802,19 @@ img { display: block; max-width: none; }
   .nav .nav__mark { gap: 8px; inset-inline-start: 8px; transform: none !important; padding-inline: 14px 18px; }
   .nav__logo { width: 32px; height: 32px; }
   .nav__actions { display: flex; inset-inline-end: 8px; padding: 0 8px; }
-  .nav__burger, .nav__trip { display: flex; align-items: center; height: 100%; padding: 0 10px; white-space: nowrap; }
+  .nav__burger, .nav__trip, .nav__about { display: flex; align-items: center; height: 100%; padding: 0 10px; white-space: nowrap; }
+  /* Three links beside the name need closer spacing on most phones. */
+  @media (max-width: 430px) {
+    .nav .nav__mark { gap: 6px; padding-inline: 12px 4px; }
+    .nav__actions { padding: 0 8px; }
+    .nav__burger, .nav__trip, .nav__about { padding: 0 6px; }
+  }
+  @media (max-width: 359px) {
+    .nav .nav__mark { padding-inline: 8px 2px; font-size: 16px; }
+    .nav__logo { width: 26px; height: 26px; }
+    .nav__actions { padding: 0 6px; }
+    .nav .nav__actions a { padding: 0 3px; font-size: 10.5px; letter-spacing: 0; }
+  }
   .pill-wrap { bottom: 16px; }
   .pill__label { font-size: 13px; padding: 18px 24px; }
   .pill__icon { width: 49px; height: 49px; }
