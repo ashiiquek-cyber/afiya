@@ -687,7 +687,7 @@ export function GlobeFooter({ lang = "en" }: P) {
   const orbit = svgPath("assets/globe/orbit.svg");
   return (
     <footer className="stage globe" id="contact" data-nav="light" aria-labelledby="contact-h">
-      <p className="abs d330 globe__word" data-parallax="-0.25" aria-hidden>
+      <p className="abs d330 globe__word" data-parallax="-0.06" aria-hidden>
         Afiya
       </p>
       <GlobeRoller routes={routes} boxes={ROUTE_BOXES} orbit={orbit} lang={lang} />

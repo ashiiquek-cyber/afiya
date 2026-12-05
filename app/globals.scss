@@ -729,8 +729,9 @@ img { display: block; max-width: none; }
 
 /* ---------- 07 Globe + contact (footer) ---------- */
 .globe { height: u(2100); background: linear-gradient(to bottom, #2b221f, #1a1413 50%, #0e0b0a); color: #fff; }
-.globe__word { inset-inline-start: u(98.5); top: u(690); color: rgba(255, 255, 255, 0.08); letter-spacing: 0.015em; }
-.globe__frame { inset-inline-start: u(290); top: u(1240); width: u(860); height: u(860); }
+/* The name stands behind the globe, which covers its middle. */
+.globe__word { inset-inline-start: 0; width: 100%; top: u(1200); font-size: u(390); line-height: 1; text-align: center; color: rgba(255, 255, 255, 0.08); letter-spacing: 0.015em; }
+.globe__frame { inset-inline-start: u(340); top: u(1315); width: u(760); height: u(760); }
 .globe__orbit { position: absolute; left: 0; top: 0; width: u(1440); height: u(2100); overflow: visible; pointer-events: none; }
 .globe__fallback, .globe__scene, .globe__fallback svg, .globe__scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .globe__fallback svg { pointer-events: none; }
@@ -903,7 +904,7 @@ img { display: block; max-width: none; }
   .founder__promises { grid-template-columns: 1fr; gap: 20px; margin-top: 20px; }
   .founder__more { margin-top: 24px; padding-block: 8px; }
   .globe { padding-bottom: 120px; }
-  .globe__word { order: -1; text-align: center; font-size: clamp(96px, 27vw, 240px); }
+  .globe__word { order: -1; text-align: center; font-size: clamp(96px, 27vw, 240px); margin-bottom: calc(-0.5em - 12px); }
   .globe__frame { position: relative !important; width: 100% !important; height: auto !important; aspect-ratio: 1; margin-top: -16px; }
   .globe__fallback text { font-size: 19px; }
   .globe .roller { position: relative !important; left: auto !important; inset-inline-start: auto !important; top: auto !important; height: 210px; order: -2; }
