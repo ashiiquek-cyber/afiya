@@ -151,7 +151,7 @@ export function GlobeRoller({
             </svg>
           </div>
         )}
-        {loadScene && <GlobeScene active={active} ready={sceneReady} onReadyChange={setSceneReady} originName={cityNames[city.route]} destinationName={ui.kochi} ariaLabel={ui.globeSceneAlt} />}
+        {loadScene && <GlobeScene active={active} ready={sceneReady} onReadyChange={setSceneReady} originName={cityNames[city.route]} destinationName={ui.kochi} regionNames={ui.globeRegions} ariaLabel={ui.globeSceneAlt} />}
       </div>
     </>
   );

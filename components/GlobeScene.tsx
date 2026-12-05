@@ -2,9 +2,10 @@
 
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
-import { CITIES, KOCHI_AIRPORT } from "@/lib/content";
+import { CITIES, INBOUND_REGIONS, KOCHI_AIRPORT } from "@/lib/content";
 
 const EARTH_RADIUS = 1;
+const FLIGHT_SECONDS = 11;
 const VIEW_LATITUDE = 17;
 const VIEW_LONGITUDE = 55;
 const MAP = "/assets/globe/earth-map.webp";
@@ -88,6 +89,7 @@ export default function GlobeScene({
   onReadyChange,
   originName,
   destinationName = "Kochi · COK",
+  regionNames,
   ariaLabel = "Interactive globe with flight routes to Kochi. Drag or use the arrow keys to rotate. Press Home to reset.",
 }: {
   active: number;
@@ -95,11 +97,13 @@ export default function GlobeScene({
   onReadyChange: (ready: boolean) => void;
   originName?: string;
   destinationName?: string;
+  regionNames?: Record<(typeof INBOUND_REGIONS)[number]["id"], string>;
   ariaLabel?: string;
 }) {
   const hostRef = useRef<HTMLDivElement>(null);
   const originLabel = useRef<HTMLSpanElement>(null);
   const destinationLabel = useRef<HTMLSpanElement>(null);
+  const regionLabels = useRef<(HTMLSpanElement | null)[]>([]);
   const activeRoute = useRef(active);
 
   useEffect(() => { activeRoute.current = active; }, [active]);
@@ -164,7 +168,23 @@ export default function GlobeScene({
     });
     markers[markers.length - 1].scale.setScalar(1.75);
 
-    const planes = [buildPlane(), buildPlane()];
+    // Treatment pages show the earth without Gulf routes or regions (see orbit mode below).
+    const regions = host.closest(".tr") ? [] : INBOUND_REGIONS;
+    const regionPoints = regions.map(({ latitude, longitude }) => geographicPoint(latitude, longitude));
+    const regionPaths = regionPoints.map((point) => new FlightPath(point, kochi));
+    regionPaths.forEach((path, index) => {
+      scene.add(new THREE.Mesh(
+        new THREE.TubeGeometry(path, 90, 0.0011, 5, false),
+        new THREE.MeshBasicMaterial({ color: 0xebe7e3, transparent: true, opacity: 0.26, depthWrite: false }),
+      ));
+      const marker = new THREE.Mesh(markerGeometry, markerMaterial);
+      marker.position.copy(regionPoints[index]).multiplyScalar(1.006);
+      marker.scale.setScalar(0.75);
+      scene.add(marker);
+    });
+
+    // One plane from the chosen Gulf city and one from each further region.
+    const planes = Array.from({ length: 1 + regions.length }, buildPlane);
     scene.add(...planes);
 
     // Treatment pages: no A→B routes — a fleet of planes circles the whole earth on tilted orbits
@@ -280,29 +300,33 @@ export default function GlobeScene({
         return;
       }
 
-      const secondary = selected === CITIES.length - 1 ? 4 : CITIES.length - 1;
+      // Only the chosen city's route is drawn; the other Gulf cities stay as small dots.
+      const fade = delta ? 1 - Math.exp(-7 * delta) : 1;
       routeMeshes.forEach((mesh, index) => {
-        mesh.material.opacity = index === selected ? 0.95 : index === secondary ? 0.46 : 0.3;
-        mesh.scale.setScalar(index === selected ? 1.001 : 1);
-        markers[index].scale.setScalar(index === selected ? 1.48 : 1);
+        mesh.material.opacity = THREE.MathUtils.lerp(mesh.material.opacity, index === selected ? 0.85 : 0, fade);
+        mesh.visible = mesh.material.opacity > 0.01;
+        markers[index].scale.setScalar(index === selected ? 1.4 : 0.62);
       });
 
       planes.forEach((plane, index) => {
-        const path = paths[index === 0 ? selected : secondary];
-        const t = index === 0
-          ? ((elapsed - selectedSince) / 7 + 0.34) % 1
-          : (elapsed / 9 + 0.64) % 1;
+        const path = index ? regionPaths[index - 1] : paths[selected];
+        const start = index ? regions[index - 1].phase : 0.4;
+        const t = ((elapsed - (index ? 0 : selectedSince)) / FLIGHT_SECONDS + start) % 1;
         path.getPoint(t, plane.position);
         path.getTangent(t, forward);
         radialUp.copy(plane.position).normalize();
         planeRight.crossVectors(radialUp, forward).normalize();
         planeUp.crossVectors(forward, planeRight);
         plane.quaternion.setFromRotationMatrix(orientation.makeBasis(planeRight, planeUp, forward));
-        const tailOff = Math.min(1, t * 13, (1 - t) * 13);
+        const tailOff = Math.min(1, t * 8, (1 - t) * 8);
         const mobileScale = width < 480 ? 1.25 : 1;
-        plane.scale.setScalar((index === 0 ? 0.041 : 0.033) * tailOff * mobileScale);
+        plane.scale.setScalar((index ? 0.029 : 0.035) * tailOff * mobileScale);
       });
 
+      regionPoints.forEach((point, index) => {
+        const label = regionLabels.current[index];
+        if (label) positionLabel(label, point);
+      });
       positionLabel(origin!, originPoints[selected]);
       positionLabel(destination!, kochi);
       renderer.render(scene, camera);
@@ -458,6 +482,17 @@ export default function GlobeScene({
     >
       <span className="globe__label globe__label--origin" ref={originLabel} aria-hidden="true" hidden>{originName ?? CITIES[active].name}</span>
       <span className="globe__label globe__label--destination" ref={destinationLabel} aria-hidden="true" hidden>{destinationName}</span>
+      {regionNames && INBOUND_REGIONS.map((region, index) => (
+        <span
+          key={region.id}
+          className={`globe__label globe__label--region globe__label--${region.side}`}
+          ref={(element) => { regionLabels.current[index] = element; }}
+          aria-hidden="true"
+          hidden
+        >
+          {regionNames[region.id]}
+        </span>
+      ))}
     </div>
   );
 }

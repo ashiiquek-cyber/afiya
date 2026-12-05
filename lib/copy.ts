@@ -130,6 +130,7 @@ const UI_EN = {
   flyFromTo: "to Kochi, Kerala",
   kochi: "Kochi · COK",
   globeAlt: (city: string) => `Globe showing routes from Gulf cities to Kochi, with ${city} highlighted`,
+  globeRegions: { europe: "Europe", centralAsia: "Central Asia", eastAsia: "East Asia", eastAfrica: "East Africa" },
   globeSceneAlt: "Interactive globe with flight routes to Kochi. Drag or use the arrow keys to rotate. Press Home to reset.",
 };
 
@@ -251,6 +252,7 @@ const UI_AR: UI = {
   flyFromTo: "إلى كوتشي، كيرالا",
   kochi: "كوتشي · COK",
   globeAlt: (city: string) => `كرة أرضية تُظهر مسارات الرحلات من مدن الخليج إلى كوتشي، مع إبراز ${city}`,
+  globeRegions: { europe: "أوروبا", centralAsia: "آسيا الوسطى", eastAsia: "شرق آسيا", eastAfrica: "شرق أفريقيا" },
   globeSceneAlt: "كرة أرضية تفاعلية تُظهر مسارات الرحلات إلى كوتشي. اسحب أو استخدم مفاتيح الأسهم للتدوير. اضغط Home لإعادة الضبط.",
 };
 

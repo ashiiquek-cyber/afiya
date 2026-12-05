@@ -171,6 +171,15 @@ export const CITIES = [
   { name: "Jeddah", route: "jeddah", latitude: 21.6796, longitude: 39.1565, dot: [617, 1585] },
 ] as const;
 
+// Further regions whose planes fly in to Kochi on the globe. `phase` is where each plane starts on
+// its path, spaced so that they do not arrive together. `side` is where the name sits beside its dot.
+export const INBOUND_REGIONS = [
+  { id: "europe", latitude: 51.47, longitude: -0.45, phase: 0.08, side: "left" },
+  { id: "centralAsia", latitude: 41.26, longitude: 69.28, phase: 0.78, side: "top" },
+  { id: "eastAsia", latitude: 1.36, longitude: 103.99, phase: 0.22, side: "bottom" },
+  { id: "eastAfrica", latitude: -1.32, longitude: 36.93, phase: 0.92, side: "left" },
+] as const;
+
 export const KOCHI_AIRPORT = { latitude: 10.1520, longitude: 76.4019 };
 
 // Route boxes for the static globe fallback: [left, top, width, height]
