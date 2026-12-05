@@ -342,7 +342,7 @@ img { display: block; max-width: none; }
 .care-hero__main { position: absolute; inset-inline-start: u(120); top: u(220); width: u(560); }
 .care-hero__copy h1 { font: 500 u(88)/.92 var(--serif); letter-spacing: -.07em; margin: 0; white-space: nowrap; font-feature-settings: "dlig", "salt"; }
 .care-hero__copy em { display: block; font-style: normal; color: var(--mint); }
-.care-hero__summary { width: u(440); margin: u(36) 0 0; font-size: max(13px, u(15)); font-weight: 500; line-height: 1.6; letter-spacing: -.005em; color: rgba(255, 255, 255, .82); }
+.care-hero__summary { width: u(400); margin: u(36) 0 0; font-size: max(13px, u(15)); font-weight: 500; line-height: 1.6; letter-spacing: -.005em; color: rgba(255, 255, 255, .82); }
 .care-hero__actions { display: flex; align-items: center; gap: u(28); margin-top: u(36); white-space: nowrap; }
 .care-hero__actions a {
   display: inline-flex; align-items: center; gap: 10px; line-height: normal;

@@ -17,7 +17,7 @@ const UI_EN = {
   pill: "WhatsApp us",
   heroTitle: ["Treat in ", "Kerala."],
   heroSummary:
-    "Accredited hospitals in Kerala, with the visa, flights, stay and recovery arranged for you.",
+    "Your journey to better health begins in Kerala. We bring together world-class medical expertise, personalised healthcare coordination, and comprehensive travel assistance to deliver a seamless experience at every stage — from your arrival and treatment to recovery and beyond.",
   heroCta: "Send your reports on WhatsApp",
   heroCtaNote: "Reviewed by a specialist before you travel · Arabic or English",
   heroJourney: "See the journey",
@@ -140,7 +140,7 @@ const UI_AR: UI = {
   pill: "راسلنا على واتساب",
   heroTitle: ["عالج في ", "كيرالا."],
   heroSummary:
-    "مستشفيات معتمدة في كيرالا، مع ترتيب التأشيرة والرحلات والإقامة والتعافي لك.",
+    "رحلتك نحو صحة أفضل تبدأ في كيرالا. نجمع بين خبرات طبية عالمية المستوى، وتنسيق مخصص للرعاية الصحية، ومساعدة شاملة في السفر، لنقدم لك تجربة سلسة في كل مرحلة — من وصولك وعلاجك إلى تعافيك وما بعده.",
   heroCta: "أرسل تقاريرك عبر واتساب",
   heroCtaNote: "يراجعها أخصائي قبل سفرك · بالعربية أو الإنجليزية",
   heroJourney: "اطلع على الرحلة",
