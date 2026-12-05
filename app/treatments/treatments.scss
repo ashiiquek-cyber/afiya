@@ -100,22 +100,30 @@
 @keyframes breathe { 50% { transform: scale(1.08); opacity: 0.8; } }
 
 /* ---------- overview ---------- */
-.ov-head { height: u(620); }
-.ov-tabs { display: flex; flex-wrap: wrap; column-gap: clamp(16px, 2.8vw, 40px); border-bottom: 1px solid var(--sand); }
-.ov-tabs button {
-  min-height: 44px; border-bottom: 2px solid transparent;
-  font-size: max(14px, u(15)); letter-spacing: 0.01em; color: var(--stone);
+/* The opening: a tall track with one screen held in place while the objects fly past. */
+.ov-hero { position: relative; height: 230vh; background: #04110f; color: #fff; }
+.ov-hero__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+/* The renders sit on near-black; lighten and a soft mask lose their square edges. */
+.ov-hero__obj {
+  position: absolute; width: var(--w); translate: -50% -50%; mix-blend-mode: lighten; pointer-events: none; will-change: transform, opacity;
+  -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent);
+  mask-image: radial-gradient(closest-side, #000 62%, transparent);
 }
-.ov-tabs button[aria-pressed="true"] { color: var(--teal-deep); border-bottom-color: var(--teal); }
-.ov-tabs button:focus-visible { outline: 2px solid var(--teal-deep); outline-offset: 2px; }
-.ov-orbit { height: u(1000); background: var(--ink); color: #fff; }
-.ov-chip { position: absolute; left: 0; top: 0; border-radius: 50%; will-change: transform, opacity; }
-.ov-chip img, .ov-spot img, .obj img {
+.ov-hero h1 {
+  position: absolute; inset-inline: 0; top: 36%; margin: 0; text-align: center; will-change: transform, opacity;
+  font: 500 clamp(44px, 10.4vw, 200px) / 1 "Flight Expanded", var(--display); letter-spacing: -0.065em;
+}
+.ov-hero p {
+  position: absolute; left: 50%; top: calc(36% + clamp(70px, 13vw, 250px)); translate: -50% 0; width: min(max(520px, u(560)), 86vw); margin: 0;
+  text-align: center; font: 500 max(15px, u(16)) / 1.6 "Flight Extended", var(--text); color: rgba(255, 255, 255, 0.76);
+}
+.tr[dir="rtl"] .ov-hero h1 { font-family: var(--font-arabic), sans-serif; font-weight: 700; letter-spacing: 0; line-height: 1.2; }
+.tr[dir="rtl"] .ov-hero p { font-family: var(--font-arabic), sans-serif; line-height: 1.8; }
+@media (prefers-reduced-motion: reduce) { .ov-hero { height: auto; } .ov-hero__pin { position: relative; } }
+.obj img {
   -webkit-mask-image: radial-gradient(closest-side, #000 64%, transparent 100%);
   mask-image: radial-gradient(closest-side, #000 64%, transparent 100%);
 }
-.ov-spot { position: absolute; inset: 0; opacity: 0; }
-.ov-name { position: absolute; inset-inline-start: 0; top: 0; display: flex; flex-direction: column; gap: u(12); opacity: 0; }
 .ov-grid-sec { padding: u(128) u(96); background: var(--ivory); }
 .ov-grid { display: flex; flex-wrap: wrap; gap: u(24); perspective: 900px; }
 .ov-card {
@@ -285,9 +293,10 @@ textarea.field { border-radius: u(28); padding: u(18) u(24); resize: none; }
   .tr .b14 { font-size: 14px; }
   .tr .desk { display: none !important; }
 
-  .ov-h1 { font-size: 48px !important; }
-  .ov-orbit { padding-bottom: 32px !important; }
-  .ov-orbit-stage { position: relative !important; width: 100% !important; height: 360px !important; left: auto !important; inset-inline-start: auto !important; top: auto !important; }
+  .ov-hero { height: 200vh; }
+  .ov-hero__obj { width: calc(var(--w) * 2.1); }
+  .ov-hero h1 { top: 38%; }
+  .ov-hero p { top: calc(38% + clamp(66px, 15vw, 160px)); }
   .ov-grid-sec { padding: 64px 16px; }
   .ov-grid { gap: 14px; }
   .ov-card { width: calc(50% - 7px); height: auto; padding-bottom: 8px; }
@@ -310,7 +319,6 @@ textarea.field { border-radius: u(28); padding: u(18) u(24); resize: none; }
   .callout > * { position: relative !important; left: auto !important; inset-inline-start: auto !important; right: auto !important; inset-inline-end: auto !important; transform: none !important; text-align: start !important; width: auto !important; top: auto !important; }
   .callout__line, .callout__dot, .callout__ring { display: none; }
   .callout > * { display: block; }
-  .ov-name p { width: auto !important; max-width: 100%; }
   .ov-card { min-width: 0; overflow-wrap: break-word; hyphens: auto; }
 
   .sp-seq { height: 70svh !important; }
@@ -372,3 +380,53 @@ textarea.field { border-radius: u(28); padding: u(18) u(24); resize: none; }
 .tr[dir="rtl"] .svc span:last-child, .tr[dir="rtl"] .ix-row span:last-child { transform: scaleX(-1); }
 .tr[dir="rtl"] .svc:hover span:last-child, .tr[dir="rtl"] .ix-row:hover span:last-child { transform: scaleX(-1) rotate(45deg); }
 .tr[dir="rtl"] .story-dial svg { transform: scaleX(-1) rotate(-90deg); }
+
+/* ---------- overview closing: the steps, then one large way to ask ---------- */
+.tc-steps, .tc-ask { font: 500 max(15px, u(16)) / 1.65 "Flight Extended", var(--text); }
+.tc-steps h2, .tc-ask h2, .tc-step h3 { margin: 0; font-family: "Flight Expanded", var(--display); font-weight: 500; letter-spacing: -0.06em; line-height: 1.12; text-wrap: balance; }
+.tc-steps { display: grid; grid-template-columns: 1fr 1fr; gap: u(96); align-items: start; padding: u(150) u(96) u(110); background: #fff8ed; color: #312726; }
+.tc-steps__intro { position: sticky; top: 22vh; }
+.tc-steps h2 { font-size: u(68); }
+.tc-pill { display: inline-block; margin-top: u(40); padding: 15px 28px; border-radius: 99px; background: #0a1c1b; color: #fff; font-size: max(13px, u(14)); transition: transform 0.35s var(--expo); }
+.tc-pill:hover { transform: translateY(-2px); }
+.tc-steps ol { position: relative; margin: 0; padding: 0; padding-inline-start: 52px; list-style: none; }
+.tc-line, .tc-line i { position: absolute; width: 2px; }
+.tc-line { inset-inline-start: 11px; top: 12px; bottom: 12px; background: rgba(49, 39, 38, 0.12); }
+.tc-line i { inset: 0; background: var(--teal); transform-origin: top; }
+.tc-step { position: relative; padding: u(40) 0 u(80); }
+.tc-step::before { content: ""; position: absolute; inset-inline-start: -49px; top: calc(u(40) + 7px); width: 18px; height: 18px; box-sizing: border-box; border: 2px solid var(--teal); border-radius: 50%; background: #fff8ed; }
+.tc-step h3 { font-size: u(34); line-height: 1.22; }
+.tc-step p { margin: u(14) 0 0; max-width: 40ch; opacity: 0.72; }
+.tc-ask { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100svh; padding: u(130) 24px u(110); text-align: center; color: #fff; background: radial-gradient(ellipse 70% 60% at 50% 55%, #1b4744, #04110f 75%); }
+.tc-ask h2 { max-width: 16ch; font-size: u(84); }
+.tc-ask > p { margin: u(24) 0 0; max-width: 46ch; opacity: 0.76; }
+.tc-orb {
+  display: grid; place-items: center; box-sizing: border-box; width: max(190px, u(230)); aspect-ratio: 1; margin-top: u(56); padding: 30px; border-radius: 50%;
+  font-size: max(14px, u(15)); line-height: 1.5; color: #fff; transition: transform 0.5s var(--expo);
+  background: radial-gradient(circle at 35% 25%, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.05) 55%);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  box-shadow: inset 0 2px 1px rgba(255, 255, 255, 0.6), inset 0 -10px 30px rgba(168, 227, 221, 0.22), 0 30px 60px rgba(0, 0, 0, 0.45);
+}
+.tc-orb:focus-visible, .tc-mail:focus-visible { outline: 2px solid #a8e3dd; outline-offset: 4px; }
+.tc-pill:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+.tc-mail { margin-top: u(32); color: #fff; text-decoration: underline 1px rgba(255, 255, 255, 0.45); text-underline-offset: 6px; }
+.tc-ask dl { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px u(64); margin: u(72) 0 0; text-align: start; }
+.tc-ask dt { font-size: 12px; opacity: 0.55; }
+.tc-ask dd { margin: 2px 0 0; font-size: max(13px, u(15)); white-space: pre-wrap; }
+.tr[dir="rtl"] .tc-steps, .tr[dir="rtl"] .tc-ask { font-family: var(--font-arabic), sans-serif; line-height: 1.85; }
+.tr[dir="rtl"] .tc-steps h2, .tr[dir="rtl"] .tc-ask h2, .tr[dir="rtl"] .tc-step h3 { font-family: var(--font-arabic), sans-serif; font-weight: 700; letter-spacing: 0; line-height: 1.35; }
+@media (max-width: 1023px) {
+  .tc-steps { grid-template-columns: 1fr; gap: 36px; padding: 96px 24px 40px; }
+  .tc-steps__intro { position: static; }
+  .tc-steps h2 { font-size: 36px; }
+  .tc-pill { margin-top: 24px; }
+  .tc-step { padding: 20px 0 36px; }
+  .tc-step::before { top: 26px; }
+  .tc-step h3 { font-size: 22px; }
+  .tc-step p { margin-top: 10px; }
+  .tc-ask { padding: 96px 22px 110px; }
+  .tc-ask h2 { font-size: 34px; }
+  .tc-orb { margin-top: 40px; }
+  .tc-mail { margin-top: 28px; }
+  .tc-ask dl { flex-direction: column; text-align: center; margin-top: 48px; }
+}
