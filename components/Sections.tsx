@@ -694,14 +694,14 @@ export function GlobeFooter({ lang = "en" }: P) {
       </p>
       <GlobeRoller routes={routes} boxes={ROUTE_BOXES} orbit={orbit} lang={lang} />
 
-      <h2 id="contact-h" className="abs h24" style={at(96, 1560)} data-reveal="up">
+      <h2 id="contact-h" className="abs h24" style={at(96, 860)} data-reveal="up">
         {ui.contactH[0]}
         <br />
         {ui.contactH[1]}
         <br />
         {ui.contactH[2]}
       </h2>
-      <div className="abs right" style={at(1344, 1560)} data-reveal="up">
+      <div className="abs right" style={at(1344, 860)} data-reveal="up">
         <a href={`mailto:${EMAIL}`} className="b12 bold ulink" style={{ display: "inline-block" }}>
           {EMAIL}
         </a>
@@ -716,17 +716,17 @@ export function GlobeFooter({ lang = "en" }: P) {
         </p>
       </div>
 
-      <div className="rule light" style={at(96, 2030, 1248)} />
-      <p className="abs l10" style={{ ...at(96, 2046), color: "rgba(255,255,255,.6)" }}>
+      <div className="rule light" style={at(96, 1330, 1248)} />
+      <p className="abs l10" style={{ ...at(96, 1346), color: "rgba(255,255,255,.6)" }}>
         {ui.copyright}
       </p>
-      <a href="/privacy" className="abs l10 ulink" style={{ ...at(636, 2046), color: "rgba(255,255,255,.6)" }}>
+      <a href="/privacy" className="abs l10 ulink" style={{ ...at(636, 1346), color: "rgba(255,255,255,.6)" }}>
         {ui.privacy}
       </a>
-      <a href="/terms" className="abs l10 ulink" style={{ ...at(816, 2046), color: "rgba(255,255,255,.6)" }}>
+      <a href="/terms" className="abs l10 ulink" style={{ ...at(816, 1346), color: "rgba(255,255,255,.6)" }}>
         {ui.terms}
       </a>
-      <p className="abs l10 right" style={{ ...at(1344, 2046), color: "rgba(255,255,255,.6)" }}>
+      <p className="abs l10 right" style={{ ...at(1344, 1346), color: "rgba(255,255,255,.6)" }}>
         {ui.location}
       </p>
     </footer>

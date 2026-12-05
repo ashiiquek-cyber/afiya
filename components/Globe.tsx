@@ -72,9 +72,9 @@ export function GlobeRoller({
 
   return (
     <>
-      <p className="abs h24 desk" style={at(547, 330)}>{ui.flyFrom}</p>
-      <span className="abs desk" style={{ ...at(668, 342, 56, 1), background: "rgba(255,255,255,.4)" }} />
-      <img className="abs desk" src="/assets/icons/plane-flyfrom.svg" alt="" style={at(732, 334, 16, 16)} />
+      <p className="abs h24 desk" style={at(547, 210)}>{ui.flyFrom}</p>
+      <span className="abs desk" style={{ ...at(668, 222, 56, 1), background: "rgba(255,255,255,.4)" }} />
+      <img className="abs desk" src="/assets/icons/plane-flyfrom.svg" alt="" style={at(732, 214, 16, 16)} />
       <div
         ref={picker}
         className="abs roller"
@@ -116,7 +116,7 @@ export function GlobeRoller({
           })}
         </ul>
       </div>
-      <p className="abs l10" style={{ ...at(776, 470), color: "rgba(255,255,255,.6)" }}>{ui.flyFromTo}</p>
+      <p className="abs l10" style={{ ...at(776, 350), color: "rgba(255,255,255,.6)" }}>{ui.flyFromTo}</p>
       <svg className="globe__orbit desk" viewBox="0 0 1440 2100" aria-hidden="true">
         <path d={orbit.d} transform="translate(70 1180)" fill="none" stroke="white" strokeOpacity="0.25" vectorEffect="non-scaling-stroke" />
       </svg>

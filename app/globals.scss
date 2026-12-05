@@ -737,11 +737,11 @@ img { display: block; max-width: none; }
 .faq__list .acc__body p { padding: 0 0 u(36); width: u(520); color: rgba(49, 39, 38, 0.85); }
 
 /* ---------- 07 Globe + contact (footer) ---------- */
-.globe { height: u(2100); background: linear-gradient(to bottom, #2b221f, #1a1413 50%, #0e0b0a); color: #fff; }
+.globe { height: u(1400); background: linear-gradient(to bottom, #2b221f, #1a1413 50%, #0e0b0a); color: #fff; }
 /* The name stands behind the globe, which covers its middle. */
-.globe__word { inset-inline-start: 0; width: 100%; top: u(1200); font-size: u(390); line-height: 1; text-align: center; color: rgba(255, 255, 255, 0.08); letter-spacing: 0.015em; }
-.globe__frame { inset-inline-start: u(340); top: u(1315); width: u(760); height: u(760); }
-.globe__orbit { position: absolute; left: 0; top: 0; width: u(1440); height: u(2100); overflow: visible; pointer-events: none; }
+.globe__word { inset-inline-start: 0; width: 100%; top: u(500); font-size: u(390); line-height: 1; text-align: center; color: rgba(255, 255, 255, 0.08); letter-spacing: 0.015em; }
+.globe__frame { inset-inline-start: u(340); top: u(615); width: u(760); height: u(760); }
+.globe__orbit { position: absolute; left: 0; top: u(-700); width: u(1440); height: u(2100); overflow: visible; pointer-events: none; }
 .globe__fallback, .globe__scene, .globe__fallback svg, .globe__scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .globe__fallback svg { pointer-events: none; }
 .globe__fallback text, .globe__label {
@@ -764,7 +764,7 @@ img { display: block; max-width: none; }
 .globe__label--top { translate: -50% calc(-100% - 6px); }
 .globe__label--bottom { translate: -50% 7px; }
 [dir="rtl"] .globe__label--region { font-size: 11px; opacity: 0.8; }
-.roller { inset-inline-start: u(776); top: u(240); width: u(170); height: u(210); }
+.roller { inset-inline-start: u(776); top: u(120); width: u(170); height: u(210); }
 .roller li {
   position: absolute; inset-inline-start: 0; font-size: u(24); letter-spacing: -0.064em; line-height: 1; white-space: nowrap;
   transition: transform 0.7s var(--ease-reveal), opacity 0.7s var(--ease-reveal);
