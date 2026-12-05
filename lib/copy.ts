@@ -110,7 +110,7 @@ const UI_EN = {
   foundBody:
     "Afiya is not a hospital. We work with hospitals so you can choose your treatment with clear information, in Arabic or English.",
   teamAlt: "Stand-in photo of a surgical team",
-  founderName: "Abdhul Shafeeq N M",
+  founderName: "AbdulShafeek NM",
   founderRole: "Founder",
   founderQuote: "“[A short note from the founder, two or three sentences.]”",
   storiesH: "Patient stories",
@@ -238,7 +238,7 @@ const UI_AR: UI = {
   foundTitle: ["شركة سياحة علاجية", "مقرها كوتشي"],
   foundBody: "عافية ليست مستشفى. نحن نعمل مع المستشفيات لتختار علاجك بمعلومات واضحة، بالعربية أو الإنجليزية.",
   teamAlt: "صورة مؤقتة لفريق جراحي",
-  founderName: "Abdhul Shafeeq N M",
+  founderName: "AbdulShafeek NM",
   founderRole: "المؤسس",
   founderQuote: "“[كلمة قصيرة من المؤسس، جملتان أو ثلاث.]”",
   storiesH: "قصص المرضى",
