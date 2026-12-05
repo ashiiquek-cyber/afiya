@@ -117,7 +117,7 @@ export function SpecialtyPage({ s, lang = "en" }: { s: Specialty; lang?: Lang })
             {words(s.statement.strong, false)}
             {words(s.statement.dim, true)}
           </p>
-          <a className="btn btn--deep" style={{ marginTop: U(48) }} href={lp(lang, "/") + "#about"}>{t.aboutAfiya}</a>
+          <a className="btn btn--deep" style={{ marginTop: U(48) }} href={lp(lang, "/about")}>{t.aboutAfiya}</a>
         </div>
         <div className="abs fl" style={{ ...at(40, 846), display: "flex", gap: U(20), flexWrap: "wrap" }} data-facts>
           {s.statement.facts.map((f, i) => (

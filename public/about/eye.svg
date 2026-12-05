@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon badge / eye">
+<circle id="Ellipse" cx="32" cy="32" r="32" fill="white" fill-opacity="0.08"/>
+<g id="Icon">
+<path id="Vector" d="M20.75 32C20.75 32 24.6875 24.125 32 24.125C39.3125 24.125 43.25 32 43.25 32C43.25 32 39.3125 39.875 32 39.875C24.6875 39.875 20.75 32 20.75 32Z" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_2" d="M35.375 32C35.375 33.864 33.864 35.375 32 35.375C30.136 35.375 28.625 33.864 28.625 32C28.625 30.136 30.136 28.625 32 28.625C33.864 28.625 35.375 30.136 35.375 32Z" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+</g>
+</g>
+</svg>
