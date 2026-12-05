@@ -4,6 +4,7 @@ import { svgPath } from "@/lib/svg";
 import { CITIES, DOCTORS, EMAIL, PHONE_LABEL, ROUTE_BOXES, WHATSAPP_URL, slugify } from "@/lib/content";
 import { getCopy, type Lang } from "@/lib/copy";
 import { Glass } from "@/components/Glass";
+import { Glaze } from "@/components/Glaze";
 import { lp } from "@/lib/lang";
 import { getAbout } from "@/lib/about";
 import { Accordion, LocalClock } from "./Interactive";
@@ -192,15 +193,11 @@ export function Arranged({ lang = "en" }: P) {
         {ui.arrangedH}
       </h2>
       <div className="rule" style={at(96, 150, 504)} data-rule />
-      <div className="abs arranged__photo" data-reveal="clip">
-        <Image
-          src="/assets/photos/consultation.png"
-          alt={ui.consultAlt}
-          fill
-          sizes="(max-width: 1023px) 100vw, 50vw"
-          className="cover"
-          data-inner
-        />
+      <div className="abs glass-card arranged__photo" data-reveal="up" data-glass>
+        <div className="glass-card__view" data-glass-view>
+          <Image src="/assets/photos/consultation.jpg" alt={ui.consultAlt} fill sizes="(max-width: 1023px) 100vw, 50vw" className="cover" data-inner />
+        </div>
+        <Glaze />
       </div>
       <Accordion items={arranged} titleClass="h24" className="arranged-acc" />
       <div className="infobar">
@@ -262,9 +259,10 @@ export function Treatments({ lang = "en" }: P) {
         {featured.map((f) => (
           <a key={f.slug} href={lp(lang, `/treatments/${f.slug}`)} className="tcard" style={{ insetInlineStart: `calc(var(--u) * ${f.x})` }} data-reveal="window">
             <span className="abs porthole">
-              <span className="porthole__glass">
+              <span className="porthole__glass" data-glass-view>
                 <Image src={f.img} alt={f.alt} fill sizes="(max-width: 1023px) 240px, 20vw" className="cover" />
               </span>
+              <Glaze milk={0.42} />
             </span>
             <span className="abs h24" style={at(0, 456)}>
               {f.name}
@@ -499,9 +497,10 @@ export function Recover({ lang = "en" }: P) {
         {places.map((p) => (
           <div key={p.name} className="abs" style={at(p.x, 480, 200, 380)} data-reveal="cwin">
             <div className="cwin" style={{ left: 0, top: 0 }}>
-              <div className="cwin__view">
+              <div className="cwin__view" data-glass-view>
                 <Image src={p.img} alt={p.alt} fill sizes="(max-width: 1023px) 200px, 14vw" className="cover" data-parallax-img />
               </div>
+              <Glaze milk={0.42} />
             </div>
             <h3 className="abs l10" style={at(0, 304)}>
               {p.name}
@@ -612,8 +611,11 @@ export function Founder({ lang = "en" }: P) {
       <p className="abs b12" style={at(96, 340, 340)} data-reveal="up">
         {ui.foundBody}
       </p>
-      <div className="abs" style={{ ...at(96, 410, 408, 444), borderRadius: "calc(var(--u) * 4)", overflow: "hidden" }} data-reveal="clip">
-        <Image src="/about/founder.webp" alt={about.founderAlt} fill sizes="(max-width: 1023px) 100vw, 29vw" className="cover" data-inner />
+      <div className="abs glass-card founder__photo" style={at(96, 410, 408, 444)} data-reveal="up" data-glass>
+        <div className="glass-card__view" data-glass-view>
+          <Image src="/about/founder.webp" alt={about.founderAlt} fill sizes="(max-width: 1023px) 100vw, 29vw" className="cover" data-inner />
+        </div>
+        <Glaze soft />
       </div>
       <div className="abs" style={at(636, 410, 708)} data-reveal="up">
         <p className="h24">{about.founderName}</p>

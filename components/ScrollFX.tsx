@@ -1009,10 +1009,6 @@ function parallax() {
       { yPercent: 6, ease: "none", scrollTrigger: { trigger: img, start: "top bottom", end: "bottom top", scrub: true } },
     );
   });
-  // Image inside each clip reveal settles 1.15 → 1 while scrolling
-  gsap.utils.toArray<HTMLElement>(".arranged__photo [data-inner]").forEach((img) => {
-    gsap.fromTo(img, { yPercent: -4 }, { yPercent: 4, ease: "none", scrollTrigger: { trigger: img, start: "top bottom", end: "bottom top", scrub: true } });
-  });
 }
 
 /* ------------------------------------------------------------------ */
