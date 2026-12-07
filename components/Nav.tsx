@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { getCopy } from "@/lib/copy";
 import { lp } from "@/lib/lang";
 import { Glass } from "@/components/Glass";
+import { SearchButton, SearchDialog } from "@/components/Search";
 
 /** Relative luminance (0–1) of an rgb()/rgba() string, or null when transparent. */
 function luminance(color: string): number | null {
@@ -28,6 +29,7 @@ export function Nav() {
   const bare = isArabic ? pathname.replace(/^\/ar/, "") || "/" : pathname;
   const hidden = bare.startsWith("/plan-your-trip");
   const ref = useRef<HTMLElement>(null);
+  const [searching, setSearching] = useState(false);
   const drop = useRef<HTMLSpanElement>(null);
   const base = isHome ? "" : lp(isArabic ? "ar" : "en", "/");
   // The language switch opens the same page in the other language.
@@ -53,7 +55,7 @@ export function Nav() {
     const update = () => {
       frame = 0;
       const tones = new Set<string>();
-      nav.querySelectorAll<HTMLElement>("a").forEach((a) => {
+      nav.querySelectorAll<HTMLElement>("a, .nav__search").forEach((a) => {
         const r = a.getBoundingClientRect();
         if (!r.width) return;
         a.dataset.tone = darkAt(r.left + r.width / 2, r.top + r.height / 2) ? "light" : "ink";
@@ -218,11 +220,15 @@ export function Nav() {
         <span className="nav__logo" aria-hidden="true" />
         Afiya
       </a>
-      <a href={other} className="nav__lang" lang={isArabic ? "en" : "ar"} hrefLang={isArabic ? "en" : "ar"}>
-        {isArabic ? "English" : "العربية"}
-      </a>
+      <div className="nav__end">
+        <SearchButton lang={copy.lang} onOpen={() => setSearching(true)} className="nav__search" />
+        <a href={other} className="nav__lang" lang={isArabic ? "en" : "ar"} hrefLang={isArabic ? "en" : "ar"}>
+          {isArabic ? "English" : "العربية"}
+        </a>
+      </div>
       {/* Phones hide the section links, so the journey and About pages get their own links beside Menu. */}
       <div className="nav__actions">
+        <SearchButton lang={copy.lang} onOpen={() => setSearching(true)} className="nav__search nav__search--phone" />
         <a href={lp(copy.lang, "/plan-your-trip")} className="nav__trip l10">
           {copy.nav[0].label}
         </a>
@@ -233,6 +239,7 @@ export function Nav() {
           {isArabic ? "القائمة" : "Menu"}
         </a>
       </div>
+      <SearchDialog lang={copy.lang} open={searching} onClose={() => setSearching(false)} />
     </header>
   );
 }
