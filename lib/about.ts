@@ -21,13 +21,11 @@ const EN = {
   aboutK: "About Afiya",
   statement:
     "Afiya — from the Arabic عافية, meaning wellbeing and good health — was founded to make medical treatment in India feel as safe, clear and personal as care at home.",
-  theatreAlt: "An equipped operating theatre",
   storyH: ["It began with families who", "travelled far for care", "— and felt alone doing it."],
   storyP:
     "International patients often arrive with reports in one hand and questions in the other: which hospital, which specialist, what will it cost, who will meet us at the airport? Afiya exists to answer every one of those questions before you travel — and to stay beside you until you are home and well.",
   teamP:
     "Based in Kerala, our team brings together medical coordinators, Arabic-speaking patient liaisons and travel specialists who work directly with accredited hospitals across the state.",
-  ovalAlt: "A room prepared for a patient's stay",
   mission:
     "Our mission is to give every international patient access to trusted medical expertise in India — with the clarity, comfort and continuity they deserve.",
   values: [
@@ -55,7 +53,6 @@ const EN = {
     ["At the hospital", "Managing appointments and paperwork", "Coordinator handles admissions & scheduling"],
     ["After you return", "Follow-up is difficult to arrange", "Remote follow-up with your specialist"],
   ],
-  bandAlt: "A doctor going through scans with a patient",
   controlH: "You remain in control of every decision.",
   promises: [
     ["Your choice of hospital and specialist", "We present options with clear reasoning — the decision is always yours."],
@@ -71,6 +68,24 @@ const EN = {
     ["Worldwide", "Middle East · Europe · and beyond"],
   ],
   closing: "From your first message to your follow-up at home — one team beside you.",
+  // Alt text for the About photos (Unsplash, see components/about/photo-credits.md). They describe what is
+  // shown and never claim the people or places are Afiya's team or partner hospitals.
+  photos: {
+    surgery: "A surgical team at work under the lights of an operating theatre",
+    airport: "A father and his young daughter looking out of an airport window",
+    call: "A woman on a phone call at her laptop",
+    steps: [
+      "A doctor writing notes on a clipboard",
+      "A private hospital room with a bed and a recliner",
+      "A hand writing on paper with a pen",
+      "An aeroplane wing at sunset, seen through a cabin window",
+      "A traveller with a suitcase crossing a bright airport terminal",
+      "A bedroom opening onto tropical greenery",
+      "A doctor on a phone call at her laptop",
+    ],
+    consult: "A doctor talking with a patient across her desk",
+    hills: "Tea gardens on green hills under a cloudy sky",
+  },
 };
 
 const AR: typeof EN = {
@@ -87,13 +102,11 @@ const AR: typeof EN = {
   talk: "تحدّث إلى منسق",
   aboutK: "عن عافية",
   statement: "اسم «عافية» يعني الصحة والسلامة، وقد تأسست لتجعل العلاج الطبي في الهند آمنًا وواضحًا وشخصيًا كما لو كان في الوطن.",
-  theatreAlt: "غرفة عمليات مجهزة",
   storyH: ["بدأت القصة مع عائلات", "سافرت بعيدًا طلبًا للعلاج", "— وشعرت بالوحدة في رحلتها."],
   storyP:
     "كثيرًا ما يصل المرضى الدوليون وفي يدٍ تقاريرهم وفي الأخرى أسئلتهم: أي مستشفى؟ أي طبيب؟ كم ستكون التكلفة؟ من سيستقبلنا في المطار؟ وُجدت عافية للإجابة عن كل هذه الأسئلة قبل سفرك — والبقاء بجانبك حتى تعود إلى وطنك بصحة جيدة.",
   teamP:
     "يضم فريقنا في ولاية كيرالا منسقين طبيين ومسؤولي تواصل يتحدثون العربية ومتخصصين في السفر، يعملون مباشرة مع المستشفيات المعتمدة في أنحاء الولاية.",
-  ovalAlt: "غرفة مهيأة لإقامة مريض",
   mission: "رسالتنا أن نمنح كل مريض دولي إمكانية الوصول إلى خبرة طبية موثوقة في الهند — بالوضوح والراحة والاستمرارية التي يستحقها.",
   values: [
     ["الثقة", "لا نوصي إلا بمستشفيات وأطباء معتمدين نعرفهم، ونخبرك بوضوح بما نعرفه وما لا نعرفه."],
@@ -119,7 +132,6 @@ const AR: typeof EN = {
     ["بالقرب من مستشفاك", "إدارة المواعيد والأوراق بنفسك", "المنسق يتولى إجراءات الدخول والمواعيد"],
     ["بعد عودتك", "صعوبة ترتيب المتابعة", "متابعة عن بُعد مع طبيبك"],
   ],
-  bandAlt: "طبيب يشرح صور الأشعة لمريض",
   controlH: "القرار في كل خطوة يبقى بيدك.",
   promises: [
     ["اختيارك للمستشفى والطبيب", "نعرض الخيارات مع أسباب واضحة — والقرار دائمًا لك."],
@@ -134,6 +146,23 @@ const AR: typeof EN = {
     ["العالم", "الشرق الأوسط · أوروبا · وغيرها"],
   ],
   closing: "من رسالتك الأولى حتى متابعتك في بلدك — فريق واحد إلى جانبك.",
+  // Arabic alt text: first translation, for native review.
+  photos: {
+    surgery: "فريق جراحي يعمل تحت أضواء غرفة العمليات",
+    airport: "أب وابنته الصغيرة ينظران من نافذة في المطار",
+    call: "امرأة تتحدث في الهاتف أمام حاسوبها المحمول",
+    steps: [
+      "طبيب يدوّن ملاحظات على لوح الكتابة",
+      "غرفة مستشفى خاصة فيها سرير وكرسي مريح",
+      "يد تكتب بالقلم على ورقة",
+      "جناح طائرة عند الغروب من نافذة المقصورة",
+      "مسافرة تجرّ حقيبتها عبر صالة مطار مضيئة",
+      "غرفة نوم تطل على خضرة استوائية",
+      "طبيبة تتحدث في الهاتف أمام حاسوبها المحمول",
+    ],
+    consult: "طبيبة تتحدث مع مريض عبر مكتبها",
+    hills: "مزارع شاي على تلال خضراء تحت سماء غائمة",
+  },
 };
 
 export const getAbout = (lang: Lang) => (lang === "ar" ? AR : EN);
