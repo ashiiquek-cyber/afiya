@@ -608,7 +608,7 @@ export function Founder({ lang = "en" }: P) {
           <span data-line>{ui.foundTitle[1]}</span>
         </span>
       </div>
-      <p className="abs b12" style={at(96, 340, 340)} data-reveal="up">
+      <p className="abs b12" style={at(96, 328, 536)} data-reveal="up">
         {ui.foundBody}
       </p>
       <div className="abs glass-card founder__photo" style={at(96, 410, 408, 444)} data-reveal="up" data-glass>

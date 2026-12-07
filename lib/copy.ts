@@ -108,7 +108,7 @@ const UI_EN = {
   foundKicker: "About Afiya",
   foundTitle: ["A medical travel company", "based in Kochi"],
   foundBody:
-    "Afiya is not a hospital. We work with hospitals so you can choose your treatment with clear information, in Arabic or English.",
+    "As a premier medical travel facilitator based in Kochi, Afiya bridges the gap between patients and top-tier hospitals. We empower you to make informed healthcare choices with comprehensive guidance tailored to your needs, offered fluently in Arabic and English.",
   foundMore: "Read more about Afiya",
   faqTitle: "Questions",
   faqSub: "patients ask",
