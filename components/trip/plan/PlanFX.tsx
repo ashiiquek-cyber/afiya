@@ -92,12 +92,12 @@ export default function PlanFX() {
         root.classList.toggle("is-desk", desk);
         const vh = () => window.innerHeight;
         const vw = () => window.innerWidth;
-        const scrub = desk ? 0.5 : 0.3;
+        const scrub = desk ? 0.2 : 0.15;
         const local: (() => void)[] = [];
 
         // ---------- Smooth scroll (desktop pointers only; touch keeps native momentum) ----------
         if (desk) {
-          lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9 });
+          lenis = new Lenis({ lerp: 0.14 });
           lenis.on("scroll", ScrollTrigger.update);
           const raf = (t: number) => lenis?.raf(t * 1000);
           gsap.ticker.add(raf);

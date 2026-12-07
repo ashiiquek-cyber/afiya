@@ -68,7 +68,7 @@ export default function TripFX({ experiences }: { experiences: Experience[] }) {
     // ---------- Smooth scroll ----------
     let lenis: Lenis | null = null;
     if (!reduce && window.matchMedia("(pointer: fine)").matches) {
-      lenis = new Lenis({ lerp: 0.1, anchors: { offset: 0 } });
+      lenis = new Lenis({ lerp: 0.14, anchors: { offset: 0 } });
       lenis.on("scroll", ScrollTrigger.update);
       const raf = (t: number) => lenis?.raf(t * 1000);
       gsap.ticker.add(raf);
