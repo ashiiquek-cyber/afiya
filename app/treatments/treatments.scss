@@ -100,31 +100,92 @@
 @keyframes breathe { 50% { transform: scale(1.08); opacity: 0.8; } }
 
 /* ---------- overview ---------- */
-/* The opening: a tall track with one screen held in place while the objects fly past. */
-.ov-hero { position: relative; height: 230vh; background: #04110f; color: #fff; }
-.ov-hero__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-/* The renders sit on near-black; lighten and a soft mask lose their square edges. */
+/* The opening, built like the About hero: a full-screen photograph graded dark (a neutral ink, no colour
+   cast) on the reading side, the headline set large over it, and a glass card turning through the
+   specialties. On scroll the inside holds while the bottom of the photo melts into the ivory grid. */
+.ov-hero { position: relative; height: 200vh; background: var(--ivory); color: #fff; }
+.ov-hero__pin { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: u(720); overflow: hidden; }
+.ov-hero__frame { position: absolute; inset: 0; overflow: hidden; background: #0b0d0e; }
+/* Set to the end side and feathered into the dark at its start edge, so the scans sit right of centre
+   and the words have clean dark ground of their own. */
+.ov-hero__photo {
+  position: absolute; inset-block: 0; inset-inline-start: 33%; width: 76%; margin: 0; transform-origin: 70% 50%;
+  -webkit-mask-image: linear-gradient(var(--ov-shade-side, 90deg), transparent 0%, #000 34%); mask-image: linear-gradient(var(--ov-shade-side, 90deg), transparent 0%, #000 34%);
+}
+.ov-hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.ov-hero__shade {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(var(--ov-shade-side, 90deg), rgba(8, 10, 11, 0.7) 0%, rgba(8, 10, 11, 0.3) 46%, rgba(8, 10, 11, 0) 70%),
+    linear-gradient(0deg, rgba(8, 10, 11, 0.7) 0%, rgba(8, 10, 11, 0) 40%),
+    linear-gradient(180deg, rgba(8, 10, 11, 0.55) 0%, rgba(8, 10, 11, 0) 24%);
+}
+.ov-hero__fade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(247, 246, 241, 0) 22%, rgba(247, 246, 241, 0.6) 60%, var(--ivory) 94%); opacity: 0; pointer-events: none; }
+
+.ov-hero__copy {
+  position: absolute; inset-inline-start: u(120); bottom: u(88); z-index: 1; max-width: u(780);
+}
+.ov-hero__k {
+  display: flex; align-items: center; gap: u(16); margin: 0;
+  font: 500 max(12px, u(13)) / 1 "Flight Extended", var(--text); letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.72);
+}
+.ov-hero__k::before { content: ""; width: u(44); height: 1px; background: currentColor; }
+.ov-hero h1 { margin: u(28) 0 0; font: 500 u(108) / 0.94 "Flight Expanded", var(--display); letter-spacing: -0.065em; }
+.ov-hero__p { max-width: u(520); margin: u(34) 0 0; font: 500 max(15px, u(18)) / 1.6 "Flight Extended", var(--text); color: rgba(255, 255, 255, 0.8); }
+.ov-hero__cta { display: flex; flex-wrap: wrap; align-items: center; gap: u(16) u(32); margin-top: u(44); }
+.ov-hero__btn {
+  display: inline-flex; align-items: center; height: max(48px, u(58)); padding: 0 max(22px, u(32)); border-radius: 999px;
+  background: var(--teal); color: #fff; font: 600 max(14px, u(15)) / 1 "Flight Extended", var(--text); transition: transform 0.4s var(--expo), background-color 0.3s;
+}
+.ov-hero__btn:hover { transform: translateY(-2px); background: #1f7173; }
+.ov-hero__more { display: inline-flex; align-items: center; gap: 10px; font: 500 max(14px, u(15)) / 1 "Flight Extended", var(--text); color: #fff; }
+.ov-hero__more span { transition: transform 0.4s var(--expo); }
+.ov-hero__more:hover span { transform: translateY(3px); }
+
+/* A small pane of clear glass over the photo's lower corner. */
+.ov-hero__card {
+  position: absolute; inset-inline-end: u(64); bottom: u(88); z-index: 1; display: grid; grid-template-columns: u(96) 1fr; column-gap: u(18); align-items: center;
+  width: u(370); padding: u(14) u(20) u(14) u(14); border-radius: u(24); box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(24px) saturate(140%); -webkit-backdrop-filter: blur(24px) saturate(140%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18), 0 u(30) u(60) rgba(0, 0, 0, 0.3);
+}
+/* The renders are shot on black, so they sit in a small dark lens and keep their own colour. */
+.ov-hero__lens { position: relative; grid-row: span 2; width: u(96); aspect-ratio: 1; border-radius: u(16); overflow: hidden; background: #000; }
 .ov-hero__obj {
-  position: absolute; width: var(--w); translate: -50% -50%; mix-blend-mode: lighten; pointer-events: none; will-change: transform, opacity;
-  -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent);
-  mask-image: radial-gradient(closest-side, #000 62%, transparent);
+  position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain; pointer-events: none;
+  -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent); mask-image: radial-gradient(closest-side, #000 62%, transparent);
+  opacity: 0; transform: scale(0.92); transition: opacity 0.8s ease, transform 1.2s var(--expo);
 }
-.ov-hero h1 {
-  position: absolute; inset-inline: 0; top: 36%; margin: 0; text-align: center; will-change: transform, opacity;
-  font: 500 clamp(44px, 10.4vw, 200px) / 1 "Flight Expanded", var(--display); letter-spacing: -0.065em;
-}
-.ov-hero p {
-  position: absolute; left: 50%; top: calc(36% + clamp(70px, 13vw, 250px)); translate: -50% 0; width: min(max(520px, u(560)), 86vw); margin: 0;
-  text-align: center; font: 500 max(15px, u(16)) / 1.6 "Flight Extended", var(--text); color: rgba(255, 255, 255, 0.76);
-}
+.ov-hero__obj.is-on { opacity: 1; transform: none; }
+.ov-hero__label { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; row-gap: 6px; align-items: baseline; color: #fff; animation: ov-label 0.8s var(--expo); }
+@keyframes ov-label { from { opacity: 0; transform: translateY(6px); } }
+.ov-hero__n { font: 500 max(11px, u(12)) / 1 "Flight Extended", var(--text); color: rgba(255, 255, 255, 0.6); }
+.ov-hero__name { font: 500 max(16px, u(18)) / 1.2 "Flight Expanded", var(--display); letter-spacing: -0.04em; }
+.ov-hero__go { grid-column: 2; font: 500 max(12px, u(13)) / 1.4 "Flight Extended", var(--text); color: rgba(255, 255, 255, 0.72); }
+.ov-hero__label:hover .ov-hero__go { color: #fff; }
+.ov-hero__dots { display: flex; gap: 2px; margin-top: u(10); margin-inline-start: -4px; }
+.ov-hero__dots button { width: 18px; height: 18px; padding: 0; border: 0; background: none; cursor: pointer; position: relative; }
+.ov-hero__dots button::after { content: ""; position: absolute; inset: 8px 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.28); transition: background-color 0.3s, inset 0.4s var(--expo); }
+.ov-hero__dots button.is-on::after { inset: 8px 0; background: #fff; }
+
+.tr[dir="rtl"] .ov-hero { --ov-shade-side: 270deg; }
+.tr[dir="rtl"] .ov-hero__photo { transform-origin: 30% 50%; }
+.tr[dir="rtl"] .ov-hero__photo img { transform: scaleX(-1); }
 .tr[dir="rtl"] .ov-hero h1 { font-family: var(--font-arabic), sans-serif; font-weight: 700; letter-spacing: 0; line-height: 1.2; }
-.tr[dir="rtl"] .ov-hero p { font-family: var(--font-arabic), sans-serif; line-height: 1.8; }
-@media (prefers-reduced-motion: reduce) { .ov-hero { height: auto; } .ov-hero__pin { position: relative; } }
+.tr[dir="rtl"] .ov-hero__p, .tr[dir="rtl"] .ov-hero__k, .tr[dir="rtl"] .ov-hero__go,
+.tr[dir="rtl"] .ov-hero__btn, .tr[dir="rtl"] .ov-hero__more { font-family: var(--font-arabic), sans-serif; letter-spacing: 0; }
+.tr[dir="rtl"] .ov-hero__p { line-height: 1.8; }
+.tr[dir="rtl"] .ov-hero__name { font-family: var(--font-arabic), sans-serif; font-weight: 700; letter-spacing: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .ov-hero { height: auto; }
+  .ov-hero__pin { position: relative; }
+  .ov-hero__obj { transition: none; }
+}
 .obj img {
   -webkit-mask-image: radial-gradient(closest-side, #000 64%, transparent 100%);
   mask-image: radial-gradient(closest-side, #000 64%, transparent 100%);
 }
-.ov-grid-sec { padding: u(128) u(96); background: var(--ivory); }
+.ov-grid-sec { position: relative; z-index: 1; margin-top: -2px; padding: u(128) u(96); background: var(--ivory); }
 .ov-grid { display: flex; flex-wrap: wrap; gap: u(24); perspective: 900px; }
 .ov-card {
   position: relative; width: u(294); height: u(416); border-radius: u(20); overflow: hidden;
@@ -293,10 +354,24 @@ textarea.field { border-radius: u(28); padding: u(18) u(24); resize: none; }
   .tr .b14 { font-size: 14px; }
   .tr .desk { display: none !important; }
 
-  .ov-hero { height: 200vh; }
-  .ov-hero__obj { width: calc(var(--w) * 2.1); }
-  .ov-hero h1 { top: 38%; }
-  .ov-hero p { top: calc(38% + clamp(66px, 15vw, 160px)); }
+  .ov-hero { height: 150svh; }
+  .ov-hero__pin { min-height: 600px; }
+  /* On a tall screen the photo takes the top and fades into the dark, so the scans sit above the words. */
+  .ov-hero__photo, .tr[dir="rtl"] .ov-hero__photo { inset-inline: 0; width: 100%; inset-block: 0 auto; height: 62%; transform-origin: 50% 40%;
+    -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
+  .ov-hero__photo img, .tr[dir="rtl"] .ov-hero__photo img { object-position: 60% 50%; }
+  .ov-hero__shade {
+    background:
+      linear-gradient(0deg, rgba(8, 10, 11, 0.96) 0%, rgba(8, 10, 11, 0.6) 46%, rgba(8, 10, 11, 0) 70%),
+      linear-gradient(180deg, rgba(8, 10, 11, 0.55) 0%, rgba(8, 10, 11, 0) 22%);
+  }
+  .ov-hero__copy { inset-inline: 20px; bottom: 32px; max-width: none; min-width: 0; }
+  .ov-hero__k { font-size: 11px; }
+  .ov-hero__k::before { width: 28px; }
+  .ov-hero h1 { margin-top: 14px; font-size: clamp(40px, 12.4vw, 84px); }
+  .ov-hero__p { max-width: 34em; margin-top: 14px; font-size: 15px; }
+  .ov-hero__cta { margin-top: 24px; }
+  .ov-hero__card { display: none; }
   .ov-grid-sec { padding: 64px 16px; }
   .ov-grid { gap: 14px; }
   .ov-card { width: calc(50% - 7px); height: auto; padding-bottom: 8px; }
@@ -359,7 +434,7 @@ textarea.field { border-radius: u(28); padding: u(18) u(24); resize: none; }
 .tr [data-reveal] { opacity: 1; }
 .tr .globe { background: var(--ink); }
 /* On the overview the footer starts in the same night the last screen ends in. */
-.tr main:has(.tc-ask) ~ .globe { background: linear-gradient(to bottom, #04110f, var(--ink) 45%); }
+.tr main:has(.tc-ask) ~ .globe { background: linear-gradient(to bottom, #0b0d0e, var(--ink) 45%); }
 .tr .globe__word { letter-spacing: 0.015em; }
 
 /* ---------- right-to-left (the Arabic treatment pages, /ar/treatments) ----------
@@ -383,75 +458,92 @@ textarea.field { border-radius: u(28); padding: u(18) u(24); resize: none; }
 .tr[dir="rtl"] .svc:hover span:last-child, .tr[dir="rtl"] .ix-row:hover span:last-child { transform: scaleX(-1) rotate(45deg); }
 .tr[dir="rtl"] .story-dial svg { transform: scaleX(-1) rotate(-90deg); }
 
-/* ---------- overview: one continuous ground from the opening into the grid ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  .ov-flow { --ov-bg: #04110f; background: var(--ov-bg); }
-  .ov-flow .ov-hero { background: transparent; }
-  .ov-flow .ov-hero__pin { background: var(--ov-bg); }
-  /* The grid rises into the opening's last, emptied screen. */
-  .ov-flow .ov-grid-sec { position: relative; z-index: 1; margin-top: -45vh; background: transparent; }
-  .ov-flow #grid-h { color: #fff; transition: color 0.35s ease-out; }
-  .ov-flow[data-light="true"] #grid-h { color: var(--ink); }
-  .ov-flow:not([data-light="true"]) .ov-card { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); }
-}
-
 /* ---------- overview closing: the steps, then one large way to ask ---------- */
 .tc-steps, .tc-ask { font: 500 max(15px, u(16)) / 1.65 "Flight Extended", var(--text); }
-.tc-steps h2, .tc-ask h2, .tc-step h3 { margin: 0; font-family: "Flight Expanded", var(--display); font-weight: 500; letter-spacing: -0.06em; line-height: 1.12; text-wrap: balance; }
-.tc-steps { display: grid; grid-template-columns: 1fr 1fr; gap: u(96); align-items: start; padding: u(150) u(96) u(110); background: #fff8ed; color: #312726; }
-.tc-steps__intro { position: sticky; top: 22vh; }
-.tc-steps h2 { font-size: u(68); }
-.tc-pill { display: inline-block; margin-top: u(40); padding: 15px 28px; border-radius: 99px; background: #0a1c1b; color: #fff; font-size: max(13px, u(14)); transition: transform 0.35s var(--expo); }
-.tc-pill:hover { transform: translateY(-2px); }
-.tc-steps ol { position: relative; margin: 0; padding: 0; padding-inline-start: 52px; list-style: none; }
-.tc-line, .tc-line i { position: absolute; width: 2px; }
-.tc-line { inset-inline-start: 11px; top: 12px; bottom: 12px; background: rgba(49, 39, 38, 0.12); }
-.tc-line i { inset: 0; background: var(--teal); transform-origin: top; }
-.tc-step { position: relative; padding: u(40) 0 u(80); }
-.tc-step::before { content: ""; position: absolute; inset-inline-start: -49px; top: calc(u(40) + 7px); width: 18px; height: 18px; box-sizing: border-box; border: 2px solid var(--teal); border-radius: 50%; background: #fff8ed; }
-.tc-step h3 { font-size: u(34); line-height: 1.22; }
-.tc-step p { margin: u(14) 0 0; max-width: 40ch; opacity: 0.72; }
-.tc-ask { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100svh; padding: u(130) 24px u(110); text-align: center; color: #fff; background: radial-gradient(ellipse 70% 60% at 50% 55%, #1b4744, #04110f 75%); }
-.tc-ask h2 { max-width: 16ch; font-size: u(84); }
-.tc-ask > p { margin: u(24) 0 0; max-width: 46ch; opacity: 0.76; }
-.tc-orb {
-  display: grid; place-items: center; box-sizing: border-box; width: max(190px, u(230)); aspect-ratio: 1; margin-top: u(56); padding: 30px; border-radius: 50%;
-  font-size: max(14px, u(15)); line-height: 1.5; color: #fff; transition: transform 0.5s var(--expo);
-  background: radial-gradient(circle at 35% 25%, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.05) 55%);
-  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  box-shadow: inset 0 2px 1px rgba(255, 255, 255, 0.6), inset 0 -10px 30px rgba(168, 227, 221, 0.22), 0 30px 60px rgba(0, 0, 0, 0.45);
+.tc-steps h2, .tc-ask h2, .tc-step h3 { margin: 0; font-family: "Flight Expanded", var(--display); font-weight: 500; letter-spacing: -0.06em; line-height: 1.08; text-wrap: balance; }
+
+/* The steps. Wide screens: the headline and the three steps on one side, one tall photograph frame on the
+   other. With motion allowed (.is-live) the section is three screens tall and its inside holds still while
+   the steps are read; otherwise it is simply one screen with every step at full strength. */
+.tc-steps { position: relative; background: var(--ivory); color: #1d1a19; }
+.tc-steps__pin {
+  display: grid; grid-template-columns: 1fr u(520); column-gap: u(110); align-items: center;
+  min-height: 100vh; padding: u(110) u(110) u(70) u(120); box-sizing: border-box;
 }
-.tc-orb:focus-visible, .tc-mail:focus-visible { outline: 2px solid #a8e3dd; outline-offset: 4px; }
+.tc-steps.is-live { height: 340vh; }
+.tc-steps.is-live .tc-steps__pin { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: u(720); }
+.tc-steps h2 { max-width: 17ch; font-size: u(54); }
+.tc-pill {
+  display: inline-flex; align-items: center; height: max(48px, u(54)); margin-top: u(30); padding: 0 max(22px, u(30)); border-radius: 999px;
+  background: var(--teal); color: #fff; font: 600 max(14px, u(15)) / 1 "Flight Extended", var(--text); transition: transform 0.4s var(--expo), background-color 0.3s;
+}
+.tc-pill:hover { transform: translateY(-2px); background: #1f7173; }
+.tc-steps ol { position: relative; display: grid; gap: u(28); margin: u(52) 0 0; padding: 0; padding-inline-start: u(40); list-style: none; }
+.tc-steps__track { position: absolute; inset-inline-start: 0; top: 4px; bottom: 4px; width: 1px; background: rgba(29, 26, 25, 0.14); }
+.tc-steps__track i { position: absolute; inset: 0; background: var(--teal); transform-origin: top; }
+.tc-step { display: grid; grid-template-columns: u(44) 1fr; align-items: baseline; transition: opacity 0.6s ease; }
+.tc-step__photo { display: none; }
+.tc-step__n { font: 500 max(12px, u(13)) / 1 "Flight Extended", var(--text); letter-spacing: 0.12em; color: var(--teal); }
+.tc-step h3 { font-size: u(26); line-height: 1.16; }
+.tc-step p { margin: u(10) 0 0; max-width: 38ch; color: rgba(29, 26, 25, 0.66); }
+.tc-steps.is-live .tc-step { opacity: 0.26; }
+.tc-steps.is-live .tc-step.is-on { opacity: 1; }
+
+.tc-steps__stage { position: relative; height: min(u(660), calc(100vh - u(200))); min-height: u(420); overflow: hidden; border-radius: u(32); background: #e4e2db; }
+.tc-steps__shot { position: absolute; inset: 0; overflow: hidden; }
+.tc-steps__shot img { position: absolute; inset: -6% 0; width: 100%; height: 112%; object-fit: cover; }
+.tc-steps__shot:nth-child(1) img { object-position: 40% 50%; }
+.tc-steps__count {
+  position: absolute; inset-inline-start: u(22); bottom: u(22); z-index: 5; padding: 10px 16px; border-radius: 99px;
+  font: 500 13px / 1 "Flight Extended", var(--text); letter-spacing: 0.08em; color: #fff;
+  background: rgba(10, 12, 13, 0.4); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.tc-steps__count i { font-style: normal; opacity: 0.6; }
+
+/* The last screen: a dark panel lifting over the ivory, the ways to ask on one side, the plane window on the other. */
+.tc-ask {
+  position: relative; will-change: clip-path; display: grid; grid-template-columns: 1fr u(430); align-items: center; column-gap: u(96);
+  padding: u(140) u(120) u(140) u(120); border-radius: u(44) u(44) 0 0; background: #0b0d0e; color: #fff;
+}
+.tc-ask h2 { font-size: u(60); }
+.tc-ask__copy > p { margin: u(28) 0 0; max-width: 40ch; color: rgba(255, 255, 255, 0.72); }
+.tc-ask__cta { display: flex; flex-wrap: wrap; align-items: center; gap: u(16) u(32); margin-top: u(48); }
+.tc-wa {
+  display: inline-flex; align-items: center; gap: 12px; height: max(52px, u(62)); padding: 0 max(24px, u(34)); border-radius: 999px;
+  background: #fff; color: #0b0d0e; font: 600 max(14px, u(15)) / 1 "Flight Extended", var(--text); transition: transform 0.4s var(--expo), background-color 0.3s;
+}
+.tc-wa:hover { transform: translateY(-2px); background: #e9f4f4; }
+.tc-mail { color: #fff; text-decoration: underline 1px rgba(255, 255, 255, 0.4); text-underline-offset: 6px; transition: text-decoration-color 0.3s; }
+.tc-mail:hover { text-decoration-color: #fff; }
+.tc-wa:focus-visible, .tc-mail:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 .tc-pill:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
-.tc-mail { margin-top: u(32); color: #fff; text-decoration: underline 1px rgba(255, 255, 255, 0.45); text-underline-offset: 6px; }
-.tc-ask dl { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px u(64); margin: u(72) 0 0; text-align: start; }
-.tc-ask dt { font-size: 12px; opacity: 0.55; }
-.tc-ask dd { margin: 2px 0 0; font-size: max(13px, u(15)); white-space: pre-wrap; }
+.tc-ask dl { display: flex; flex-wrap: wrap; gap: 18px u(64); margin: u(72) 0 0; padding-top: u(32); border-top: 1px solid rgba(255, 255, 255, 0.14); }
+.tc-ask dt { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
+.tc-ask dd { margin: 6px 0 0; font-size: max(13px, u(15)); white-space: pre-wrap; text-align: left; }
+.tr[dir="rtl"] .tc-ask dd { text-align: right; }
+.tc-ask__window { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: u(28); background: #151819; }
+.tc-ask__window img { position: absolute; inset: -8% 0; width: 100%; height: 116%; object-fit: cover; }
 .tr[dir="rtl"] .tc-steps, .tr[dir="rtl"] .tc-ask { font-family: var(--font-arabic), sans-serif; line-height: 1.85; }
 .tr[dir="rtl"] .tc-steps h2, .tr[dir="rtl"] .tc-ask h2, .tr[dir="rtl"] .tc-step h3 { font-family: var(--font-arabic), sans-serif; font-weight: 700; letter-spacing: 0; line-height: 1.35; }
-/* One ground from the steps into the last screen, turning from ivory to night on the way. */
-@media (prefers-reduced-motion: no-preference) {
-  .tc-flow { --tc-bg: #fff8ed; --tc-glow: 0; background: var(--tc-bg); }
-  .tc-flow .tc-steps { background: transparent; transition: color 0.35s ease-out; }
-  .tc-flow .tc-step::before { background: var(--tc-bg); }
-  .tc-flow .tc-ask { position: relative; isolation: isolate; background: transparent; }
-  .tc-flow .tc-ask::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: var(--tc-glow); background: radial-gradient(ellipse 70% 60% at 50% 55%, #1b4744, rgba(4, 17, 15, 0) 75%); }
-  .tc-flow[data-dark="true"] .tc-steps { color: #fff; }
-  .tc-flow[data-dark="true"] .tc-pill { background: #fff; color: #0a1c1b; }
-  .tc-flow[data-dark="true"] .tc-line { background: rgba(255, 255, 255, 0.18); }
-}
+.tr[dir="rtl"] .tc-pill, .tr[dir="rtl"] .tc-wa, .tr[dir="rtl"] .tc-step__n, .tr[dir="rtl"] .tc-steps__count { font-family: var(--font-arabic), sans-serif; letter-spacing: 0; }
+.tr[dir="rtl"] .tc-ask dt { letter-spacing: 0; }
+/* The ivory runs on behind the dark panel's rounded top corners. */
+.tc-flow { background: var(--ivory); }
 @media (max-width: 1023px) {
-  .tc-steps { grid-template-columns: 1fr; gap: 36px; padding: 96px 24px 40px; }
-  .tc-steps__intro { position: static; }
-  .tc-steps h2 { font-size: 36px; }
+  .tc-steps__pin { display: block; min-height: 0; padding: 88px 20px 96px; }
+  .tc-steps h2 { font-size: clamp(32px, 9vw, 52px); }
   .tc-pill { margin-top: 24px; }
-  .tc-step { padding: 20px 0 36px; }
-  .tc-step::before { top: 26px; }
-  .tc-step h3 { font-size: 22px; }
-  .tc-step p { margin-top: 10px; }
-  .tc-ask { padding: 96px 22px 110px; }
-  .tc-ask h2 { font-size: 34px; }
-  .tc-orb { margin-top: 40px; }
-  .tc-mail { margin-top: 28px; }
-  .tc-ask dl { flex-direction: column; text-align: center; margin-top: 48px; }
+  .tc-steps__stage { display: none; }
+  .tc-steps ol { gap: 44px; margin-top: 44px; padding-inline-start: 0; }
+  .tc-steps__track { display: none; }
+  .tc-step { grid-template-columns: 1fr; }
+  .tc-step__photo { display: block; position: relative; aspect-ratio: 16 / 10; overflow: hidden; margin-bottom: 18px; border-radius: 18px; background: #e4e2db; }
+  .tc-step__photo img { position: absolute; inset: -8% 0; width: 100%; height: 116%; object-fit: cover; }
+  .tc-step__n { margin-bottom: 10px; }
+  .tc-step h3 { font-size: 24px; }
+  .tc-ask { grid-template-columns: 1fr; row-gap: 48px; padding: 84px 20px 72px; border-radius: 28px 28px 0 0; }
+  .tc-ask h2 { font-size: clamp(32px, 9vw, 52px); }
+  .tc-ask__cta { margin-top: 32px; gap: 20px; }
+  .tc-ask dl { flex-direction: column; margin-top: 44px; padding-top: 24px; }
+  .tc-ask__window { aspect-ratio: 4 / 3; border-radius: 20px; }
 }
