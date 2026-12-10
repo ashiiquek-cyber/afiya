@@ -159,7 +159,7 @@ function heroTransition() {
     const revealMode = lead.getAttribute("data-reveal");
     lead.removeAttribute("data-reveal");
     timeline
-      .fromTo(".care-hero__copy", { y: 0, autoAlpha: 1 }, { y: -24, autoAlpha: 0, duration: screens(.48), ease: "sine.in" }, 0)
+      .fromTo(".care-hero__copy, .care-form", { y: 0, autoAlpha: 1 }, { y: -24, autoAlpha: 0, duration: screens(.48), ease: "sine.in" }, 0)
       .to(state, { a: 1, duration: screens(.32), ease: "none" }, 0)
       .to(figure, { opacity: 0, duration: screens(.4), ease: "none" }, 0)
       // The sharp room softens into the blurred copy behind it before the first line forms.
@@ -183,7 +183,7 @@ function heroTransition() {
 
   // The photograph drifts back as the window light takes over: copy lifts away, then the sky dissolves in.
   // Explicit start values: the entrance animation may still be mid-flight when this timeline is built.
-  timeline.fromTo(".care-hero__copy", { y: 0, autoAlpha: 1 }, { y: -24, autoAlpha: 0, duration: .4, ease: "sine.in" }, 0)
+  timeline.fromTo(".care-hero__copy, .care-form", { y: 0, autoAlpha: 1 }, { y: -24, autoAlpha: 0, duration: .4, ease: "sine.in" }, 0)
     .to(image, { scale: 1.08, autoAlpha: 0, duration: .45, ease: "none" }, 0)
     // The sharp room goes dark before the soft one rises: they sit differently, so they are never both on screen.
     .fromTo(figure, { opacity: 1 }, { opacity: 0, duration: .45, ease: "sine.in" }, 0)
