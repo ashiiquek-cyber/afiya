@@ -9,6 +9,7 @@ import { lp } from "@/lib/lang";
 import { getAbout } from "@/lib/about";
 import { Accordion, LocalClock } from "./Interactive";
 import { GlobeRoller } from "./Globe";
+import { HeroForm } from "./HeroForm";
 
 /** Masked lines that rise into place (headline reveal). */
 function Lines({ lines, className }: { lines: string[]; className: string }) {
@@ -80,12 +81,18 @@ export function Intro({ lang = "en" }: P) {
           <h1 id="care-title">{ui.heroTitle[0]}<em>{ui.heroTitle[1]}</em></h1>
           <p className="care-hero__summary">{ui.heroSummary}</p>
           <div className="care-hero__actions">
-            <a className="care-hero__journey" href="#journey">
-              {ui.heroJourney} <img src="/assets/hero/arrow-white.svg" alt="" width={12} height={12} />
+            <a className="care-hero__journey" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+              <span className="care-hero__drop" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width={18} height={18} fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2a9.9 9.9 0 0 0-8.4 15.1L2 22l5.04-1.6A9.9 9.9 0 1 0 12.04 2Zm0 18.1c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3 .9.9-2.9-.2-.3a8.1 8.1 0 1 1 6.7 3.6Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.2-.6-.5-1-1.2-1.4-1.8-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.3.2-.4.1-.1 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.6.6-.9 1.3-.9 2.1.1.9.4 1.700.9 2.400 1 1.500 2.300 2.700 3.900 3.400 1.100.5 1.900.6 2.600.5.700-.1 1.600-.7 1.800-1.300.2-.6.2-1.100.2-1.200-.1-.1-.2-.2-.5-.3Z" />
+              </svg>
+              </span>
+              {ui.heroWhatsApp}
             </a>
           </div>
         </div>
       </div>
+      <div className="care-hero__formwrap"><HeroForm lang={lang} /></div>
       <div className="care-hero__window" aria-hidden="true" />
     </section>
   );

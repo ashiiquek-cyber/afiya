@@ -21,6 +21,7 @@ const UI_EN = {
   heroCta: "Send your reports on WhatsApp",
   heroCtaNote: "Reviewed by a specialist before you travel · Arabic or English",
   heroJourney: "See the journey",
+  heroWhatsApp: "WhatsApp us",
   heroStatsLabel: "How Afiya supports your medical journey",
   heroStats: [
     ["25+", "Specialties at partner hospitals"],
@@ -144,6 +145,7 @@ const UI_AR: UI = {
   heroCta: "أرسل تقاريرك عبر واتساب",
   heroCtaNote: "يراجعها أخصائي قبل سفرك · بالعربية أو الإنجليزية",
   heroJourney: "اطلع على الرحلة",
+  heroWhatsApp: "تواصل عبر واتساب",
   heroStatsLabel: "كيف تدعم عافية رحلتك العلاجية",
   heroStats: [
     ["+25", "تخصصاً في مستشفيات شريكة"],
