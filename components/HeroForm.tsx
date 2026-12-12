@@ -8,7 +8,7 @@ import type { Lang } from "@/lib/lang";
 
 const T = {
   en: {
-    title: "Medical Details",
+    title: "Need help?",
     sub: "Share your details and medical report. A specialist reviews it before you travel.",
     name: "Full name", phone: "Phone / WhatsApp", need: "Condition (optional)",
     upload: "Upload your report", hint: "PDF, JPG or PNG", remove: "Remove file",
@@ -19,7 +19,7 @@ const T = {
       `Hello Afiya, I'd like a medical opinion.\nName: ${n}\nPhone: ${p}${d ? `\nNeed: ${d}` : ""}${f ? `\nReport: ${f} (attaching it here)` : ""}`,
   },
   ar: {
-    title: "البيانات الطبية",
+    title: "هل تحتاج مساعدة؟",
     sub: "شارك بياناتك وتقريرك الطبي، ويراجعه أخصائي قبل سفرك.",
     name: "الاسم الكامل", phone: "الهاتف / واتساب", need: "الحالة (اختياري)",
     upload: "ارفع تقريرك الطبي", hint: "PDF أو JPG أو PNG", remove: "إزالة الملف",
